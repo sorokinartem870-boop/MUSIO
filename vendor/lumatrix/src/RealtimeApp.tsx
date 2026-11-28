@@ -98,9 +98,18 @@ export default function RealtimeApp({session}:{session:Session}){
   setMsgSearching(true)
   const timer=setTimeout(async()=>{
    const escaped=q.replace(/[%_]/g,c=>'\\'+c)
-   const {data}=await supabase.from('messages').select('*').ilike('body',`%${escaped}%`).order('created_at',{ascending:false}).limit(25)
+   const {data,error}=await supabase.from('messages').select('*').ilike('body',`%${escaped}%`).order('created_at',{ascending:false}).limit(25)
    if(cancelled)return
-   setMsgHits((data||[]) as Message[]);setMsgSearching(false)
+   if(error||!data?.length){setMsgHits([]);setMsgSearching(false);return}
+   const found=data as Message[],ids=[...new Set(found.map(m=>m.conversation_id))],messageIds=found.map(m=>m.id)
+   const [{data:members,error:memberError},{data:hidden,error:hiddenError}]=await Promise.all([
+    supabase.from('conversation_members').select('conversation_id,cleared_at').eq('user_id',me).in('conversation_id',ids),
+    supabase.from('message_hidden').select('message_id').eq('user_id',me).in('message_id',messageIds)
+   ])
+   if(cancelled)return
+   if(memberError||hiddenError){setMsgHits([]);setMsgSearching(false);return}
+   const memberMap=new Map((members||[]).map(m=>[m.conversation_id,m.cleared_at])),hiddenIds=new Set((hidden||[]).map(m=>m.message_id))
+   setMsgHits(found.filter(m=>!m.deleted_at&&!hiddenIds.has(m.id)&&memberMap.has(m.conversation_id)&&(!memberMap.get(m.conversation_id)||m.created_at>memberMap.get(m.conversation_id)!)));setMsgSearching(false)
   },320)
   return()=>{cancelled=true;clearTimeout(timer);}
  },[query,section])
