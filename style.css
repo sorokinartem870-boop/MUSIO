@@ -117,3 +117,7 @@ body{background:#111114;color:#f7f7f8;font-family:"DM Sans",Arial,sans-serif}
     .hero{background:linear-gradient(110deg,#e9e4ff,#eadcf7 72%,#f8ddeb)}
   }
 }
+
+
+/* Playlist cards are interactive navigation targets. */
+.playlist-card{cursor:pointer;transition:border-color .18s ease,transform .18s ease}.playlist-card:hover,.playlist-card:focus-visible{border-color:var(--accent,#c6fa72);transform:translateY(-1px);outline:none}.playlist-card>span{margin-left:auto;color:var(--accent,#c6fa72);font-size:18px}
