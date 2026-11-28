@@ -2467,3 +2467,26 @@ html[data-theme="light"] .landing .preview-bubbles .bubble.mine{background:#e4f6
 #landing .hero-cta,#landing .landing-login{box-shadow:none!important}
 #landing .hero-cta:hover,#landing .landing-login:hover{transform:none!important}
 @media(prefers-reduced-motion:reduce){#landing *{animation:none!important;transition:none!important}}
+
+
+/* Softer, smoother button interactions across the main MUSIO interface. */
+:where(button,.hero-cta,.landing-login,.primary-btn,.send-btn,.paper-fab,.paper-search-submit){
+  border-radius:14px;
+  transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.2,.75,.25,1),opacity .22s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+:where(button,.hero-cta,.landing-login,.primary-btn,.send-btn,.paper-fab,.paper-search-submit):active{
+  transform:scale(.97);
+}
+:where(button,.hero-cta,.landing-login,.primary-btn,.send-btn,.paper-fab,.paper-search-submit):focus-visible{
+  outline:2px solid rgba(39,169,107,.55);
+  outline-offset:2px;
+}
+@media(hover:hover){
+  :where(button,.hero-cta,.landing-login,.primary-btn,.send-btn,.paper-fab,.paper-search-submit):hover{
+    transform:translateY(-1px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :where(button,.hero-cta,.landing-login,.primary-btn,.send-btn,.paper-fab,.paper-search-submit){transition:none!important}
+}

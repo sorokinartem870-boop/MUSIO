@@ -696,3 +696,26 @@
   background:#fff!important;border:1px solid #e1eae4!important;box-shadow:0 12px 32px rgba(36,68,48,.10)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
  }
 }
+
+
+/* Rounded controls and gentle motion throughout the messenger, including mobile. */
+.rt-app button,.rt-app [role="button"],.rt-app input[type="button"],.rt-app input[type="submit"]{
+  border-radius:14px;
+  transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.2,.75,.25,1),opacity .22s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.rt-app button:active,.rt-app [role="button"]:active,.rt-app input[type="button"]:active,.rt-app input[type="submit"]:active{
+  transform:scale(.97);
+}
+.rt-app button:focus-visible,.rt-app [role="button"]:focus-visible,.rt-app input[type="button"]:focus-visible,.rt-app input[type="submit"]:focus-visible{
+  outline:2px solid rgba(39,169,107,.55);
+  outline-offset:2px;
+}
+@media(hover:hover){
+  .rt-app button:hover,.rt-app [role="button"]:hover,.rt-app input[type="button"]:hover,.rt-app input[type="submit"]:hover{
+    transform:translateY(-1px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .rt-app button,.rt-app [role="button"],.rt-app input[type="button"],.rt-app input[type="submit"]{transition:none!important}
+}
