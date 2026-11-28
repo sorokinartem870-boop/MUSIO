@@ -99,3 +99,10 @@ body{background:#f5f8f6;color:#17251e}
 .message{animation:musio-rise .22s ease both}
 dialog[open] .modal-card{animation:musio-rise .24s ease both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Email verification step */
+#verification-fields{display:grid;gap:8px}
+#verification-code{height:52px!important;text-align:center;font-size:25px!important;font-weight:800;letter-spacing:9px;font-variant-numeric:tabular-nums}
+.form-note.loading{display:flex;align-items:center;gap:9px;color:#178d5d!important}
+.form-note.loading::before{content:"";width:13px;height:13px;flex:none;border:2px solid #b9e8cf;border-top-color:#159b64;border-radius:50%;animation:musio-spin .7s linear infinite}
+@keyframes musio-spin{to{transform:rotate(360deg)}}
