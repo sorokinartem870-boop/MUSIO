@@ -77,3 +77,7 @@ The complete migration was executed inside an explicit transaction and rolled ba
 Current production advisor findings still include pre-existing executable SECURITY DEFINER functions and disabled leaked-password protection. The migration addresses the two anonymous function ACL findings above, but these findings remain on production until an approved migration is applied and advisors are rerun.
 
 Release remains blocked on a separate approved production migration, two-account browser testing, and confirming GitHub Pages is configured to deploy from GitHub Actions. No production schema or Pages deployment was changed during this review.
+
+- Direct-call RLS is restricted to one-to-one conversations; a trigger prevents changing call identity fields and enforces valid state transitions.
+- Existing `chat-media` bucket policies were reviewed read-only: uploads and reads are limited to authenticated conversation members, and the bucket limit matches the client-side 50 MB limit.
+- The migration, including these call restrictions and the Realtime publication changes, was re-tested inside `BEGIN ... ROLLBACK` and completed successfully.
