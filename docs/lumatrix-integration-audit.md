@@ -124,3 +124,10 @@ Release remains blocked on a separate approved production migration, two-account
 - The follow-up CI run on commit `347fe4eeb9cad2e3338fd03a410c11178ed34378` also passed lint, TypeScript/Vite build, site assembly, Pages configuration and artifact upload. The deploy job was skipped on the feature branch.
 - The chat list now receives message UPDATE events so edits and delete-for-everyone update the preview; delete-for-me refreshes the preview after adding the user's hidden-message record.
 - No production schema migration, merge, or Pages deployment was performed. Two-account and browser tests remain outstanding.
+
+## Chat-list privacy fallback — 2026-11-28
+
+- Hardened conversation-list loading so failures in membership, conversation, participant, or latest-message queries do not replace the current list with incomplete data.
+- If the per-user `message_hidden` lookup fails, all candidate previews in that refresh are suppressed rather than risking display of a message the user hid.
+- This is a fail-closed UI fallback; it does not change RLS, database schema, Storage policies, or production data.
+- CI for the follow-up commit is pending. Browser and two-account regression tests remain outstanding.
