@@ -1,0 +1,64 @@
+name: Build and deploy MUSIO site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: musio-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vendor/lumatrix/package-lock.json
+
+      - name: Install messenger dependencies
+        run: npm ci --prefix vendor/lumatrix
+
+      - name: Build MUSIO Messenger
+        env:
+          BASE_PATH: /MUSIO/messenger/
+          VITE_MUSIO_HOME_URL: /MUSIO/
+          VITE_SUPABASE_URL: ${{ vars.MUSIO_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.MUSIO_SUPABASE_ANON_KEY }}
+        run: |
+          test -n "$VITE_SUPABASE_URL" || (echo "Set repository variable MUSIO_SUPABASE_URL before deploying." && exit 1)
+          test -n "$VITE_SUPABASE_ANON_KEY" || (echo "Set repository variable MUSIO_SUPABASE_ANON_KEY before deploying." && exit 1)
+          npm run build --prefix vendor/lumatrix
+
+      - name: Assemble existing invitation site and messenger
+        run: |
+          mkdir -p site/messenger
+          rsync -a --exclude='.git' --exclude='.github' --exclude='vendor' --exclude='supabase' --exclude='docs' --exclude='site' --exclude='node_modules' ./ site/
+          cp -R vendor/lumatrix/dist/. site/messenger/
+          touch site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
