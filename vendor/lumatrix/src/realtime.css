@@ -141,3 +141,74 @@
 .paywall-secure,.paywall-legal{display:flex;align-items:flex-start;gap:6px;margin:11px 0 0;font-size:9px;color:var(--m);line-height:1.45;text-align:left}
 .paywall-secure svg,.paywall-legal svg{width:13px;height:13px;flex:0 0 auto;color:var(--a);margin-top:1px}
 @media(max-width:767px){.paywall{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+
+
+/* MUSIO button polish: consistent motion, feedback and keyboard focus */
+.rt-app button{
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,
+    box-shadow .2s ease,transform .18s cubic-bezier(.2,.75,.25,1),opacity .18s ease;
+}
+.rt-app button:not(:disabled):not(.hang):active{
+  transform:translateY(0) scale(.97);
+}
+.rt-app button:focus-visible{
+  outline:2px solid color-mix(in srgb,var(--a) 72%,white);
+  outline-offset:3px;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 15%,transparent);
+}
+.rt-app button:disabled{
+  cursor:not-allowed;
+  opacity:.52;
+}
+.rt-app .rt-rail>button,
+.rt-app .rt-rail-bottom>button,
+.rt-app .rt-actions button,
+.rt-app .rt-back,
+.rt-app .rt-conversation footer>button,
+.rt-app .rt-call-back,
+.rt-app .rt-people>button,
+.rt-app .rt-list>button,
+.rt-app .rt-filters button,
+.rt-app .rt-hit,
+.rt-app .rt-call-main{
+  transition:background-color .18s ease,color .18s ease,box-shadow .2s ease,
+    transform .18s cubic-bezier(.2,.75,.25,1);
+}
+.rt-app .rt-rail>button:hover:not(:disabled),
+.rt-app .rt-rail-bottom>button:hover:not(:disabled),
+.rt-app .rt-actions button:hover:not(:disabled),
+.rt-app .rt-back:hover:not(:disabled),
+.rt-app .rt-conversation footer>button:hover:not(:disabled),
+.rt-app .rt-call-back:hover:not(:disabled){
+  transform:translateY(-1px);
+}
+.rt-app .rt-sidebar>header button,
+.rt-app .rt-empty button,
+.rt-app .rt-welcome button,
+.rt-app .rt-conversation footer .rt-send,
+.rt-app .settings-save,
+.rt-app .conference-invite>button,
+.rt-app .lk-controls button,
+.rt-app .lk-error button,
+.rt-app .poll-composer footer button:last-child,
+.rt-app .paywall-cta{
+  box-shadow:0 5px 14px color-mix(in srgb,var(--a) 18%,transparent);
+}
+.rt-app .rt-sidebar>header button:hover:not(:disabled),
+.rt-app .rt-empty button:hover:not(:disabled),
+.rt-app .rt-welcome button:hover:not(:disabled),
+.rt-app .rt-conversation footer .rt-send:hover:not(:disabled),
+.rt-app .settings-save:hover:not(:disabled),
+.rt-app .conference-invite>button:hover:not(:disabled),
+.rt-app .lk-controls button:hover:not(:disabled),
+.rt-app .paywall-cta:hover:not(:disabled){
+  filter:brightness(1.045);
+  box-shadow:0 8px 20px color-mix(in srgb,var(--a) 25%,transparent);
+  transform:translateY(-1px);
+}
+@media(prefers-reduced-motion:reduce){
+  .rt-app button{transition:none!important}
+  .rt-app button:not(:disabled):hover,
+  .rt-app button:not(:disabled):active{transform:none!important}
+}
