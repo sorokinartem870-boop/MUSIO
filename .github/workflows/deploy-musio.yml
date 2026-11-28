@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: musio-pages
+  group: musio-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
