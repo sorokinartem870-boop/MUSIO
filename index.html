@@ -20,13 +20,13 @@
       <a class="brand" href="#" aria-label="MUSIO"><span class="brand-symbol">m</span><span>MUSIO<span class="brand-dot">.</span></span></a>
       <div class="side-label">ТВОЁ ПРОСТРАНСТВО</div>
       <nav class="nav-list">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Главная</button>
-        <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span>Поиск</button>
-        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span>Моя коллекция</button>
-        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span>Избранное</button>
+        <button class="nav-item active" data-view="home"><i data-lucide="house" class="nav-icon"></i>Главная</button>
+        <button class="nav-item" data-view="search"><i data-lucide="search" class="nav-icon"></i>Поиск</button>
+        <button class="nav-item" data-view="library"><i data-lucide="library" class="nav-icon"></i>Моя коллекция</button>
+        <button class="nav-item" data-view="favorites"><i data-lucide="heart" class="nav-icon"></i>Избранное</button>
       </nav>
       <div class="side-rule"></div>
-      <div class="playlist-heading"><span>ПЛЕЙЛИСТЫ</span><button id="new-playlist" aria-label="Создать плейлист">＋</button></div>
+      <div class="playlist-heading"><span>ПЛЕЙЛИСТЫ</span><button id="new-playlist" aria-label="Создать плейлист"><i data-lucide="plus"></i></button></div>
       <div id="playlist-nav" class="playlist-nav"><p class="side-empty">Войди, чтобы хранить свои подборки</p></div>
       <div class="sidebar-foot"><span class="equalizer">▥</span><div><b>Открывай новое</b><small>Независимая музыка со всего мира</small></div></div>
     </aside>
@@ -34,7 +34,7 @@
       <header class="topbar">
         <div class="crumb"><span class="crumb-dot"></span>ТВОЙ ЗВУК. ТВОИ ПРАВИЛА.</div>
         <div class="top-actions">
-          <label class="quick-search"><span>⌕</span><input id="quick-search" placeholder="Трек, артист, настроение..." autocomplete="off"></label>
+          <label class="quick-search"><i data-lucide="search"></i><input id="quick-search" placeholder="Трек, артист, настроение..." autocomplete="off"></label>
           <button id="auth-button" class="auth-button">Войти <span>↗</span></button>
         </div>
       </header>
@@ -101,10 +101,10 @@
   </div>
 
   <nav class="mobile-nav">
-    <button class="nav-item active" data-view="home"><span>⌂</span>Главная</button>
+    <button class="nav-item active" data-view="home"><i data-lucide="house"></i>Главная</button>
     <button class="nav-item" data-view="search"><span>⌕</span>Поиск</button>
-    <button class="nav-item" data-view="library"><span>▤</span>Коллекция</button>
-    <button class="nav-item" data-view="favorites"><span>♡</span>Избранное</button>
+    <button class="nav-item" data-view="library"><i data-lucide="library"></i>Коллекция</button>
+    <button class="nav-item" data-view="favorites"><i data-lucide="heart"></i>Избранное</button>
   </nav>
 
   <footer class="player" id="player">
