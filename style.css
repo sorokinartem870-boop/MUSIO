@@ -2195,3 +2195,51 @@ html[data-theme="light"] .landing .floating-note{
  html[data-theme="light"] #messenger-app .device-card:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){html[data-theme="light"] dialog[open]{animation:none}}
+
+
+/* MUSIO — softer outlines, explicit search action and profile shortcuts */
+html[data-theme="light"] #messenger-app .chat-list-panel,
+html[data-theme="light"] #messenger-app .conversation,
+html[data-theme="light"] #messenger-app .content-panel,
+html[data-theme="light"] #messenger-app .profile-hero,
+html[data-theme="light"] #messenger-app .profile-section,
+html[data-theme="light"] #messenger-app .settings-card,
+html[data-theme="light"] #messenger-app .chat-item,
+html[data-theme="light"] #messenger-app .person-card,
+html[data-theme="light"] #messenger-app .profile-setting-row,
+html[data-theme="light"] #messenger-app .device-card,
+html[data-theme="light"] #messenger-app .search-box,
+html[data-theme="light"] #messenger-app input,
+html[data-theme="light"] #messenger-app textarea,
+html[data-theme="light"] #messenger-app select,
+html[data-theme="light"] #messenger-app button{
+ border-color:rgba(78,96,105,.16)!important;
+}
+html[data-theme="light"] #messenger-app .profile-hero,
+html[data-theme="light"] #messenger-app .profile-section,
+html[data-theme="light"] #messenger-app .settings-card,
+html[data-theme="light"] #messenger-app .chat-list-panel,
+html[data-theme="light"] #messenger-app .conversation{
+ box-shadow:0 12px 30px rgba(37,45,54,.075),inset 0 1px rgba(255,255,255,.82)!important;
+}
+#global-search-modal .paper-search-head{display:flex;align-items:center;gap:9px}
+#global-search-modal .paper-search{flex:1;min-width:0}
+#global-search-modal .paper-search-submit{
+ width:44px;height:44px;flex:0 0 44px;border:0!important;border-radius:14px!important;
+ display:grid;place-items:center;background:#ffdf36!important;color:#252a30!important;
+ font-size:24px;font-weight:800;box-shadow:0 4px 0 rgba(37,42,48,.12),0 8px 18px rgba(145,119,20,.14)!important;
+}
+#global-search-modal .paper-search-submit:active{transform:translateY(2px);box-shadow:none!important}
+#global-search-modal .search-result-label{padding:14px 5px 7px;color:#7a8790;font-size:10px;font-weight:800;letter-spacing:1.2px}
+#messenger-app .profile-quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+#messenger-app .profile-quick-actions button{
+ min-height:42px;padding:0 16px;border:1px solid rgba(78,96,105,.16)!important;border-radius:14px;
+ background:linear-gradient(145deg,#fffefa,#f5f7f5);color:#252a30;font-weight:750;
+ box-shadow:0 5px 13px rgba(37,45,54,.07);cursor:pointer;
+}
+#messenger-app .profile-quick-actions button:first-child{background:linear-gradient(145deg,#fff3b9,#ffe98a)}
+#messenger-app .saved-chat-row{margin:5px 7px 12px;padding-bottom:10px;border-bottom:1px solid rgba(78,96,105,.14)}
+#messenger-app .saved-chat-item{width:100%;border-radius:16px;background:linear-gradient(135deg,#fff7d5,#fffefa)!important}
+#messenger-app .saved-chat-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe98a,#ffdc3b);color:#302b18;font-size:21px;box-shadow:0 5px 13px rgba(169,137,26,.17)}
+#messenger-app .saved-note{align-self:flex-end;max-width:min(78%,540px)}
+@media(max-width:700px){#global-search-modal .paper-search-submit{width:42px;height:42px;flex-basis:42px}#messenger-app .profile-quick-actions button{flex:1 1 140px}}
