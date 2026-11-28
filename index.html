@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -76,6 +76,8 @@
         <div id="home-tracks" class="track-list"><div class="loading-state"><span class="loader"></span>Ищем музыку для тебя…</div></div>
         <div class="section-top tracks-heading"><div><div class="overline">РОССИЯ / ТОП</div><h2>Слушают в России</h2></div><span class="section-note">Популярные треки</span></div>
         <div id="russia-tracks" class="track-list"><div class="loading-state"><span class="loader"></span>Загружаем российский чарт…</div></div>
+        <div class="section-top tracks-heading"><div><div class="overline">ТОЛЬКО ЧТО ВЫШЛО</div><h2>Новые релизы</h2></div><span class="section-note" id="releases-updated">Свежие альбомы и синглы</span></div>
+        <div id="new-releases" class="release-grid"><div class="loading-state"><span class="loader"></span>Собираем новинки…</div></div>
         <button id="home-more" class="button-secondary load-more">Загрузить ещё <span>↓</span></button>
         <div class="footer-note">MUSIO поддерживает независимую музыку. Доступность треков зависит от каталога и региона.</div>
       </section>
@@ -148,5 +150,5 @@
     <label class="field-label">Описание<input id="playlist-description" maxlength="140" placeholder="О чём эта подборка?"></label>
     <button class="button-primary full">Создать плейлист <span>→</span></button>
   </form></dialog>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body></html>
