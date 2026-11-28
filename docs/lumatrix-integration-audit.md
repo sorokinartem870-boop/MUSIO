@@ -79,6 +79,7 @@ Current production advisor findings still include pre-existing executable SECURI
 Release remains blocked on a separate approved production migration, two-account browser testing, and confirming GitHub Pages is configured to deploy from GitHub Actions. No production schema or Pages deployment was changed during this review.
 
 - Direct-call RLS is restricted to one-to-one conversations; a trigger prevents changing call identity fields and enforces valid state transitions.
+- Tightened poll-vote insert RLS: authenticated chat members can only vote for an existing option index, and cannot add votes after the poll is marked closed. This is a migration-only change and has not been applied to production.
 - Existing `chat-media` bucket policies were reviewed read-only: uploads and reads are limited to authenticated conversation members, and the bucket limit matches the client-side 50 MB limit.
 - The migration, including these call restrictions and the Realtime publication changes, was re-tested inside `BEGIN ... ROLLBACK` and completed successfully.
 
