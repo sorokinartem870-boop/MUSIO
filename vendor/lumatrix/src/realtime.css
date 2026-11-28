@@ -258,3 +258,23 @@
 @media(max-width:767px){
   .rt-app .rt-rail-bottom{padding-bottom:max(4px,env(safe-area-inset-bottom))}
 }
+
+/* Consistent, soft interaction feedback across the whole messenger. */
+.rt-app button{
+ transition:transform 190ms cubic-bezier(.2,.75,.25,1),background-color 190ms ease,color 190ms ease,border-color 190ms ease,box-shadow 190ms ease,opacity 190ms ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.rt-app button:active{
+ transform:scale(.965);
+ transition-duration:90ms;
+}
+.rt-app button:focus-visible{
+ outline:2px solid color-mix(in srgb,var(--a) 72%,transparent);
+ outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+ .rt-app button,.rt-app button svg,.rt-modal>div,.message-actions,.rt-drawer{
+  transition:none!important;
+  animation:none!important;
+ }
+}
