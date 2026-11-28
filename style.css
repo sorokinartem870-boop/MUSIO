@@ -2258,7 +2258,7 @@ html[data-theme="light"] #messenger-app .conversation{
 .group-title-field input{width:100%;border:1px solid rgba(30,35,45,.13);border-radius:14px;background:rgba(255,255,255,.82);padding:13px 15px;font:inherit;color:inherit;outline:none}
 .group-title-field input:focus{border-color:#e4bd26;box-shadow:0 0 0 3px rgba(238,199,49,.16)}
 .group-selected{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.group-chip{border:1px solid rgba(200,160,20,.25);border-radius:999px;background:#fff5c9;color:#4e410d;padding:7px 10px;font:600 12px inherit}
+.group-chip{border:1px solid rgba(200,160,20,.25);border-radius:999px;background:#fff5c9;color:#4e410d;padding:7px 10px;font-family:inherit;font-size:12px;font-weight:600}
 .group-chip span{margin-left:5px;font-size:15px}
 .group-person{display:flex;align-items:center;gap:11px;width:100%;border:0;border-bottom:1px solid rgba(30,35,45,.06);background:transparent;padding:10px 5px;text-align:left;color:inherit;cursor:pointer}
 .group-person>span:nth-child(2){display:grid;gap:2px;flex:1;min-width:0}
