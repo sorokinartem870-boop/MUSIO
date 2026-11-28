@@ -1175,3 +1175,21 @@ body{overflow-x:hidden}
  #messenger-app .message-video-note{width:160px;height:160px}
  #messenger-app .attach-menu{width:205px}
 }
+
+
+/* APP / LANDING ROUTE BOUNDARY — visibility must win over layout rules */
+html, body { min-height:100%; }
+#landing[hidden],
+#messenger-app[hidden],
+#mobile-nav[hidden] {
+  display:none !important;
+}
+#landing:not([hidden]) { display:block; }
+#messenger-app:not([hidden]) { display:grid; }
+#mobile-nav:not([hidden]) { display:flex; }
+body:has(#messenger-app:not([hidden])) { height:100dvh; overflow:hidden; }
+body:has(#landing:not([hidden])) { height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto; }
+@media (max-width:700px) {
+  #messenger-app:not([hidden]) { display:block; }
+  #mobile-nav:not([hidden]) { display:flex; }
+}
