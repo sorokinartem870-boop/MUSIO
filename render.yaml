@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: musio-yandex-bridge
+    name: musio-yandex-api
     runtime: python
     plan: free
     rootDir: backend
