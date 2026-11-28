@@ -2299,3 +2299,51 @@ html[data-theme="light"] #messenger-app .conversation{
 #group-info-modal .secondary-btn{border:1px solid rgba(60,70,80,.18);border-radius:12px;background:transparent;color:inherit;padding:10px 14px;font:600 12px inherit;cursor:pointer}
 #group-info-open{font-size:17px}
 @media(max-width:640px){#group-info-modal .group-danger-actions{flex-direction:column}#group-info-modal .group-danger-actions button{width:100%;min-height:42px}}
+
+
+/* Replace the landing features' geometric backdrop with soft animated waves. */
+#landing .features{
+  position:relative;
+  isolation:isolate;
+  border-top:0;
+}
+#landing .features::before,
+#landing .features::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  left:50%;
+  width:112vw;
+  max-width:1600px;
+  height:230px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  filter:blur(20px);
+}
+#landing .features::before{
+  top:12px;
+  background:
+    radial-gradient(ellipse at 22% 55%,rgba(75,210,151,.32),transparent 52%),
+    radial-gradient(ellipse at 72% 42%,rgba(74,177,205,.25),transparent 54%),
+    radial-gradient(ellipse at 48% 90%,rgba(153,224,190,.25),transparent 56%);
+  animation:musio-wave-drift 13s ease-in-out infinite alternate;
+}
+#landing .features::after{
+  top:76px;
+  height:180px;
+  opacity:.75;
+  background:
+    radial-gradient(ellipse at 30% 48%,rgba(104,224,174,.22),transparent 58%),
+    radial-gradient(ellipse at 78% 58%,rgba(106,191,218,.2),transparent 56%);
+  animation:musio-wave-drift 17s ease-in-out infinite alternate-reverse;
+}
+#landing .features .section-intro,
+#landing .features .feature-grid{position:relative;z-index:1}
+@keyframes musio-wave-drift{
+  from{translate:-1.5% 0;scale:1 .94}
+  to{translate:1.5% 10px;scale:1.04 1.08}
+}
+@media(prefers-reduced-motion:reduce){
+  #landing .features::before,#landing .features::after{animation:none}
+}
