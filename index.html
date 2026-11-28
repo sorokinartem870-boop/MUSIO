@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090b10">
   <meta name="description" content="MUSIO — музыка, которую хочется слушать. Открывай независимых артистов, собирай коллекцию и создавай плейлисты.">
-  <title>MUSIO — музыка без границ</title>
+  <title>MUSIO — твой музыкальный мир</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
   <div class="bg-glow glow-one"></div><div class="bg-glow glow-two"></div>
@@ -31,11 +32,9 @@
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="crumb"><span class="crumb-dot"></span>ТВОЙ МУЗЫКАЛЬНЫЙ МИР</div>
+        <div class="crumb"><span class="crumb-dot"></span>ТВОЙ ЗВУК. ТВОИ ПРАВИЛА.</div>
         <div class="top-actions">
           <label class="quick-search"><span>⌕</span><input id="quick-search" placeholder="Трек, артист, настроение..." autocomplete="off"></label>
-          <button id="connect-jamendo" class="catalog-btn" title="Подключить дополнительный каталог">＋ Каталог</button>
-          <button id="connect-yandex" class="catalog-btn" title="Поиск Яндекс Музыки подключён">Яндекс ✓</button>
           <button id="auth-button" class="auth-button">Войти <span>↗</span></button>
         </div>
       </header>
@@ -45,9 +44,9 @@
           <div class="hero-copy">
             <div class="overline"><i></i> SOUND IS YOURS</div>
             <h1>Найди свой<br><em>звук.</em></h1>
-            <p>Открывай независимых артистов, собирай любимые треки и создавай настроение на каждый день.</p>
-            <button class="button-primary" id="hero-explore">Открыть каталог <span>↗</span></button>
-            <div class="hero-proof"><span>●</span> Открытые музыкальные каталоги <b>·</b> Без подписки</div>
+            <p>Треки, которые попадают в настроение. Новые имена, любимые хиты и твоя музыка — в одном месте.</p>
+            <button class="button-primary" id="hero-explore">Слушать музыку <span>↗</span></button>
+            <div class="hero-proof"><span>●</span> Открывай. Слушай. Сохраняй.</div>
           </div>
           <div class="hero-visual" aria-hidden="true">
             <div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div>
@@ -59,7 +58,7 @@
         </section>
 
         <div class="section-top">
-          <div><div class="overline">ПО ТВОЕМУ НАСТРОЕНИЮ</div><h2>Выбери направление</h2></div>
+          <div><div class="overline">ПОД ТВОЁ НАСТРОЕНИЕ</div><h2>Найди свой вайб</h2></div>
           <span class="section-note">01 / DISCOVER</span>
         </div>
         <div class="genre-grid">
@@ -71,18 +70,18 @@
         </div>
 
         <div class="section-top tracks-heading">
-          <div><div class="overline">WORLD / GLOBAL</div><h2>Популярное в мире</h2></div>
-          <div class="catalog-meta"><span class="live-dot"></span><span id="catalog-status">Подключаем каталоги…</span><b id="track-count">—</b></div>
+          <div><div class="overline">СЕЙЧАС СЛУШАЮТ</div><h2>В центре внимания</h2></div>
+          <div class="catalog-meta"><span class="live-dot"></span><span id="catalog-status">Подбираем музыку…</span><b id="track-count">—</b></div>
         </div>
         <div id="home-tracks" class="track-list"><div class="loading-state"><span class="loader"></span>Ищем музыку для тебя…</div></div>
-        <div class="section-top tracks-heading"><div><div class="overline">RUSSIA / TOP CHART</div><h2>Популярное в России</h2></div><span class="section-note">Чарт Яндекс Музыки</span></div>
+        <div class="section-top tracks-heading"><div><div class="overline">РОССИЯ / ТОП</div><h2>Слушают в России</h2></div><span class="section-note">Популярные треки</span></div>
         <div id="russia-tracks" class="track-list"><div class="loading-state"><span class="loader"></span>Загружаем российский чарт…</div></div>
         <button id="home-more" class="button-secondary load-more">Загрузить ещё <span>↓</span></button>
         <div class="footer-note">MUSIO поддерживает независимую музыку. Доступность треков зависит от каталога и региона.</div>
       </section>
 
       <section id="view-search" class="view">
-        <div class="page-heading"><div class="overline">DISCOVER / SEARCH</div><h1>Что будем <em>слушать?</em></h1><p>Ищи треки и артистов в открытых музыкальных каталогах.</p></div>
+        <div class="page-heading"><div class="overline">DISCOVER / SEARCH</div><h1>Что будем <em>слушать?</em></h1><p>Найди трек, артиста или настроение.</p></div>
         <label class="large-search"><span>⌕</span><input id="main-search" placeholder="Введи название трека или имя артиста…" autocomplete="off"><kbd>ENTER</kbd></label>
         <div class="section-top compact"><div><div class="overline">РЕЗУЛЬТАТЫ</div><h2 id="search-title">Популярное</h2></div><span class="section-note" id="search-count"></span></div>
         <div id="search-results" class="track-list"><div class="empty-state">Начни вводить запрос, чтобы найти музыку.</div></div>
@@ -140,6 +139,8 @@
     <label class="field-label">Электронная почта<input type="email" id="auth-email" required placeholder="you@example.com"></label>
     <label class="field-label">Пароль<input type="password" id="auth-password" required minlength="6" placeholder="Не менее 6 символов"></label>
     <button class="button-primary full" id="auth-submit">Войти <span>→</span></button><button type="button" class="switch-auth" id="auth-switch">Нет аккаунта? Зарегистрироваться</button>
+    <button type="button" class="auth-help" id="auth-recovery" hidden>Забыли пароль?</button>
+    <button type="button" class="auth-help" id="auth-resend" hidden>Отправить письмо подтверждения повторно</button>
   </form></dialog>
   <dialog id="playlist-dialog" class="modal"><form id="playlist-form" class="modal-card">
     <button type="button" class="modal-close" data-close>×</button><div class="modal-logo">♫</div><div class="overline">MAKE IT YOURS</div><h2>Новый плейлист</h2><p class="modal-subtitle">Собери музыку под своё настроение.</p>
@@ -147,5 +148,5 @@
     <label class="field-label">Описание<input id="playlist-description" maxlength="140" placeholder="О чём эта подборка?"></label>
     <button class="button-primary full">Создать плейлист <span>→</span></button>
   </form></dialog>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body></html>
