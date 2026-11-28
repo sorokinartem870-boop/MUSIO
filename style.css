@@ -1984,3 +1984,91 @@ html[data-theme="light"] dialog :focus-visible{
  #mobile-nav{justify-content:space-evenly!important}
  #mobile-nav button{flex:1 1 0!important}
 }
+
+
+/* MUSIO — refined spacing and contained profile layout */
+#messenger-app #settings-panel{
+  width:min(100% - 40px, 720px);
+  max-width:720px;
+  margin:clamp(18px,3vw,34px) auto;
+  padding:0 2px 32px;
+}
+#messenger-app #settings-panel .panel-heading{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:22px;
+}
+#messenger-app #settings-panel .panel-heading h2{
+  margin:4px 0 5px;
+  font-size:clamp(24px,3vw,30px);
+  letter-spacing:-.7px;
+}
+#messenger-app #settings-panel .panel-heading p{
+  margin:0;
+  line-height:1.6;
+}
+#messenger-app #settings-panel .settings-card{
+  width:100%;
+  max-width:680px;
+  margin:0 auto;
+  display:grid;
+  gap:14px;
+}
+#messenger-app #settings-panel .profile-hero{
+  min-width:0;
+  padding:clamp(15px,2.4vw,22px);
+  gap:14px;
+}
+#messenger-app #settings-panel .profile-section{
+  min-width:0;
+  padding:clamp(15px,2.2vw,20px);
+}
+#messenger-app #settings-panel .profile-section-title{
+  margin-bottom:12px;
+}
+#messenger-app #settings-panel .settings-form{
+  gap:13px;
+}
+#messenger-app #settings-panel .settings-form label{
+  gap:7px;
+  line-height:1.45;
+}
+#messenger-app #settings-panel .profile-setting-row{
+  min-height:62px;
+  padding:11px 3px;
+  gap:13px;
+}
+#messenger-app #settings-panel .profile-setting-row>span:nth-child(2){
+  line-height:1.4;
+}
+#messenger-app #settings-panel .profile-setting-row small{
+  line-height:1.45;
+}
+#messenger-app #settings-panel .profile-logout{
+  margin-top:2px;
+}
+@media(max-width:700px){
+  #messenger-app #settings-panel{
+    width:calc(100% - 28px);
+    margin:16px auto 26px;
+    padding:0 0 24px;
+  }
+  #messenger-app #settings-panel .panel-heading{
+    gap:10px;
+    margin-bottom:16px;
+  }
+  #messenger-app #settings-panel .profile-hero{
+    flex-wrap:wrap;
+  }
+  #messenger-app #settings-panel .profile-edit-jump{
+    margin-left:76px;
+  }
+}
+@media(min-width:701px){
+  #messenger-app #settings-panel .profile-hero,
+  #messenger-app #settings-panel .profile-section,
+  #messenger-app #settings-panel .profile-logout{
+    width:100%;
+  }
+}
