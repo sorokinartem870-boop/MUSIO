@@ -740,3 +740,85 @@
   font-weight:800!important;
   text-shadow:none!important;
 }
+
+
+/* Android: hide the bottom section navigation while a conversation is open. */
+@media(max-width:767px){
+  .rt-app.rt-chat-open .rt-rail{
+    display:none!important;
+  }
+  .rt-app.rt-chat-open .rt-conversation{
+    inset:0!important;
+    z-index:50!important;
+  }
+}
+
+/* Keep the mobile messenger clean and flat: no glass blur, glow or ornamental circles. */
+@media(max-width:767px){
+  .rt-app:not(.rt-dark),
+  .rt-app:not(.rt-dark) .rt-rail,
+  .rt-app:not(.rt-dark) .rt-sidebar,
+  .rt-app:not(.rt-dark) .rt-conversation,
+  .rt-app:not(.rt-dark) .rt-sidebar>header,
+  .rt-app:not(.rt-dark) .rt-conversation>header,
+  .rt-app:not(.rt-dark) .rt-conversation>footer{
+    background:#fff!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    box-shadow:none!important;
+  }
+  .rt-app:not(.rt-dark) .rt-rail{
+    border-top:1px solid #e1eae4!important;
+  }
+  .rt-app:not(.rt-dark) .rt-rail>button,
+  .rt-app:not(.rt-dark) .rt-rail-bottom>button{
+    border:0!important;
+    border-radius:10px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .rt-app:not(.rt-dark) .rt-rail>button.active,
+  .rt-app:not(.rt-dark) .rt-rail-bottom>button.active{
+    background:#e8f5ed!important;
+    color:#21875a!important;
+  }
+  .rt-app:not(.rt-dark) .rt-rail>button:hover,
+  .rt-app:not(.rt-dark) .rt-rail-bottom>button:hover{
+    background:#f0f6f2!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .rt-app:not(.rt-dark) .rt-search,
+  .rt-app:not(.rt-dark) .rt-person-search,
+  .rt-app:not(.rt-dark) .rt-conversation footer textarea{
+    background:#f7faf8!important;
+    border:1px solid #dfe9e2!important;
+    box-shadow:none!important;
+    backdrop-filter:none!important;
+  }
+  .rt-app:not(.rt-dark) .rt-bubble{
+    border:0!important;
+    background:#fff!important;
+    box-shadow:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .rt-app:not(.rt-dark) .rt-bubble.mine{
+    background:#e5f4e9!important;
+  }
+  .rt-app:not(.rt-dark) .rt-encryption{
+    background:#f6faf7!important;
+    border-color:#e2ebe5!important;
+    backdrop-filter:none!important;
+  }
+  .rt-app:not(.rt-dark) .rt-newchat,
+  .rt-app:not(.rt-dark) .incoming-call,
+  .rt-app:not(.rt-dark) .paywall{
+    background:#fff!important;
+    border:1px solid #e1eae4!important;
+    box-shadow:0 12px 32px rgba(36,68,48,.10)!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+}
