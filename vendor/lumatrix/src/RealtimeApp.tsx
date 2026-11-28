@@ -37,6 +37,7 @@ export default function RealtimeApp({session}:{session:Session}){
  const [settings,setSettings]=useState(false),[chatInfo,setChatInfo]=useState(false),[groupModal,setGroupModal]=useState(false),[pollModal,setPollModal]=useState(false),[attachMenu,setAttachMenu]=useState(false),[mediaFile,setMediaFile]=useState<File|null>(null),[emoji,setEmoji]=useState(false),[stickers,setStickers]=useState(false),[recording,setRecording]=useState(false),[recordPaused,setRecordPaused]=useState(false),[recordSeconds,setRecordSeconds]=useState(0)
  const [chatSearch,setChatSearch]=useState(false),[chatQuery,setChatQuery]=useState(''),[messageMenu,setMessageMenu]=useState<Message|null>(null),[replying,setReplying]=useState<Message|null>(null),[editing,setEditing]=useState<Message|null>(null),[forwarding,setForwarding]=useState<Message|null>(null),[reactions,setReactions]=useState<Record<string,{emoji:string;user_id:string}[]>>({}),[chatAction,setChatAction]=useState<Conversation|null>(null),[wallpaper,setWallpaper]=useState(()=>localStorage.getItem('nexa-wallpaper')||''),[fontSize,setFontSize]=useState(()=>localStorage.getItem('nexa-font-size')||'medium'),[fontFamily,setFontFamily]=useState(()=>localStorage.getItem('nexa-font-family')||'modern'),[theme,setTheme]=useState(()=>{if(localStorage.getItem('luma-brand-v1')!=='1'){localStorage.setItem('luma-brand-v1','1');localStorage.setItem('nexa-theme','luma')}return localStorage.getItem('nexa-theme')||'luma'})
  const [people,setPeople]=useState<Profile[]>([]),[peopleQuery,setPeopleQuery]=useState(''),[searching,setSearching]=useState(false),[typing,setTyping]=useState<string[]>([])
+ const peopleSearchRef=useRef(0)
  const [startingChat,setStartingChat]=useState<string|null>(null),[notice,setNotice]=useState<string|null>(null)
  const [incoming,setIncoming]=useState<IncomingCall|null>(null),[incomingConference,setIncomingConference]=useState<Conference|null>(null),[call,setCall]=useState<{id:string;kind:'voice'|'video';peer:Profile;incoming:boolean}|null>(null),[conference,setConference]=useState<Conference|null>(null)
  const [soundsOn,setSoundsOn]=useState(()=>localStorage.getItem('luma-sounds')!=='0')
@@ -128,7 +129,7 @@ export default function RealtimeApp({session}:{session:Session}){
 
  async function bootstrap(){
   setLoading(true)
-  const [{data:p},{data:contacts}]=await Promise.all([supabase.from('profiles').select('*').eq('id',me).single(),supabase.from('profiles').select('*').eq('profile_visibility','everyone').neq('id',me).limit(50)]);setProfile(p);setPeople((contacts||[]) as Profile[])
+  const {data:p}=await supabase.from('profiles').select('*').eq('id',me).single();setProfile(p);setPeople([])
   await loadConversations();setLoading(false)
  }
  async function loadConversations(){
@@ -156,7 +157,17 @@ export default function RealtimeApp({session}:{session:Session}){
  function title(c:Conversation){if(c.kind!=='direct')return c.title||'Untitled';return c.members?.find(p=>p.id!==me)?.display_name||'Direct chat'}
  function peer(c:Conversation){return c.members?.find(p=>p.id!==me)||profile!}
  async function send(){if(!activeId||!draft.trim()||sending)return;const chatId=activeId,editingMessage=editing,replyMessage=replying;setSending(true);const body=draft.trim();setDraft('');localStorage.removeItem(`nexa-draft:${chatId}`);let error;if(editingMessage){const result=await supabase.from('messages').update({body,edited_at:new Date().toISOString()}).eq('id',editingMessage.id).eq('sender_id',me);error=result.error;if(!error&&activeId===chatId)setMessages(ms=>ms.map(m=>m.id===editingMessage.id?{...m,body}:m))}else{const result=await supabase.from('messages').insert({conversation_id:chatId,sender_id:me,body,kind:'text',reply_to:replyMessage?.id||null});error=result.error}if(activeId===chatId){if(error){setDraft(current=>{const restored=current||body;localStorage.setItem(`nexa-draft:${chatId}`,restored);return restored})}else{if(editingMessage?.id===editing?.id)setEditing(null);if(replyMessage?.id===replying?.id)setReplying(null);void typingChannel.current?.track({user_id:me,name:profile?.display_name,typing:false})}}if(error)setNotice(error.message);setSending(false)}
- async function searchPeople(value:string){setPeopleQuery(value);if(value.trim().length<2){setPeople([]);return}setSearching(true);const {data}=await supabase.from('profiles').select('*').eq('profile_visibility','everyone').neq('id',me).or(`username.ilike.%${value.trim()}%,display_name.ilike.%${value.trim()}%`).limit(20);setPeople((data||[]) as Profile[]);setSearching(false)}
+ async function searchPeople(value:string){
+  setPeopleQuery(value)
+  const term=value.trim(),request=++peopleSearchRef.current
+  if(term.length<2){setPeople([]);setSearching(false);return}
+  setSearching(true)
+  const escaped=term.replace(/[%_]/g,c=>String.fromCharCode(92)+c)
+  const {data,error}=await supabase.from('profiles').select('*').eq('profile_visibility','everyone').neq('id',me).or(`username.ilike.%${escaped}%,display_name.ilike.%${escaped}%`).limit(20)
+  if(request!==peopleSearchRef.current)return
+  setPeople(error?[]:(data||[]) as Profile[])
+  setSearching(false)
+ }
  async function startDirect(other:Profile){
   if(startingChat)return
   const existing=conversations.find(c=>c.kind==='direct'&&c.members?.some(p=>p.id===other.id));if(existing){setActiveId(existing.id);setNewChat(false);setMobileChat(true);return}
