@@ -11,7 +11,7 @@ const STORAGE = {likes:"musio-likes-v2",history:"musio-history-v1",jamendo:"musi
 let user=null, tracks=[], favorites=new Set(readStorage(STORAGE.likes,[])), playlists=[];
 let queue=[], currentIndex=-1, shuffleOn=false, repeatMode="off", searchTimer=null, searchToken=0, homeOffset=100, searchOffset=0, activeQuery="";
 let JAMENDO_CLIENT_ID=localStorage.getItem(STORAGE.jamendo)||"";
-let YANDEX_API_BASE=localStorage.getItem("musio-yandex-api")||"https://musio-yandex-api.onrender.com";
+let YANDEX_API_BASE=localStorage.getItem("musio-yandex-api")||"https://musio-yandex-api-live.onrender.com";
 let historyIds=readStorage(STORAGE.history,[]);
 function readStorage(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||"null");return value??fallback}catch{return fallback}}
 const byId = id => tracks.find(t=>String(t.id)===String(id));
