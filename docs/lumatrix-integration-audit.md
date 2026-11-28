@@ -108,3 +108,10 @@ Release remains blocked on a separate approved production migration, two-account
 - Fixed per-user chat clearing: conversation previews and message history now respect the membership row's `cleared_at` timestamp, so messages from before a user's clear action do not reappear after reopening or refreshing the chat. The clear action also updates the local conversation preview, and incoming message events are checked against the clear timestamp.
 - Fixed forwarding of stored media between conversations. Attachments are now downloaded by the forwarding member and copied into the destination conversation's own storage path before the forwarded message is inserted; failed message insertion removes the copied object. The copied extension is constrained to a short alphanumeric suffix.
 - These changes are source-reviewed and committed on the feature branch. They do not alter the production schema or publish the site; the new CI run and browser/two-account tests remain required.
+
+## Message visibility and deletion follow-up — 2026-11-28
+
+- Completed the per-user history-clear fix with a current in-memory clear-timestamp reference for Realtime callbacks, preventing a delayed pre-clear event from repopulating the chat after the clear action.
+- Fixed media forwarding across conversations by copying the private Storage object into the destination conversation's folder and updating the forwarded message metadata; the copied object is cleaned up if the message insert fails.
+- Fixed delete-for-everyone rendering: messages carrying `deleted_at` now render a deletion notice instead of continuing to display their original image, audio, video, or file attachment.
+- CI and browser/two-account verification for these newest commits are pending. Production Supabase and Pages remain unchanged.
