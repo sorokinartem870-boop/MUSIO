@@ -131,3 +131,11 @@ Release remains blocked on a separate approved production migration, two-account
 - If the per-user `message_hidden` lookup fails, all candidate previews in that refresh are suppressed rather than risking display of a message the user hid.
 - This is a fail-closed UI fallback; it does not change RLS, database schema, Storage policies, or production data.
 - CI for the follow-up commit is pending. Browser and two-account regression tests remain outstanding.
+
+## Landing page and registration preservation check — 2026-11-28
+
+- Compared the complete landing-page HTML block between `main` and `feature/luma-messenger`: byte-for-byte identical.
+- Compared the existing auth dialog markup: byte-for-byte identical.
+- Reviewed the registration handler: it still calls the existing username signup flow, authenticates with the existing login flow, stores the returned Supabase session, and only then redirects to `/MUSIO/messenger/`.
+- Parsed root `app.js` successfully with the JavaScript parser; CSS brace counts are balanced on both branches.
+- These are static source checks, not browser tests. No production files were deployed or changed.
