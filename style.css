@@ -1143,3 +1143,35 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
  #landing *,#landing *:before,#landing *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Chat attachments, audio notes and round video messages */
+#messenger-app .composer{position:relative;gap:8px}
+#messenger-app .attach-wrap{position:relative;flex:0 0 auto}
+#messenger-app .attach-main{width:42px;height:42px;border-radius:13px!important;background:#fff0bd!important;color:#715b1d!important;border:1px solid #f0dfaa!important;font-size:25px;line-height:1;display:grid;place-items:center;transition:transform .2s ease}
+#messenger-app .attach-main[aria-expanded="true"]{transform:rotate(45deg)}
+#messenger-app .attach-menu{position:absolute;z-index:30;left:0;bottom:calc(100% + 14px);width:220px;padding:8px;border:1px solid #e1e9e3;border-radius:16px;background:#fff;box-shadow:0 16px 45px #1c3b2b25;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#messenger-app .attach-menu[hidden]{display:none!important}
+#messenger-app .attach-menu button{min-width:0;min-height:64px;padding:8px;border:0;border-radius:11px;background:#f7faf8;color:#34473b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#messenger-app .attach-menu button:hover{background:#e8f7ed}
+#messenger-app .attach-menu button span{font-size:20px;color:#199b63}
+#messenger-app .attach-menu button b{font-size:10px;font-weight:700}
+#messenger-app .media-recording-ui{position:absolute;z-index:28;left:14px;right:14px;bottom:calc(100% + 10px);padding:10px 12px;border:1px solid #f0d7b6;border-radius:13px;background:#fff9ef;color:#624a2b;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #34241118}
+#messenger-app .media-recording-ui[hidden]{display:none!important}
+#messenger-app .media-recording-ui span{flex:1;font-size:11px;font-weight:700}
+#messenger-app .media-recording-ui button{padding:7px 10px;border:1px solid #ead9c5;border-radius:9px;background:#fff;color:#654e32;font-size:10px}
+#messenger-app #media-recording-stop{background:#1db879;border-color:#1db879;color:white}
+#messenger-app .message-media-link{display:block;max-width:min(360px,65vw)}
+#messenger-app .message-image{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:11px}
+#messenger-app .message-video{display:block;width:min(360px,65vw);max-height:340px;border-radius:11px;background:#111}
+#messenger-app .message-video-note{display:block;width:190px;height:190px;max-width:60vw;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#111;border:3px solid #d5f1df}
+#messenger-app .message-audio{display:block;width:min(280px,62vw);height:42px}
+#messenger-app .message-file{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #dce8df;border-radius:10px;background:#fff;color:#267b50;font-size:11px;text-decoration:none;overflow-wrap:anywhere}
+@media(max-width:700px){
+ #messenger-app .composer{gap:5px;padding:9px 7px!important}
+ #messenger-app .attach-main{width:38px;height:38px;min-width:38px}
+ #messenger-app .composer .composer-tool:not(.attach-main){width:34px;height:38px;min-width:34px;padding:0}
+ #messenger-app .send-btn{width:39px!important;height:39px!important;min-width:39px}
+ #messenger-app .message-video-note{width:160px;height:160px}
+ #messenger-app .attach-menu{width:205px}
+}
