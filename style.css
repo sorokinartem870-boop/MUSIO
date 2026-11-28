@@ -1763,3 +1763,19 @@ html[data-theme="dark"] #messenger-app #settings-card .profile-theme-choice.sele
  #messenger-app #contacts-panel .search-box.wide{margin:0 0 14px!important}
 }
 @media(max-width:380px){#messenger-app .topbar{padding:0 8px!important}#messenger-app .topbar h1{font-size:22px!important}}
+
+
+/* MUSIO CHAT MENU — explicit title and readable actions */
+#chat-menu-modal .paper-bottom-inner{padding:18px 20px max(22px,env(safe-area-inset-bottom))!important;gap:0!important}
+#chat-menu-modal .chat-menu-heading{padding:2px 2px 14px!important;border-bottom:1px solid var(--line)!important;margin-bottom:5px!important}
+#chat-menu-modal .chat-menu-heading b,#chat-menu-modal .chat-menu-heading small{display:block!important}
+#chat-menu-modal .chat-menu-heading b{font:800 17px Manrope,sans-serif!important;color:var(--text)!important}
+#chat-menu-modal .chat-menu-heading small{font-size:12px!important;color:var(--muted)!important;margin-top:3px!important}
+#chat-menu-modal .paper-bottom-inner button{min-height:68px!important;height:auto!important;display:flex!important;align-items:center!important;gap:13px!important;padding:10px 3px!important;text-align:left!important;background:transparent!important;color:var(--text)!important;border-bottom:1px solid var(--line)!important}
+#chat-menu-modal .paper-bottom-inner button>span:nth-child(2){display:block!important;flex:1!important;min-width:0!important}
+#chat-menu-modal .paper-bottom-inner button b,#chat-menu-modal .paper-bottom-inner button small{display:block!important}
+#chat-menu-modal .paper-bottom-inner button b{font-size:14px!important;font-weight:700!important}
+#chat-menu-modal .paper-bottom-inner button small{font-size:11px!important;color:var(--muted)!important;font-weight:400!important;margin-top:3px!important}
+#chat-menu-modal .paper-bottom-inner button>i{font-style:normal!important;color:var(--muted)!important;font-size:21px!important}
+#chat-menu-modal .chat-menu-icon{width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface2)!important;color:var(--accent)!important;font-size:21px!important;flex:none!important}
+#chat-menu-modal .paper-bottom-inner button:last-child{border-bottom:0!important}
