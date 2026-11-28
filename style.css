@@ -2243,3 +2243,8 @@ html[data-theme="light"] #messenger-app .conversation{
 #messenger-app .saved-chat-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe98a,#ffdc3b);color:#302b18;font-size:21px;box-shadow:0 5px 13px rgba(169,137,26,.17)}
 #messenger-app .saved-note{align-self:flex-end;max-width:min(78%,540px)}
 @media(max-width:700px){#global-search-modal .paper-search-submit{width:42px;height:42px;flex-basis:42px}#messenger-app .profile-quick-actions button{flex:1 1 140px}}
+
+/* MUSIO action icon semantics: compose is a pencil, attachment launcher keeps the plus. */
+#messenger-app #top-new-chat{letter-spacing:0}
+#messenger-app #paper-fab{font-family:Arial,sans-serif;font-size:27px!important;font-weight:500!important}
+#messenger-app #empty-new-chat{gap:9px}
