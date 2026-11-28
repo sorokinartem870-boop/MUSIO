@@ -51,6 +51,6 @@ Keep the existing MUSIO landing/invitation site, logo/brand, registration/login 
 
 - LiveKit group conferences remain disabled until a separately reviewed LiveKit deployment and token configuration exist.
 - Moments/status and billing/paywall are not part of this first compatibility pass. The Moments navigation entry is hidden and paywall remains disabled.
-- The compatibility migration has **not** been applied permanently to the live Supabase project.
-- The new Pages workflow expects repository variables `MUSIO_SUPABASE_URL` and `MUSIO_SUPABASE_ANON_KEY`, and GitHub Pages must use the GitHub Actions deployment source before it can publish.
+- Typing presence now uses a private Realtime channel with membership-scoped policies on `realtime.messages` (the Realtime schema itself is not modified).\n- The compatibility migration has **not** been applied permanently to the live Supabase project.
+- The new Pages workflow extracts the existing public `anon` key and project URL from MUSIO's current `app.js`, verifies the JWT role is `anon`, and reuses them for the browser build; GitHub Pages must use the GitHub Actions deployment source before it can publish.
 - A local production build and browser/two-account tests have not yet been run. The local environment could not resolve GitHub for a clone, so the checked-in workflow is the next build verification step.
