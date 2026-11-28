@@ -1025,3 +1025,121 @@ body:has(#messenger-app:not([hidden])){height:100dvh!important;overflow:hidden!i
   #messenger-app .messenger-layout{height:calc(100dvh - 135px)!important;min-height:0!important}
   #messenger-app .content-panel{height:calc(100dvh - 60px)!important;overflow-y:auto!important}
 }
+
+
+/* MUSIO FIX PACK — stable layout, true circles, landing motion */
+[hidden],#landing[hidden],#messenger-app[hidden],#mobile-nav[hidden],
+#messenger-app [hidden],dialog[hidden]{display:none!important}
+html,body{width:100%;min-height:100%;margin:0}
+body{overflow-x:hidden}
+#landing{position:relative;isolation:isolate;width:100%;min-height:100svh;overflow:hidden}
+#messenger-app.app-shell{
+ width:100%;height:100dvh;min-height:0!important;max-height:100dvh;
+ display:grid!important;grid-template-columns:224px minmax(0,1fr)!important;
+ overflow:hidden!important;position:relative;
+}
+#messenger-app .main{height:100dvh;min-height:0!important;max-height:100dvh;overflow:hidden!important;display:flex;flex-direction:column}
+#messenger-app .topbar{flex:0 0 82px;min-width:0}
+#messenger-app .messenger-layout{flex:1 1 auto;height:auto!important;min-height:0!important;max-height:none!important;width:100%;min-width:0;display:grid!important;grid-template-columns:minmax(260px,340px) minmax(0,1fr)!important;overflow:hidden!important}
+#messenger-app .chat-list-panel,#messenger-app .conversation{min-width:0;min-height:0;height:100%;overflow:hidden}
+#messenger-app .chat-list{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#messenger-app .messages{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#messenger-app .content-panel{min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;width:min(100%,850px);padding:4px 2px 24px}
+#messenger-app .paper-fab,#messenger-app #top-new-chat{display:none!important}
+#messenger-app #new-chat{display:grid!important;place-items:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;min-height:38px;aspect-ratio:1;border-radius:50%!important;padding:0!important;line-height:1}
+#messenger-app .avatar,#messenger-app .chat-item .avatar,#messenger-app .conversation-head .avatar,
+#messenger-app .profile-top-avatar,#messenger-app .preview-avatar{
+ flex:0 0 auto!important;aspect-ratio:1/1!important;width:44px;height:44px;min-width:44px;min-height:44px;
+ border-radius:50%!important;overflow:hidden!important;display:grid;place-items:center;
+}
+#messenger-app .avatar img,#messenger-app .profile-top-avatar img{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important}
+#messenger-app .avatar-small{width:35px;height:35px;min-width:35px;min-height:35px}
+#messenger-app .profile-top-avatar{width:34px;height:34px;min-width:34px;min-height:34px}
+#messenger-app .chat-item{min-width:0}
+#messenger-app .chat-item-copy,#messenger-app .chat-item-top{min-width:0}
+#messenger-app .chat-item-top b,#messenger-app .chat-preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#messenger-app button{flex-shrink:0}
+#messenger-app .round-btn,#messenger-app .send-btn{aspect-ratio:1/1;flex:0 0 auto}
+#messenger-app .composer{min-width:0}
+#messenger-app .composer textarea{width:100%;min-width:0}
+@media(max-width:950px) and (min-width:701px){
+ #messenger-app.app-shell{grid-template-columns:190px minmax(0,1fr)!important}
+ #messenger-app .messenger-layout{grid-template-columns:minmax(230px,290px) minmax(0,1fr)!important}
+ #messenger-app .main{padding-left:16px!important;padding-right:16px!important}
+}
+@media(max-width:700px){
+ body:has(#messenger-app:not([hidden])){height:100dvh;overflow:hidden}
+ #messenger-app.app-shell{display:block!important;height:100dvh;min-height:0!important;padding:0 0 calc(62px + env(safe-area-inset-bottom))!important}
+ #messenger-app .sidebar{display:none!important}
+ #messenger-app .main{height:calc(100dvh - 62px - env(safe-area-inset-bottom));max-height:none;padding:0 10px 8px!important;overflow:hidden!important}
+ #messenger-app .topbar{height:66px;min-height:66px;flex:0 0 66px;margin:0 0 8px!important}
+ #messenger-app .messenger-layout{display:block!important;height:calc(100% - 74px)!important;min-height:0!important;max-height:none!important;position:relative}
+ #messenger-app .chat-list-panel{height:100%;width:100%;border:0!important}
+ #messenger-app .conversation{display:none!important;position:absolute;inset:0;width:100%;height:100%;z-index:2}
+ #messenger-app #chat-panel.chat-open .chat-list-panel{display:none!important}
+ #messenger-app #chat-panel.chat-open .conversation{display:flex!important}
+ #messenger-app .chat-item .avatar{width:44px;height:44px;min-width:44px;min-height:44px}
+ #messenger-app .mobile-nav{height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ #messenger-app .content-panel{height:calc(100% - 74px);margin:0!important;padding:18px 5px 25px;overflow-y:auto}
+ #messenger-app .topbar-actions{gap:5px}
+ #messenger-app #global-search-open,#messenger-app #chat-menu-open,#messenger-app #top-profile{width:38px;height:38px;min-width:38px;padding:0;display:grid;place-items:center}
+}
+@media(max-width:360px){
+ #messenger-app .topbar h1{font-size:17px!important}
+ #messenger-app .topbar-actions{gap:3px}
+ #messenger-app #global-search-open,#messenger-app #chat-menu-open,#messenger-app #top-profile{width:34px;height:34px;min-width:34px}
+}
+
+/* Invite page: lively, polished motion without layout-shifting */
+#landing:before,#landing:after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.5}
+#landing:before{width:330px;height:330px;right:-110px;top:125px;background:radial-gradient(circle,#b8efd0 0%,rgba(184,239,208,0) 70%);animation:landing-orbit 13s ease-in-out infinite alternate}
+#landing:after{width:270px;height:270px;left:-100px;bottom:140px;background:radial-gradient(circle,#d8d1ff 0%,rgba(216,209,255,0) 70%);animation:landing-orbit 16s ease-in-out infinite alternate-reverse}
+#landing .landing-nav,#landing main,#landing .landing-footer{position:relative;z-index:1}
+#landing .hero-copy{animation:landing-rise .8s cubic-bezier(.2,.75,.25,1) both}
+#landing .hero-visual{animation:landing-rise .95s .12s cubic-bezier(.2,.75,.25,1) both}
+#landing .preview-window{transform-origin:50% 55%;animation:preview-float 7s ease-in-out infinite}
+#landing .visual-glow{animation:glow-breathe 5s ease-in-out infinite alternate}
+#landing .floating-note{animation:note-float 4.5s ease-in-out infinite}
+#landing .landing-logo{animation:logo-pulse 3.8s ease-in-out infinite}
+#landing .hero-kicker span{animation:status-pulse 2s ease-out infinite}
+#landing .preview-contact.selected{animation:selected-glow 3.2s ease-in-out infinite}
+#landing .bubble.mine{animation:bubble-in .55s .45s both}
+#landing .bubble.theirs{animation:bubble-in .55s .2s both}
+#landing .feature-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+#landing .feature-card:hover{transform:translateY(-7px);box-shadow:0 18px 38px #264a361c;border-color:#c8e8d4}
+#landing .feature-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#landing .feature-card:hover .feature-icon{transform:rotate(-8deg) scale(1.09)}
+#landing .hero-cta{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+#landing .hero-cta:hover{transform:translateY(-3px);box-shadow:0 15px 32px #1db87945}
+#landing .hero-cta span{display:inline-block;transition:transform .25s ease}
+#landing .hero-cta:hover span{transform:translate(3px,-3px)}
+#landing .bottom-cta{position:relative;overflow:hidden}
+#landing .bottom-cta:after{content:"✦";position:absolute;right:30%;top:-25px;font-size:110px;color:#ffffff55;transform:rotate(18deg);pointer-events:none;animation:star-drift 9s ease-in-out infinite}
+@keyframes landing-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes preview-float{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-10px) rotate(-.3deg)}}
+@keyframes note-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes landing-orbit{from{transform:translate3d(0,-12px,0) scale(.92)}to{transform:translate3d(18px,22px,0) scale(1.08)}}
+@keyframes glow-breathe{from{opacity:.3;transform:scale(.92)}to{opacity:.62;transform:scale(1.08)}}
+@keyframes logo-pulse{0%,100%{box-shadow:0 7px 18px #1db87933}50%{box-shadow:0 8px 28px #1db87970}}
+@keyframes status-pulse{0%{box-shadow:0 0 0 0 #20bd7b40}70%{box-shadow:0 0 0 9px #20bd7b00}100%{box-shadow:0 0 0 0 #20bd7b00}}
+@keyframes selected-glow{0%,100%{box-shadow:inset 0 0 0 0 #1db87900}50%{box-shadow:inset 0 0 0 1px #1db87925}}
+@keyframes bubble-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes star-drift{0%,100%{transform:translateY(0) rotate(18deg)}50%{transform:translateY(12px) rotate(28deg)}}
+@media(max-width:700px){
+ #landing .landing-nav{height:68px;padding:0 17px}
+ #landing .landing-nav nav{gap:12px}
+ #landing .landing-nav nav a{font-size:10px}
+ #landing .hero{min-height:0;padding:40px 18px 45px;grid-template-columns:1fr;gap:15px}
+ #landing .hero h1{font-size:clamp(42px,12vw,58px);letter-spacing:-2px}
+ #landing .hero-visual{padding:10px 5px 35px}
+ #landing .preview-window{transform:none}
+ #landing .floating-note{right:0;bottom:0}
+ #landing .features{padding:48px 18px 55px}
+ #landing .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #landing .feature-card{padding:17px 14px}
+ #landing .bottom-cta{margin:0 16px 38px;padding:25px 22px;align-items:flex-start;flex-direction:column}
+ #landing .landing-footer{padding:20px 18px 26px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ #landing *,#landing *:before,#landing *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
