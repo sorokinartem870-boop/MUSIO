@@ -560,3 +560,109 @@
 .rt-app:not(.rt-dark) .rt-rail>.rt-rail-bottom>button.active{color:#21875a;background:#e8f7ee}
 .rt-app:not(.rt-dark) :is(input,textarea,select,.rt-search){background:#ffffff;color:#315342;border-color:#dcebe3}
 .rt-app:not(.rt-dark) .paywall{background:#ffffff;color:#315342;border-color:#dcebe3}
+
+
+
+/* MUSIO desktop: Telegram-like oval navigation and liquid-glass surfaces. */
+@media(min-width:768px){
+  .rt-app:not(.rt-dark){
+    background:
+      radial-gradient(ellipse at 18% 8%,rgba(106,220,170,.17),transparent 38%),
+      radial-gradient(ellipse at 90% 82%,rgba(111,194,214,.15),transparent 42%),
+      #f2faf6;
+  }
+  .rt-app:not(.rt-dark) .rt-rail{
+    width:74px;
+    padding:17px 10px;
+    background:rgba(255,255,255,.52);
+    border-right:1px solid rgba(255,255,255,.78);
+    box-shadow:inset -1px 0 rgba(68,139,102,.06),8px 0 30px rgba(44,100,72,.045);
+    backdrop-filter:blur(24px) saturate(155%);
+    -webkit-backdrop-filter:blur(24px) saturate(155%);
+  }
+  .rt-app:not(.rt-dark) .rt-rail>button,
+  .rt-app:not(.rt-dark) .rt-rail-bottom>button{
+    width:48px;height:44px;min-height:44px;
+    border:1px solid rgba(255,255,255,.72);
+    border-radius:999px;
+    background:rgba(255,255,255,.46);
+    color:#6d8879;
+    box-shadow:0 4px 13px rgba(46,111,76,.055),inset 0 1px rgba(255,255,255,.9);
+    transition:background .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease;
+  }
+  .rt-app:not(.rt-dark) .rt-rail>button.active,
+  .rt-app:not(.rt-dark) .rt-rail-bottom>button.active{
+    background:linear-gradient(145deg,rgba(215,247,229,.96),rgba(233,250,240,.78));
+    border-color:rgba(75,190,127,.3);
+    color:#168b59;
+    box-shadow:0 5px 17px rgba(39,184,121,.15),inset 0 1px rgba(255,255,255,.95);
+  }
+  .rt-app:not(.rt-dark) .rt-rail>button:hover,
+  .rt-app:not(.rt-dark) .rt-rail-bottom>button:hover{
+    background:rgba(255,255,255,.9);
+    color:#168b59;
+    transform:translateY(-1px);
+    box-shadow:0 7px 19px rgba(39,120,79,.11),inset 0 1px #fff;
+  }
+  .rt-app:not(.rt-dark) .rt-rail-bottom>button.rt-me{
+    border-radius:999px;
+    background:rgba(255,255,255,.56);
+    color:#47745b;
+  }
+  .rt-app:not(.rt-dark) .rt-sidebar,
+  .rt-app:not(.rt-dark) .rt-conversation{
+    background:rgba(255,255,255,.48);
+    backdrop-filter:blur(26px) saturate(155%);
+    -webkit-backdrop-filter:blur(26px) saturate(155%);
+  }
+  .rt-app:not(.rt-dark) .rt-sidebar{
+    border-right:1px solid rgba(255,255,255,.78);
+    box-shadow:8px 0 28px rgba(46,100,72,.035);
+  }
+  .rt-app:not(.rt-dark) .rt-sidebar>header,
+  .rt-app:not(.rt-dark) .rt-conversation>header,
+  .rt-app:not(.rt-dark) .rt-conversation>footer{
+    background:rgba(255,255,255,.52);
+    border-color:rgba(255,255,255,.82);
+    backdrop-filter:blur(22px) saturate(150%);
+    -webkit-backdrop-filter:blur(22px) saturate(150%);
+  }
+  .rt-app:not(.rt-dark) .rt-search,
+  .rt-app:not(.rt-dark) .rt-person-search,
+  .rt-app:not(.rt-dark) .rt-conversation footer textarea{
+    background:rgba(255,255,255,.58);
+    border:1px solid rgba(255,255,255,.88);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 5px 18px rgba(55,112,79,.045);
+    backdrop-filter:blur(14px);
+  }
+  .rt-app:not(.rt-dark) .rt-list>button.active,
+  .rt-app:not(.rt-dark) .rt-list>button:hover{
+    background:rgba(222,246,232,.72);
+    box-shadow:inset 0 1px rgba(255,255,255,.9),0 4px 14px rgba(52,130,83,.06);
+  }
+  .rt-app:not(.rt-dark) .rt-bubble{
+    border:1px solid rgba(255,255,255,.88);
+    background:rgba(255,255,255,.72);
+    box-shadow:0 7px 22px rgba(47,103,71,.065),inset 0 1px rgba(255,255,255,.95);
+    backdrop-filter:blur(16px) saturate(145%);
+    -webkit-backdrop-filter:blur(16px) saturate(145%);
+  }
+  .rt-app:not(.rt-dark) .rt-bubble.mine{
+    background:rgba(218,245,228,.82);
+    border-color:rgba(176,229,195,.72);
+  }
+  .rt-app:not(.rt-dark) .rt-encryption{
+    background:rgba(255,255,255,.55);
+    border-color:rgba(255,255,255,.86);
+    backdrop-filter:blur(14px);
+  }
+  .rt-app:not(.rt-dark) .rt-newchat,
+  .rt-app:not(.rt-dark) .incoming-call,
+  .rt-app:not(.rt-dark) .paywall{
+    background:rgba(250,255,252,.82);
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 24px 70px rgba(40,91,62,.16),inset 0 1px rgba(255,255,255,.95);
+    backdrop-filter:blur(28px) saturate(155%);
+    -webkit-backdrop-filter:blur(28px) saturate(155%);
+  }
+}
