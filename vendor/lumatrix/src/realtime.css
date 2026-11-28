@@ -537,3 +537,26 @@
   .rt-app .rt-contact small{font-size:calc(10.5px + var(--user-boost, 0px))}
   .rt-app .rt-rail-bottom>button span{font-size:11.5px}
 }
+
+
+/* MUSIO light palette: neutral green surfaces, no charcoal, brown or gold accents. */
+.rt-app:not(.rt-dark){
+ --bg:#f4faf7;--p:#ffffff;--p2:#eef7f2;--t:#315342;--m:#71877b;--l:#dcebe3;--mine:#e4f6eb;
+ color:var(--t);background:var(--bg);
+}
+.rt-app:not(.rt-dark) .rt-rail,
+.rt-app:not(.rt-dark) .rt-sidebar,
+.rt-app:not(.rt-dark) .rt-conversation>header{background:#f9fcfa;border-color:#e0eee6}
+.rt-app:not(.rt-dark) .rt-messages{background-color:#f4faf7}
+.rt-app:not(.rt-dark) .rt-bubble{background:#ffffff;color:#315342;box-shadow:0 4px 14px rgba(49,105,76,.06)}
+.rt-app:not(.rt-dark) .rt-bubble.mine{background:#e4f6eb;color:#315342}
+.rt-app:not(.rt-dark) .rt-rail>button.active,
+.rt-app:not(.rt-dark) .rt-rail button:hover,
+.rt-app:not(.rt-dark) .rt-list>button.active{background:#e8f7ee;color:#21875a}
+.rt-app:not(.rt-dark) .rt-rail>.rt-logo.musio-brand-mark{background:linear-gradient(145deg,#38c98b,#218e68)!important;border-color:#d7eee2;box-shadow:0 5px 14px rgba(39,145,96,.15)}
+.rt-app:not(.rt-dark) .rt-rail>.rt-logo.musio-brand-mark>span{color:#ffffff!important;text-shadow:none}
+.rt-app:not(.rt-dark) .rt-rail>.rt-rail-bottom>button,
+.rt-app:not(.rt-dark) .rt-rail>.rt-rail-bottom>button.rt-me{color:#71877b}
+.rt-app:not(.rt-dark) .rt-rail>.rt-rail-bottom>button.active{color:#21875a;background:#e8f7ee}
+.rt-app:not(.rt-dark) :is(input,textarea,select,.rt-search){background:#ffffff;color:#315342;border-color:#dcebe3}
+.rt-app:not(.rt-dark) .paywall{background:#ffffff;color:#315342;border-color:#dcebe3}
