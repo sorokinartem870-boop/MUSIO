@@ -139,3 +139,10 @@ Release remains blocked on a separate approved production migration, two-account
 - Reviewed the registration handler: it still calls the existing username signup flow, authenticates with the existing login flow, stores the returned Supabase session, and only then redirects to `/MUSIO/messenger/`.
 - Parsed root `app.js` successfully with the JavaScript parser; CSS brace counts are balanced on both branches.
 - These are static source checks, not browser tests. No production files were deployed or changed.
+
+## Failed media-send cleanup — 2026-11-28
+
+- If a media message or uploaded custom sticker cannot be inserted into `messages` after its Storage upload succeeds, the client now removes the just-uploaded object from `chat-media`.
+- This prevents orphaned private media objects from accumulating after a failed message insert. The existing user-facing error notice is preserved.
+- Cleanup uses the same authenticated user's upload path, so no broader Storage policy is required.
+- CI verification is running for commit `cfa54149b90532fc78dc9ba2cb7af2087926c157`; no production database or Pages changes were made.
