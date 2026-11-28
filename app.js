@@ -333,12 +333,6 @@ init().catch(e=>toast(e.message||"Ошибка подключения"));
 function enterMessenger(register=false){
   if(!user){$("#landing").hidden=false;$("#messenger-app").hidden=true;$("#mobile-nav").hidden=true;showAuth(register);return}
   window.location.assign("/MUSIO/messenger/");
-  return;
-  $("#landing").hidden=true;
-  $("#messenger-app").hidden=false;
-  $("#mobile-nav").hidden=false;
-  window.scrollTo({top:0,behavior:"instant"});
-  if(register&&!user)showAuth(true);
 }
 function returnToLanding(){
   $("#messenger-app").hidden=true;
