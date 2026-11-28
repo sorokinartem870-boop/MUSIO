@@ -2386,3 +2386,70 @@ html[data-theme="light"] #messenger-app .conversation{
   0%{transform:translateX(-2%) rotate(-2deg) scaleY(.88)}
   100%{transform:translateX(3%) rotate(2deg) scaleY(1.12)}
 }
+
+
+/* MUSIO light theme: remove black, charcoal, brown and gold styling. */
+html[data-theme="light"]{
+ --bg:#f4faf7!important;--surface:#ffffff!important;--surface2:#eef7f2!important;
+ --line:#dcebe3!important;--text:#284638!important;--muted:#71877b!important;
+ --accent:#27b879!important;--accent-dark:#e5f7ed!important;
+}
+html[data-theme="light"] body,
+html[data-theme="light"] #messenger-app,
+html[data-theme="light"] .landing{
+ background:#f4faf7!important;color:#284638!important;
+}
+html[data-theme="light"] #messenger-app .sidebar,
+html[data-theme="light"] #messenger-app .chat-list-panel,
+html[data-theme="light"] #messenger-app .conversation,
+html[data-theme="light"] #messenger-app .content-panel,
+html[data-theme="light"] #messenger-app .topbar,
+html[data-theme="light"] #messenger-app .mobile-nav{
+ background:#f8fcf9!important;color:#284638!important;border-color:#e0eee6!important;
+}
+html[data-theme="light"] #messenger-app .profile-hero,
+html[data-theme="light"] #messenger-app .profile-section,
+html[data-theme="light"] #messenger-app .settings-card,
+html[data-theme="light"] #messenger-app .hint-card,
+html[data-theme="light"] #messenger-app .device-card,
+html[data-theme="light"] #messenger-app .call-panel,
+html[data-theme="light"] #messenger-app .person-card,
+html[data-theme="light"] #messenger-app .chat-item.active,
+html[data-theme="light"] #messenger-app .saved-chat-item{
+ background:#ffffff!important;border-color:#e0eee6!important;color:#315342!important;
+ box-shadow:0 8px 24px rgba(49,105,76,.07)!important;
+}
+html[data-theme="light"] #messenger-app :is(h1,h2,h3,h4,b,strong,label,.user-info,.chat-item-top),
+html[data-theme="light"] .landing :is(h1,h2,h3,h4,b,strong){color:#315342!important}
+html[data-theme="light"] #messenger-app :is(p,small,time,.muted),
+html[data-theme="light"] .landing :is(p,small){color:#71877b!important}
+html[data-theme="light"] #messenger-app :is(input,textarea,select,.search-box),
+html[data-theme="light"] #messenger-app .composer textarea{
+ background:#ffffff!important;color:#315342!important;border-color:#dcebe3!important;
+}
+html[data-theme="light"] #messenger-app .message.mine,
+html[data-theme="light"] #messenger-app .saved-chat-row,
+html[data-theme="light"] #messenger-app .group-avatar,
+html[data-theme="light"] #messenger-app .group-chip,
+html[data-theme="light"] #messenger-app .message-author{
+ background:#e8f7ee!important;color:#25865a!important;border-color:#d6eee0!important;
+}
+html[data-theme="light"] #messenger-app :is(.primary-btn,.send-btn,.paper-fab,.paper-search-submit),
+html[data-theme="light"] .landing .hero-cta,
+html[data-theme="light"] .landing .landing-login{
+ background:#27b879!important;color:#ffffff!important;border-color:#27b879!important;
+ box-shadow:0 5px 16px rgba(39,184,121,.16)!important;
+}
+html[data-theme="light"] #messenger-app :is(.primary-btn,.send-btn,.paper-fab,.paper-search-submit):hover,
+html[data-theme="light"] .landing .hero-cta:hover{background:#1da66b!important}
+html[data-theme="light"] #messenger-app .message:not(.mine){background:#ffffff!important;color:#315342!important}
+html[data-theme="light"] #messenger-app .modal-card,
+html[data-theme="light"] #messenger-app .paper-sheet-inner,
+html[data-theme="light"] #messenger-app .rt-modal,
+html[data-theme="light"] #messenger-app dialog[open]{background:#ffffff!important;color:#315342!important;border-color:#e0eee6!important}
+html[data-theme="light"] #messenger-app :is(.danger-btn,.group-danger-actions button){color:#a64d4d!important}
+html[data-theme="light"] .landing .features{background:linear-gradient(180deg,#f1faf5,#f7fbf9)!important}
+html[data-theme="light"] .landing .bottom-cta{background:#e8f7ee!important;color:#315342!important}
+html[data-theme="light"] .landing .preview-chat{background:#f7fbf8!important}
+html[data-theme="light"] .landing .preview-bubbles .bubble{color:#466653!important}
+html[data-theme="light"] .landing .preview-bubbles .bubble.mine{background:#e4f6eb!important}
