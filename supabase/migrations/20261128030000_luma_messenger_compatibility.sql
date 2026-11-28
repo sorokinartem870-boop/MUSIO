@@ -405,3 +405,29 @@ begin
   begin alter publication supabase_realtime add table public.poll_votes;
   exception when duplicate_object then null; end;
 end $$;
+
+
+create or replace function public.set_disappearing_messages(target_conversation uuid,timer_seconds integer)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'Authentication required'; end if;
+  if timer_seconds is not null and timer_seconds not in (86400,604800,7776000) then
+    raise exception 'Unsupported disappearing-message interval';
+  end if;
+  if not exists (
+    select 1 from public.conversation_members
+    where conversation_id=target_conversation and user_id=me
+  ) then raise exception 'Conversation membership required'; end if;
+  update public.conversations
+  set disappearing_seconds=timer_seconds
+  where id=target_conversation;
+  if not found then raise exception 'Conversation not found'; end if;
+end;
+$$;
+revoke all on function public.set_disappearing_messages(uuid,integer) from public,anon;
+grant execute on function public.set_disappearing_messages(uuid,integer) to authenticated;
