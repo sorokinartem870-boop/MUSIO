@@ -30,8 +30,8 @@ export default defineConfig({
           { src: `${base}icons/icon.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
         ],
         shortcuts: [
-          { name: 'New chat', short_name: 'New chat', description: 'Start a conversation', url: `${base}?action=new-chat`, icons: [{ src: `${base}icons/icon-192.png`, sizes: '192x192' }] },
-          { name: 'Calls', short_name: 'Calls', description: 'Open recent calls', url: `${base}?section=calls`, icons: [{ src: `${base}icons/icon-192.png`, sizes: '192x192' }] }
+          { name: 'New chat', short_name: 'New chat', description: 'Start a conversation', url: `${base}?action=new-chat`, icons: [{ src: `${base}icons/icon.svg`, sizes: 'any', type: 'image/svg+xml' }] },
+          { name: 'Calls', short_name: 'Calls', description: 'Open recent calls', url: `${base}?section=calls`, icons: [{ src: `${base}icons/icon.svg`, sizes: 'any', type: 'image/svg+xml' }] }
         ]
       },
       workbox: {
