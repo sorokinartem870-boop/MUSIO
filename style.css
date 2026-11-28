@@ -348,3 +348,21 @@ body{background:radial-gradient(ellipse at 82% -10%,#29351e 0,transparent 32%),r
 @media(max-width:390px){.hero h1{font-size:48px}.hero{min-height:370px}.crumb{letter-spacing:.7px}.section-top h2{font-size:19px}.track-action{width:28px}.track-duration{display:none}}
 
 .quick-search svg{width:20px;height:20px;flex:0 0 auto}.mobile-nav .nav-item svg{width:18px;height:18px;stroke-width:1.8}.playlist-heading button svg{width:17px;height:17px}
+
+/* Live release shelf */
+.release-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:14px 0 24px}
+.release-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:10px;border:1px solid #ffffff12;border-radius:16px;background:linear-gradient(155deg,#ffffff0b,#ffffff03);text-decoration:none;color:inherit;transition:transform .22s,border-color .22s,background .22s}
+.release-card:hover{transform:translateY(-4px);border-color:#c8f36a66;background:#c8f36a0b}
+.release-art{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:11px;background:linear-gradient(135deg,#35432c,#1b2420);display:grid;place-items:center}
+.release-art img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.release-card:hover .release-art img{transform:scale(1.045)}
+.release-art>span:first-child{font-size:30px;color:#c8f36a}
+.release-number{position:absolute;top:8px;left:8px;padding:4px 7px;border-radius:6px;background:#090d0dbd;color:#e8f4dc;font-size:9px;letter-spacing:1px}
+.release-info{display:grid;gap:5px;padding:11px 2px 3px;min-width:0}
+.release-info b{font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.release-info span{font-size:10px;color:#aab4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.release-info small{font-size:9px;color:#78838f}
+.release-open{position:absolute;right:17px;bottom:18px;color:#c8f36a;font-size:14px;opacity:0;transform:translateY(3px);transition:.2s}
+.release-card:hover .release-open{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){.release-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.release-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.release-card{padding:8px}.release-info{padding:8px 1px 2px}.release-info b{font-size:11px}.release-info span{font-size:9px}}
