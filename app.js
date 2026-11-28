@@ -177,5 +177,4 @@ document.addEventListener("click",e=>{
  if(e.target.closest("#emoji-toggle")){$("#paper-sticker-tray").hidden=true;$("#paper-emoji-tray").hidden=!$("#paper-emoji-tray").hidden}
  if(e.target.closest("#sticker-toggle")){$("#paper-emoji-tray").hidden=true;$("#paper-sticker-tray").hidden=!$("#paper-sticker-tray").hidden}
  const pick=e.target.closest("#paper-emoji-tray button,#paper-sticker-tray button");if(pick){const input=$("#message-input");input.value+=pick.textContent;input.focus();$("#paper-emoji-tray").hidden=true;$("#paper-sticker-tray").hidden=true}
- if(e.target.closest(".player-close"))$("#paper-player")?.remove();
 });
