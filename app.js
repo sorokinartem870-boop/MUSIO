@@ -31,3 +31,23 @@ document.addEventListener("click",e=>{const panel=e.target.closest("[data-panel]
 $("#auth-form").addEventListener("submit",authSubmit);$("#auth-switch").addEventListener("click",()=>showAuth(!registerMode));$("#chat-search").addEventListener("input",renderChatList);$("#people-search").addEventListener("input",e=>{clearTimeout(peopleTimer);const q=e.target.value;peopleTimer=setTimeout(()=>searchPeople(q,"#people-results"),280)});$("#new-chat-search").addEventListener("input",e=>{clearTimeout(chatTimer);const q=e.target.value;chatTimer=setTimeout(()=>searchPeople(q,"#new-chat-results"),250)});document.addEventListener("submit",e=>{if(e.target.id==="composer")sendMessage(e);if(e.target.id==="settings-form")saveSettings(e)});document.addEventListener("keydown",e=>{if(e.target.id==="message-input"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#composer").requestSubmit()}});
 async function init(){const {data:{session}}=await db.auth.getSession();if(session){try{await startSession(session.user)}catch(e){toast(e.message)}}else updateGuest();db.auth.onAuthStateChange((_event,s)=>{if(s&&!user)startSession(s.user).catch(e=>toast(e.message));else if(!s&&user){user=null;profile=null;updateGuest()}});$("#connection-label").textContent="Готов к работе"}
 init().catch(e=>toast(e.message||"Ошибка подключения"));
+/* Landing-to-messenger navigation */
+function enterMessenger(register=false){
+  $("#landing").hidden=true;
+  $("#messenger-app").hidden=false;
+  $("#mobile-nav").hidden=false;
+  window.scrollTo({top:0,behavior:"instant"});
+  if(register&&!user)showAuth(true);
+}
+function returnToLanding(){
+  $("#messenger-app").hidden=true;
+  $("#mobile-nav").hidden=true;
+  $("#landing").hidden=false;
+  $("#chat-panel").classList.remove("chat-open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-enter-app]")){enterMessenger(false);if(!user)showAuth(false)}
+  if(e.target.closest("[data-enter-register]"))enterMessenger(true);
+  if(e.target.closest("#back-home,#app-brand")){e.preventDefault();returnToLanding()}
+});
