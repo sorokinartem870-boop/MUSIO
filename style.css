@@ -2268,3 +2268,14 @@ html[data-theme="light"] #messenger-app .conversation{
 .group-create-hint{font-size:11px;color:#8b8b8b;text-align:center;margin:10px 0 0}
 #group-create-submit:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:640px){.group-avatar{width:40px;height:40px;flex-basis:40px}.group-avatar-small{width:38px;height:38px;flex-basis:38px}}
+
+/* MUSIO message controls */
+#messenger-app .message{position:relative}
+#messenger-app .message-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:7px;opacity:.72}
+#messenger-app .message-actions button{border:1px solid rgba(75,88,98,.22);border-radius:8px;background:rgba(255,255,255,.62);color:inherit;padding:4px 8px;font:600 10px/1.2 inherit;cursor:pointer}
+#messenger-app .message-actions button:hover{background:#fff0a6;border-color:rgba(75,88,98,.4)}
+#messenger-app .message-edited{display:block;margin-top:4px;font-size:10px;opacity:.62;text-align:right}
+#messenger-app .deleted-message{opacity:.68}
+#messenger-app .deleted-message p{font-style:italic}
+@media(hover:hover){#messenger-app .message-actions{opacity:0;transition:opacity .15s ease}#messenger-app .message:hover .message-actions,#messenger-app .message:focus-within .message-actions{opacity:1}}
+@media(max-width:700px){#messenger-app .message-actions{opacity:1}#messenger-app .message-actions button{min-height:28px;padding:5px 9px}}
