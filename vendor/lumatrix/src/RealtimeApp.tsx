@@ -211,7 +211,7 @@ export default function RealtimeApp({session}:{session:Session}){
   playChime()
   if(notifyOn&&typeof Notification!=='undefined'&&Notification.permission==='granted'&&hidden){
    try{
-    const n=new Notification(from,{body:preview,tag:msg.conversation_id,icon:`${import.meta.env.BASE_URL}icons/icon-192.png`,badge:`${import.meta.env.BASE_URL}icons/icon-192.png`})
+    const n=new Notification(from,{body:preview,tag:msg.conversation_id,icon:`${import.meta.env.BASE_URL}icons/icon.svg`,badge:`${import.meta.env.BASE_URL}icons/icon.svg`})
     n.onclick=()=>{window.focus();setSection('chats');void openConversation(msg.conversation_id);n.close()}
    }catch{/* notification construction can fail on some platforms */}
   }
