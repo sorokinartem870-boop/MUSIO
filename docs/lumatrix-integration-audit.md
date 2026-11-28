@@ -62,3 +62,18 @@ Keep the existing MUSIO landing/invitation site, logo/brand, registration/login 
 - Production publication remains gated: this branch build must not deploy Pages; the workflow deploy job is restricted to `main`.
 - The Supabase compatibility migration remains unapplied to production. Apply only after a separate reviewed approval and backup/rollback plan.
 - Browser checks still required: existing MUSIO login/session handoff, direct and group messaging across two accounts, media upload/download, notifications, and mobile layout.
+
+## Additional release security and Realtime review — 2026-11-28
+
+A read-only review of the current production Supabase project found that only `conversation_members` and `messages` are presently in the `supabase_realtime` publication. The Luma client subscribes to `call_sessions`, `call_signals`, `message_reactions`, and `poll_votes`; those subscriptions would not emit Postgres Changes until the tables are added to the publication.
+
+The compatibility migration was updated to:
+- Add those four event tables to `supabase_realtime` idempotently.
+- Add a trigger that makes call identity fields immutable and restricts call-state transitions, while retaining the existing client call flow.
+- Revoke anonymous/public execution of `is_conversation_member` and revoke direct execution of the auth user trigger function.
+
+The complete migration was executed inside an explicit transaction and rolled back successfully. A follow-up read-only query confirmed no columns/tables/publication entries or function ACL changes persisted in production.
+
+Current production advisor findings still include pre-existing executable SECURITY DEFINER functions and disabled leaked-password protection. The migration addresses the two anonymous function ACL findings above, but these findings remain on production until an approved migration is applied and advisors are rerun.
+
+Release remains blocked on a separate approved production migration, two-account browser testing, and confirming GitHub Pages is configured to deploy from GitHub Actions. No production schema or Pages deployment was changed during this review.
