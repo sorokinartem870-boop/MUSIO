@@ -73,6 +73,41 @@ async function playNotificationSound(){try{const C=window.AudioContext||window.w
 async function saveSettings(e){e.preventDefault();const display_name=$("#settings-name").value.trim();if(!display_name){toast("Укажи отображаемое имя");return}const {data,error}=await db.from("profiles").update({display_name}).eq("id",user.id).select().single();if(error){toast(error.message);return}profile=data;renderSelf();renderSettings();toast("Имя профиля сохранено")}
 
 document.addEventListener("click",async e=>{const panel=e.target.closest("[data-panel]");if(panel)switchPanel(panel.dataset.panel);const open=e.target.closest("[data-open-chat]");if(open)openConversation(open.dataset.openChat);const start=e.target.closest("[data-start-chat]");if(start)startChat(start.dataset.startChat);if(e.target.closest("#new-chat,#top-new-chat,#empty-new-chat"))openNewChat();if(e.target.closest("#top-profile"))switchPanel("settings");if(e.target.closest("#profile-menu"))switchPanel("settings");if(e.target.closest("#edit-profile-focus"))$("#settings-name")?.focus();const setting=e.target.closest("[data-profile-setting]");if(setting){settingsSection=setting.dataset.profileSetting;renderSettings()}if(e.target.closest("#back-settings")){settingsSection="home";renderSettings()}if(e.target.closest("#remove-avatar"))removeAvatar();if(e.target.closest("#export-data"))exportUserData();if(e.target.closest("#clear-site-cache")){if("caches" in window)caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).then(()=>toast("Кэш сайта очищен"));else toast("В браузере нет доступного кэша")}if(e.target.closest("#logout-all-devices")&&confirm("Завершить все сеансы MUSIO, включая этот?"))db.auth.signOut({scope:"global"}).then(()=>{user=null;profile=null;profileSettings={};updateGuest();returnToLanding();toast("Все сеансы завершены")}).catch(err=>toast(err.message));const pref=e.target.closest("[data-pref]");if(pref){const key=pref.dataset.pref;let val=!profileSettings[key];if(key==="notifications_enabled"&&val&&"Notification" in window&&Notification.permission==="default"){const permission=await Notification.requestPermission();if(permission!=="granted")val=false}persistProfileSettings({[key]:val}).then(ok=>{if(ok)toast("Настройка сохранена")})}const theme=e.target.closest("[data-theme-choice]");if(theme)persistProfileSettings({theme:theme.dataset.themeChoice}).then(ok=>{if(ok)toast("Тема сохранена")});if(e.target.closest("#back-to-list"))$("#chat-panel").classList.remove("chat-open");if(e.target.closest("[data-dismiss]"))e.target.closest("dialog").close();if(e.target.closest("#settings-login"))showAuth();if(e.target.closest("#settings-logout"))signOut()});
+async function usernameAuth(action,username,password,display_name=""){
+ const response=await fetch(SUPABASE_URL+"/functions/v1/username-auth",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},
+  body:JSON.stringify({action,username,password,display_name})
+ });
+ let result={};try{result=await response.json()}catch{}
+ if(!response.ok||result.error)throw new Error(result.error||"Не удалось выполнить запрос.");
+ return result;
+}
+async function authSubmit(e){
+ e.preventDefault();
+ const button=$("#auth-submit"),note=$("#auth-note");
+ const username=$("#username").value.trim().toLowerCase(),password=$("#password").value;
+ const display_name=$("#display-name").value.trim();
+ if(registerMode&&!display_name){note.textContent="Укажи отображаемое имя.";$("#display-name").focus();return}
+ button.disabled=true;note.textContent=registerMode?"Создаём аккаунт…":"Выполняем вход…";note.classList.add("loading");
+ try{
+  if(registerMode){
+   await usernameAuth("signup",username,password,display_name);
+  }
+  const result=await usernameAuth("login",username,password);
+  if(!result.session)throw new Error("Сервер не вернул сессию. Попробуй войти ещё раз.");
+  const {data,error}=await db.auth.setSession(result.session);
+  if(error)throw error;
+  if(!data.user)throw new Error("Не удалось открыть аккаунт.");
+  await startSession(data.user);
+  $("#auth-modal").close();
+  toast(registerMode?"Аккаунт MUSIO создан!":"С возвращением!");
+ }catch(error){
+  note.textContent=error?.message||"Не удалось выполнить вход.";
+ }finally{
+  button.disabled=false;note.classList.remove("loading");
+ }
+}
 $("#auth-form").addEventListener("submit",authSubmit);
 $("#verification-code").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,6)});
 $("#verification-code").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.length===6){e.preventDefault();$("#auth-form").requestSubmit()}});
