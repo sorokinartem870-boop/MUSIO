@@ -403,7 +403,7 @@ with check (
           then option_index < jsonb_array_length(m.metadata->'poll'->'options')
         else false
       end
-      and coalesce((m.metadata->'poll'->>'closed')::boolean,false) = false
+      and m.metadata->'poll'->'closed' is distinct from 'true'::jsonb
   )
 );
 drop policy if exists "Users change own poll votes" on public.poll_votes;
