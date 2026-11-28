@@ -83,6 +83,10 @@ Release remains blocked on a separate approved production migration, two-account
 - Existing `chat-media` bucket policies were reviewed read-only: uploads and reads are limited to authenticated conversation members, and the bucket limit matches the client-side 50 MB limit.
 - The migration, including these call restrictions and the Realtime publication changes, was re-tested inside `BEGIN ... ROLLBACK` and completed successfully.
 
+## Main-branch compatibility review — 2026-11-28
+
+- Compared the current `main` landing app with the integration branch: all 72 named root JavaScript functions found on `main` are present on the integration branch, all 53 landing-page element IDs are present, and all 289 CSS ID selectors from `main` are present. The integration branch adds group-management code and markup rather than dropping those checked entry points. This is a static compatibility check, not a browser regression test.
+
 ## PWA and CI follow-up — 2026-11-28
 
 - Fixed both PWA shortcut icon references: they pointed to a non-existent `icon-192.png`; shortcuts now use the bundled `icons/icon.svg`.
