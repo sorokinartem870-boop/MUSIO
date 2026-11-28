@@ -310,14 +310,27 @@ using (user_id=(select auth.uid()));
 
 drop policy if exists "Members read call sessions" on public.call_sessions;
 create policy "Members read call sessions" on public.call_sessions for select to authenticated
-using (public.is_conversation_member(conversation_id));
+using (
+  public.is_conversation_member(conversation_id)
+  and exists(select 1 from public.conversations c where c.id=conversation_id and c.is_group=false)
+);
 drop policy if exists "Members start calls" on public.call_sessions;
 create policy "Members start calls" on public.call_sessions for insert to authenticated
-with check (started_by=(select auth.uid()) and public.is_conversation_member(conversation_id));
+with check (
+  started_by=(select auth.uid())
+  and public.is_conversation_member(conversation_id)
+  and exists(select 1 from public.conversations c where c.id=conversation_id and c.is_group=false)
+);
 drop policy if exists "Members update calls" on public.call_sessions;
 create policy "Members update calls" on public.call_sessions for update to authenticated
-using (public.is_conversation_member(conversation_id))
-with check (public.is_conversation_member(conversation_id));
+using (
+  public.is_conversation_member(conversation_id)
+  and exists(select 1 from public.conversations c where c.id=conversation_id and c.is_group=false)
+)
+with check (
+  public.is_conversation_member(conversation_id)
+  and exists(select 1 from public.conversations c where c.id=conversation_id and c.is_group=false)
+);
 
 -- Call participants may change only the call state/timestamps, never reassign
 -- a call to another conversation or impersonate its initiator.
@@ -364,10 +377,10 @@ for each row execute function public.guard_musio_call_session_update();
 
 drop policy if exists "Members read call signals" on public.call_signals;
 create policy "Members read call signals" on public.call_signals for select to authenticated
-using (exists(select 1 from public.call_sessions c where c.id=call_id and public.is_conversation_member(c.conversation_id)));
+using (exists(select 1 from public.call_sessions c join public.conversations cv on cv.id=c.conversation_id where c.id=call_id and cv.is_group=false and public.is_conversation_member(c.conversation_id)));
 drop policy if exists "Members send call signals" on public.call_signals;
 create policy "Members send call signals" on public.call_signals for insert to authenticated
-with check (sender_id=(select auth.uid()) and exists(select 1 from public.call_sessions c where c.id=call_id and public.is_conversation_member(c.conversation_id)));
+with check (sender_id=(select auth.uid()) and exists(select 1 from public.call_sessions c join public.conversations cv on cv.id=c.conversation_id where c.id=call_id and cv.is_group=false and public.is_conversation_member(c.conversation_id)));
 drop policy if exists "Users clear own call signals" on public.call_signals;
 create policy "Users clear own call signals" on public.call_signals for delete to authenticated
 using (sender_id=(select auth.uid()) or recipient_id=(select auth.uid()));
