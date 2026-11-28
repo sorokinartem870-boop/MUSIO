@@ -95,3 +95,10 @@ Release remains blocked on a separate approved production migration, two-account
 - Hardened the MUSIO auth gate against a session-restore race: the auth-state subscription is registered before `getSession()`, and a stale session snapshot cannot overwrite a newer sign-in/sign-out event. The gate also handles a rejected session-restore promise and exits its loading state instead of leaving the user on an endless spinner.
 - Scoped GitHub Actions concurrency by branch so a feature-branch build cannot cancel a Pages deployment running from `main`. The auth and workflow changes passed lint, TypeScript/Vite build, site assembly and Pages artifact upload on commit `147620f0681874c3b2c6525c32352efadca09e92`.
 - No browser session or two-account test has been performed. The Pages settings endpoint is not available through the connected GitHub integration, so the repository's Pages source still needs owner-side confirmation.
+
+## Messenger call-path follow-up — 2026-11-28
+
+- Fixed notification icon URLs to use the bundled `icons/icon.svg`; the messenger no longer requests the removed `icon-192.png` asset for system notifications.
+- Hardened direct WebRTC call setup: the client now waits for the Supabase Realtime `call_signals` channel to reach `SUBSCRIBED` (with a bounded timeout) before querying initial signaling messages, instead of relying on a fixed 500 ms delay.
+- Added a pending ICE-candidate queue. Candidates received before the remote offer/answer is installed are buffered and applied immediately after `setRemoteDescription`, avoiding the common early-candidate race that can prevent calls from connecting.
+- These are source-level fixes only. A successful CI build and two-device call test are still required; no production database migration or Pages deployment was performed.
