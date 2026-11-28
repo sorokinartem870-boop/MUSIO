@@ -860,3 +860,64 @@ body:has(#messenger-app:not([hidden])){margin:0!important;overflow:hidden!import
  #messenger-app .paper-fab{right:18px!important;bottom:20px!important;width:58px!important;height:58px!important;border-radius:19px!important}
  #messenger-app .content-panel{height:calc(100dvh - 60px)!important;padding:22px 14px 40px!important}
 }
+
+
+/* MUSIO PAPER — calm graph notebook visual system */
+:root{--paper:#fbfaf5;--paper-grid:rgba(115,151,179,.17);--ink:#20252b;--muted:#858d95;--royal:#244fb8;--butter:#f5e7a7}
+body:has(#messenger-app:not([hidden])){background-color:var(--paper)!important}
+#messenger-app.app-shell,#messenger-app .main{background-color:var(--paper)!important;background-image:linear-gradient(var(--paper-grid) 1px,transparent 1px),linear-gradient(90deg,var(--paper-grid) 1px,transparent 1px)!important;background-size:22px 22px!important;box-shadow:none!important}
+#messenger-app .main{background-image:linear-gradient(var(--paper-grid) 1px,transparent 1px),linear-gradient(90deg,var(--paper-grid) 1px,transparent 1px)!important}
+#messenger-app .topbar{background:rgba(251,250,245,.94)!important;box-shadow:none!important;border-bottom:1px solid rgba(32,37,43,.16)!important;backdrop-filter:none!important}
+#messenger-app .topbar h1,#messenger-app .chat-list-head b,#messenger-app .conversation-empty h2,#messenger-app .panel-heading h2{font-family:'DM Sans','Manrope',sans-serif!important;color:var(--ink)!important}
+#messenger-app .top-icon-btn{width:40px!important;height:40px!important;border:0!important;background:transparent!important;color:#343b42!important;font-size:26px!important;border-radius:50%!important}
+#messenger-app .messenger-layout{background:transparent!important;box-shadow:none!important}
+#messenger-app .chat-list-panel{background:rgba(251,250,245,.68)!important;background-image:linear-gradient(var(--paper-grid) 1px,transparent 1px),linear-gradient(90deg,var(--paper-grid) 1px,transparent 1px)!important;background-size:22px 22px!important;box-shadow:none!important;border-right:1px solid rgba(32,37,43,.15)!important}
+#messenger-app .chat-list-head{background:transparent!important}
+#messenger-app .search-box{background:#fff!important;border:1px solid #252a30!important;border-radius:30px!important;box-shadow:none!important}
+#messenger-app .paper-tabs button{font-family:'DM Sans',sans-serif!important;color:#6d747b!important}
+#messenger-app .paper-tabs button.active{color:#20252b!important;border-bottom-color:#edc943!important}
+#messenger-app .paper-player{display:none!important}
+#messenger-app .chat-row:hover{background:rgba(255,255,255,.55)!important}
+#messenger-app .chat-item.active{background:rgba(255,255,255,.8)!important;box-shadow:inset 3px 0 #e9c94e!important}
+#messenger-app .conversation{background-color:rgba(251,250,245,.35)!important;background-image:linear-gradient(var(--paper-grid) 1px,transparent 1px),linear-gradient(90deg,var(--paper-grid) 1px,transparent 1px)!important;background-size:22px 22px!important}
+#messenger-app .conversation-head,#messenger-app .composer{background:rgba(251,250,245,.94)!important;box-shadow:none!important;backdrop-filter:none!important;border-color:rgba(32,37,43,.16)!important}
+#messenger-app .messages{background-color:transparent!important;background-image:none!important}
+#messenger-app .message{background:#fff!important;border:1px solid rgba(32,37,43,.18)!important;border-radius:19px 19px 19px 5px!important;box-shadow:none!important;color:#20252b!important}
+#messenger-app .message.mine{background:var(--royal)!important;border:1px solid var(--royal)!important;color:#fff!important;border-radius:19px 19px 5px 19px!important;box-shadow:none!important}
+#messenger-app .message.mine time{color:rgba(255,255,255,.72)!important}
+#messenger-app .composer textarea{background:#fff!important;border:1px solid #252a30!important;border-radius:28px!important;box-shadow:none!important}
+#messenger-app .send-btn{background:var(--royal)!important;color:#fff!important;border:0!important;border-radius:50%!important;box-shadow:none!important}
+#messenger-app .paper-fab{background:var(--butter)!important;color:#20252b!important;border:1px solid #20252b!important;border-radius:50%!important;box-shadow:none!important}
+#messenger-app .empty-art{background:var(--butter)!important;border:1px solid #24292f!important;box-shadow:none!important}
+#messenger-app .hint-card,#messenger-app .person-card,#messenger-app .settings-card,#messenger-app .profile-hero,#messenger-app .profile-section{background:rgba(255,255,255,.91)!important;box-shadow:none!important;border:1px solid rgba(32,37,43,.17)!important;border-radius:16px!important}
+#messenger-app .toast{box-shadow:0 6px 22px rgba(20,30,40,.12)!important}
+.paper-sheet,.paper-bottom-sheet{padding:0!important;border:0!important;background:var(--paper)!important;color:var(--ink)!important;box-shadow:none!important}
+.paper-sheet::backdrop,.paper-bottom-sheet::backdrop{background:rgba(28,35,42,.22)!important;backdrop-filter:blur(2px)!important}
+.paper-sheet{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}
+.paper-sheet-inner{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) clamp(18px,4vw,36px) env(safe-area-inset-bottom);background-color:var(--paper);background-image:linear-gradient(var(--paper-grid) 1px,transparent 1px),linear-gradient(90deg,var(--paper-grid) 1px,transparent 1px);background-size:22px 22px}
+.paper-sheet-head{height:62px;min-height:62px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center}
+.paper-sheet-head h2{font-size:18px;font-weight:800;margin:0;letter-spacing:-.3px}
+.paper-back{width:38px;height:38px;border:0;background:transparent;color:#20252b;font-size:30px;line-height:1}
+.paper-search{height:48px;min-height:48px;display:flex;align-items:center;gap:11px;padding:0 16px;border:1.3px solid #20252b;border-radius:28px;background:#fff;box-shadow:none}
+.paper-search span{font-size:23px;color:#30363d}
+.paper-search input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#20252b!important;font:500 15px 'DM Sans',sans-serif!important;box-shadow:none!important}
+.paper-search input::placeholder{color:#92999f}
+.paper-actions{margin-top:19px;border-top:1px solid rgba(32,37,43,.13)}
+.paper-action{width:100%;min-height:76px;display:flex;align-items:center;gap:14px;padding:10px 2px;border:0;border-bottom:1px solid rgba(32,37,43,.13);background:transparent;text-align:left;color:#20252b}
+.paper-action-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;background:var(--butter);color:#20252b;font-size:22px}
+.paper-action>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px}
+.paper-action b{font-size:15px;font-weight:700}
+.paper-action small{font-size:12px;color:#899198}
+.paper-action i{font-style:normal;font-size:26px;color:#92999f}
+.paper-search-results{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;overflow:auto}
+.paper-search-results>p{max-width:290px;text-align:center;color:#8a9299;font-size:13px;line-height:1.6}
+.paper-search-results .modal-person{width:100%;max-width:560px;background:rgba(255,255,255,.78)!important;border:0!important;border-bottom:1px solid rgba(32,37,43,.12)!important;border-radius:0!important;box-shadow:none!important}
+.paper-search-screen .paper-sheet-inner{padding-top:env(safe-area-inset-top)}
+.paper-search-head{height:64px;min-height:64px;display:flex;align-items:center;gap:12px}
+.paper-search-head .paper-search{flex:1}
+.paper-bottom-sheet{position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:22px 22px 0 0!important;background:#fff!important;box-shadow:0 -8px 30px rgba(20,30,40,.12)!important}
+.paper-bottom-inner{padding:10px 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:#fff;border-radius:22px 22px 0 0}
+.sheet-grabber{width:38px;height:4px;border-radius:4px;background:#c9cdd1;margin:0 auto 13px}
+.paper-bottom-inner button{height:54px;text-align:left;border:0;border-bottom:1px solid #edf0f2;background:#fff;color:#20252b;font-size:15px;font-weight:600}
+.paper-bottom-inner button:last-child{border-bottom:0}
+@media(max-width:700px){#messenger-app .topbar{height:58px!important;min-height:58px!important;flex-basis:58px!important;padding:0 13px!important}#messenger-app .topbar h1{font-size:20px!important}#messenger-app .top-icon-btn{width:36px!important;height:36px!important}#messenger-app .paper-fab{bottom:18px!important;right:17px!important;width:56px!important;height:56px!important}#messenger-app .chat-list-panel{background-color:rgba(251,250,245,.84)!important}}
