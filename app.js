@@ -17,7 +17,7 @@ async function authSubmit(e){
  try{
   if(pendingVerificationEmail){
    const token=$("#verification-code").value.trim();
-   if(!/^\\d{6}$/.test(token))throw Error("Введи шестизначный код из письма.");
+   if(!/^\d{6}$/.test(token))throw Error("Введи шестизначный код из письма.");
    note.textContent="Проверяем код…";
    const {data,error}=await db.auth.verifyOtp({email:pendingVerificationEmail,token,type:"email"});
    if(error)throw error;
