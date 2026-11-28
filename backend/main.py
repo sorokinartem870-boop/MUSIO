@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 from yandex_music import Client
 
-app = FastAPI(title="MUSIO Yandex Music Bridge", version="1.0.0")
+app = FastAPI(title="MUSIO Yandex Music Bridge", version="1.1.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,7 +34,8 @@ def cover_url(track):
     cover = getattr(albums[0], "cover_uri", None)
     if not cover:
         return ""
-    return "https://" + cover.replace("%%", "300x300").lstrip("/")
+    cover = cover.replace("%%", "300x300")
+    return cover if cover.startswith(("https://", "http://")) else "https://" + cover.lstrip("/")
 
 def serialize_track(track):
     artists = getattr(track, "artists", None) or []
@@ -58,6 +59,10 @@ def serialize_track(track):
         "sourceUrl": link,
         "audio": "",
     }
+
+@app.get("/")
+def root():
+    return {"ok": True, "service": "musio-yandex-bridge", "docs": "/docs"}
 
 @app.get("/health")
 def health():
