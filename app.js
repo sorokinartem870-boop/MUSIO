@@ -1,5 +1,5 @@
 /* MUSIO Messenger */
-const SUPABASE_URL="https://nfnmcmgfvwvdflnjbsko.supabase.co",SUPABASE_KEY="sb_publishable_EouOd-5wBba7PB67zPv0Q_BXU8tISs";
+const SUPABASE_URL="https://nfnmcmgfvwvdflnjbsko.supabase.co",SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mbm1jbWdmdnd2ZGZsbmpic2tvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDkwODEsImV4cCI6MjExMTQyNTA4MX0.0lx7Afa3Qc50pMBJQzqiICaJyasPUNQ0413OQGMA2sw";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let user=null,profile=null,activeConversation=null,activeChannel=null,conversationCache=[],peopleTimer=null,chatTimer=null,registerMode=false;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
