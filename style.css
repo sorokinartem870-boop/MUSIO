@@ -1006,3 +1006,22 @@ body:has(#messenger-app:not([hidden])){background-color:var(--paper)!important}
   #messenger-app .profile-page,#messenger-app #settings-panel .panel-heading{animation:none!important}
   #messenger-app .profile-setting-row,#messenger-app .profile-edit-jump,#messenger-app .profile-theme-choice{transition:none!important}
 }
+
+
+/* Visibility guard: the app and public landing page must never stack */
+#landing[hidden],#messenger-app[hidden],#mobile-nav[hidden],
+#messenger-app [hidden],dialog[hidden]{display:none!important}
+html,body{min-height:100%!important}
+body:has(#messenger-app:not([hidden])){height:100dvh!important;overflow:hidden!important}
+#messenger-app.app-shell{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}
+#messenger-app .main{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+#messenger-app .messenger-layout{min-height:0!important}
+#messenger-app .content-panel{min-height:0!important}
+#messenger-app .paper-fab,#messenger-app #top-new-chat{display:none!important}
+#messenger-app #new-chat{display:grid!important;place-items:center!important}
+@media(max-width:700px){
+  #messenger-app.app-shell{height:100dvh!important;min-height:100dvh!important;padding-bottom:0!important}
+  #messenger-app .main{height:100dvh!important;min-height:0!important;padding:0 9px 10px!important}
+  #messenger-app .messenger-layout{height:calc(100dvh - 135px)!important;min-height:0!important}
+  #messenger-app .content-panel{height:calc(100dvh - 60px)!important;overflow-y:auto!important}
+}
