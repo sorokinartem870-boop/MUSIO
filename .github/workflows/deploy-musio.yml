@@ -1,0 +1,75 @@
+name: Build and deploy MUSIO site
+
+on:
+  push:
+    branches: [main, feature/luma-messenger]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: musio-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vendor/lumatrix/package-lock.json
+
+      - name: Install messenger dependencies
+        run: npm ci --prefix vendor/lumatrix
+
+      - name: Lint MUSIO Messenger
+        run: npm run lint --prefix vendor/lumatrix
+
+      - name: Reuse the existing MUSIO public Supabase config
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const source = fs.readFileSync('app.js', 'utf8');
+          const match = source.match(/const SUPABASE_URL\s*=\s*['"]([^'"]+)['"]\s*,?\s*SUPABASE_KEY\s*=\s*['"]([^'"]+)['"]/);
+          if (!match) throw new Error('Could not find the existing MUSIO Supabase client config.');
+          const claims = JSON.parse(Buffer.from(match[2].split('.')[1], 'base64url').toString('utf8'));
+          if (claims.role !== 'anon') throw new Error('Refusing to build with a non-public Supabase key.');
+          fs.appendFileSync(process.env.GITHUB_ENV, `VITE_SUPABASE_URL=${match[1]}\nVITE_SUPABASE_ANON_KEY=${match[2]}\n`);
+          NODE
+
+      - name: Build MUSIO Messenger
+        env:
+          BASE_PATH: /MUSIO/messenger/
+          VITE_MUSIO_HOME_URL: /MUSIO/
+        run: npm run build --prefix vendor/lumatrix
+
+      - name: Assemble existing invitation site and messenger
+        run: |
+          mkdir -p site/messenger
+          rsync -a --exclude='.git' --exclude='.github' --exclude='vendor' --exclude='supabase' --exclude='docs' --exclude='site' --exclude='node_modules' ./ site/
+          cp -R vendor/lumatrix/dist/. site/messenger/
+          touch site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
