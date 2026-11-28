@@ -11,7 +11,7 @@ const STORAGE = {likes:"musio-likes-v2",history:"musio-history-v1",jamendo:"musi
 let user=null, tracks=[], favorites=new Set(JSON.parse(localStorage.getItem(STORAGE.likes)||"[]")), playlists=[];
 let queue=[], currentIndex=-1, shuffleOn=false, repeatMode="off", searchTimer=null, searchToken=0, homeOffset=100, searchOffset=0, activeQuery="";
 let JAMENDO_CLIENT_ID=localStorage.getItem(STORAGE.jamendo)||"";
-let YANDEX_API_BASE=localStorage.getItem("musio-yandex-api")||"";
+let YANDEX_API_BASE=localStorage.getItem("musio-yandex-api")||"https://musio-yandex-api.onrender.com";
 let historyIds=JSON.parse(localStorage.getItem(STORAGE.history)||"[]");
 const byId = id => tracks.find(t=>String(t.id)===String(id));
 function toast(message){const n=$("#toast");n.textContent=message;n.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.remove("show"),3200)}
