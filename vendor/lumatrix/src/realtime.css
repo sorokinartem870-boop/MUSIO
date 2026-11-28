@@ -489,3 +489,29 @@
     bottom:calc(72px + env(safe-area-inset-bottom, 0px))!important;
   }
 }
+
+
+/* Preserve profile photos: avoid 3D compositing and inset overlays on avatars. */
+.luma-ui .rt-avatar{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transform:none!important;
+  backface-visibility:visible;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:cover!important;
+  box-shadow:0 4px 12px #15100b20!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+.luma-ui .rt-conversation header .rt-avatar,
+.luma-ui .rt-contact-button .rt-avatar,
+.luma-ui .rt-people .rt-avatar,
+.luma-ui .conference-people .rt-avatar,
+.luma-ui .incoming-call .rt-avatar,
+.luma-ui .rt-call-card>.rt-avatar{
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:cover!important;
+}
