@@ -14,22 +14,20 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
+      includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Luma — Conversations in Motion',
-        short_name: 'Luma',
-        description: 'Private conversations, Moments, communities, voice and video calls.',
-        theme_color: '#181510',
-        background_color: '#181510',
+        name: 'MUSIO — Messenger',
+        short_name: 'MUSIO',
+        description: 'MUSIO — личные и групповые чаты, сообщения и звонки.',
+        theme_color: '#f4f6f1',
+        background_color: '#f4f6f1',
         display: 'standalone',
         orientation: 'any',
         scope: base,
         start_url: base,
         categories: ['social', 'communication'],
         icons: [
-          { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
-          { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
-          { src: `${base}icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          { src: `${base}icons/icon.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
         ],
         shortcuts: [
           { name: 'New chat', short_name: 'New chat', description: 'Start a conversation', url: `${base}?action=new-chat`, icons: [{ src: `${base}icons/icon-192.png`, sizes: '192x192' }] },
@@ -43,7 +41,7 @@ export default defineConfig({
         runtimeCaching: [{
           urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//i,
           handler: 'CacheFirst',
-          options: { cacheName: 'nexa-fonts', expiration: { maxEntries: 10, maxAgeSeconds: 31536000 } }
+          options: { cacheName: 'musio-fonts', expiration: { maxEntries: 10, maxAgeSeconds: 31536000 } }
         }]
       },
       devOptions: { enabled: true }
