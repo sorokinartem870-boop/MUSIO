@@ -81,3 +81,10 @@ Release remains blocked on a separate approved production migration, two-account
 - Direct-call RLS is restricted to one-to-one conversations; a trigger prevents changing call identity fields and enforces valid state transitions.
 - Existing `chat-media` bucket policies were reviewed read-only: uploads and reads are limited to authenticated conversation members, and the bucket limit matches the client-side 50 MB limit.
 - The migration, including these call restrictions and the Realtime publication changes, was re-tested inside `BEGIN ... ROLLBACK` and completed successfully.
+
+## PWA and CI follow-up — 2026-11-28
+
+- Fixed both PWA shortcut icon references: they pointed to a non-existent `icon-192.png`; shortcuts now use the bundled `icons/icon.svg`.
+- Added the repository's existing `npm run lint` command to the release workflow before the build. The TypeScript/Vite build was previously green; the new lint step has not yet been observed in a workflow run, so it must be confirmed on the next CI execution.
+- Confirmed the PWA shortcut query parameters (`action=new-chat` and `section=calls`) are handled by the messenger's startup routing.
+- No browser session or two-account test has been performed. The Pages settings endpoint is not available through the connected GitHub integration, so the repository's Pages source still needs owner-side confirmation.
