@@ -173,13 +173,84 @@ def yandex_releases(limit):
     albums = client.albums(album_ids) or []
     return [serialize_album(album) for album in albums if album and not getattr(album, "error", None)]
 
+
+# Spotify Web API (server-side Client Credentials; secrets stay in Render env vars)
+_spotify_token = {"value": None, "expires": 0}
+_spotify_lock = Lock()
+
+def spotify_access_token():
+    client_id = os.getenv("SPOTIFY_CLIENT_ID", "").strip()
+    client_secret = os.getenv("SPOTIFY_CLIENT_SECRET", "").strip()
+    if not client_id or not client_secret:
+        raise HTTPException(status_code=503, detail="Spotify пока не настроен: добавьте SPOTIFY_CLIENT_ID и SPOTIFY_CLIENT_SECRET в переменные Render.")
+    now = time.time()
+    with _spotify_lock:
+        if _spotify_token["value"] and _spotify_token["expires"] > now + 30:
+            return _spotify_token["value"]
+        import base64
+        credentials = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
+        req = Request("https://accounts.spotify.com/api/token",
+            data=b"grant_type=client_credentials",
+            headers={"Authorization": "Basic " + credentials,
+                     "Content-Type": "application/x-www-form-urlencoded",
+                     "Accept": "application/json"})
+        with urlopen(req, timeout=12) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        _spotify_token["value"] = payload["access_token"]
+        _spotify_token["expires"] = now + int(payload.get("expires_in", 3600))
+        return _spotify_token["value"]
+
+def spotify_search_sync(query, limit, offset, market):
+    token = spotify_access_token()
+    params = urlencode({"q": query, "type": "track", "limit": min(limit, 10),
+                        "offset": offset, "market": market})
+    req = Request("https://api.spotify.com/v1/search?" + params,
+        headers={"Authorization": "Bearer " + token, "Accept": "application/json"})
+    with urlopen(req, timeout=15) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    items = ((payload.get("tracks") or {}).get("items") or [])
+    results = []
+    for track in items:
+        album = track.get("album") or {}
+        artists = track.get("artists") or []
+        images = album.get("images") or []
+        results.append({
+            "id": "spotify:" + str(track.get("id") or ""),
+            "title": track.get("name") or "Без названия",
+            "artist": ", ".join(a.get("name", "") for a in artists if a.get("name")) or "Spotify",
+            "album": album.get("name") or "",
+            "duration": round((track.get("duration_ms") or 0) / 1000),
+            "cover": images[0].get("url", "") if images else "",
+            "source": "Spotify",
+            "sourceUrl": (track.get("external_urls") or {}).get("spotify", ""),
+            "audio": "",
+        })
+    return {"results": results, "provider": "spotify", "limit": min(limit, 10)}
+
+@app.get("/api/spotify/search")
+async def spotify_search(
+    q: str = Query(min_length=2, max_length=120),
+    limit: int = Query(default=10, ge=1, le=10),
+    offset: int = Query(default=0, ge=0, le=1000),
+    market: str = Query(default="RU", min_length=2, max_length=2),
+):
+    try:
+        key = f"spotify:{q.casefold()}:{limit}:{offset}:{market.upper()}"
+        return await run_in_threadpool(lambda: cached(key, 180, lambda: spotify_search_sync(q, limit, offset, market.upper())))
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Spotify search failed")
+        raise HTTPException(status_code=502, detail="Spotify временно недоступен. Попробуйте позже.") from exc
+
+
 @app.get("/")
 def root():
     return {"ok": True, "service": "musio-music-catalog", "version": app.version, "docs": "/docs"}
 
 @app.get("/health")
 def health():
-    return {"ok": True, "service": "musio-music-catalog", "version": app.version, "yandex_token_configured": bool(os.getenv("YM_TOKEN", "").strip())}
+    return {"ok": True, "service": "musio-music-catalog", "version": app.version, "yandex_token_configured": bool(os.getenv("YM_TOKEN", "").strip()), "spotify_configured": bool(os.getenv("SPOTIFY_CLIENT_ID", "").strip() and os.getenv("SPOTIFY_CLIENT_SECRET", "").strip())}
 
 @app.get("/api/yandex/chart")
 async def yandex_chart(
