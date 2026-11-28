@@ -1193,3 +1193,41 @@ body:has(#landing:not([hidden])) { height:auto; min-height:100%; overflow-x:hidd
   #messenger-app:not([hidden]) { display:block; }
   #mobile-nav:not([hidden]) { display:flex; }
 }
+
+/* MUSIO AUDIO CALL */
+#messenger-app .conversation-head{gap:12px}
+#messenger-app .call-action-btn{margin-left:auto;width:42px;height:42px;border:1px solid #cfe7d7;border-radius:14px;background:linear-gradient(145deg,#e7f8ed,#fff);color:#168b59;font-size:19px;display:grid;place-items:center;box-shadow:0 6px 18px #238b5615;transition:transform .2s,box-shadow .2s}
+#messenger-app .call-action-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #238b5625}
+#messenger-app .musio-call-overlay{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#284b40 0%,#152c27 48%,#101d1c 100%);color:#f5fff8}
+#messenger-app .call-content{position:relative;z-index:2;width:min(420px,calc(100% - 34px));display:flex;align-items:center;flex-direction:column;text-align:center;padding:35px 22px 30px}
+#messenger-app .call-kicker{display:flex;align-items:center;gap:8px;color:#a6d9bb;font-size:10px;font-weight:800;letter-spacing:3px}
+#messenger-app .call-live-dot{width:7px;height:7px;border-radius:50%;background:#55e39b;box-shadow:0 0 0 5px #55e39b20;animation:musio-call-pulse 1.8s infinite}
+#messenger-app .call-avatar-wrap{width:116px;height:116px;margin:42px 0 20px;padding:5px;border:1px solid #b4e6c45c;border-radius:50%;box-shadow:0 0 0 12px #b4e6c40b,0 0 65px #55e39b30}
+#messenger-app .call-avatar-wrap .avatar{width:100%;height:100%;min-width:0;min-height:0;border:3px solid #254b3b;font-size:36px;background:#d6eadd;color:#25583f}
+#messenger-app .call-content h2{margin:0;color:#f7fff9;font-size:27px;font-weight:750}
+#messenger-app .call-status{margin:9px 0 0;color:#b1c9bb;font-size:13px}
+#messenger-app .call-timer{margin-top:22px;color:#effff4;font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:2px;font-weight:650}
+#messenger-app .call-wave{height:42px;margin:20px 0 32px;display:flex;align-items:center;gap:5px}
+#messenger-app .call-wave i{display:block;width:4px;height:13px;border-radius:5px;background:#67d99b;opacity:.85;animation:musio-call-wave .8s ease-in-out infinite alternate}
+#messenger-app .call-wave i:nth-child(2n){animation-delay:.2s}#messenger-app .call-wave i:nth-child(3n){animation-delay:.4s}#messenger-app .call-wave i:nth-child(4n){height:27px}
+#messenger-app .call-controls{display:flex;align-items:center;justify-content:center;gap:24px}
+#messenger-app .call-control{width:62px;height:62px;border:0;border-radius:50%;display:grid;place-items:center;font-size:24px;color:white;box-shadow:0 12px 28px #0004;transition:transform .18s,filter .18s}
+#messenger-app .call-control:hover{transform:translateY(-3px);filter:brightness(1.08)}
+#messenger-app .call-control.accept{background:linear-gradient(145deg,#4bdf91,#169c60);transform:rotate(-135deg)}
+#messenger-app .call-control.reject,#messenger-app .call-control.hangup{background:linear-gradient(145deg,#ff7777,#d93d50);transform:rotate(135deg)}
+#messenger-app .call-control.mute{background:#ffffff20;border:1px solid #ffffff25}
+#messenger-app .call-control.mute.is-muted{background:#f3bd55;color:#28352d}
+#messenger-app .call-privacy{margin-top:28px;color:#a4b9ad;font-size:10px}
+#messenger-app .call-orbit{position:absolute;width:420px;height:420px;border:1px solid #b8e9c40d;border-radius:50%;pointer-events:none}
+#messenger-app .call-orbit-one{animation:musio-call-orbit 14s linear infinite}
+#messenger-app .call-orbit-two{width:620px;height:620px;animation:musio-call-orbit 22s linear infinite reverse}
+#messenger-app #call-remote-audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#messenger-app .call-log{display:flex;align-items:center;gap:10px;max-width:290px;padding:10px 12px;border:1px solid #d5e7db;border-radius:14px;background:#f5fbf7;color:#284b39}
+#messenger-app .call-log-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#dff4e6;color:#198b57}
+#messenger-app .call-log>div{display:grid;gap:2px;flex:1}
+#messenger-app .call-log b{font-size:11px}#messenger-app .call-log small{font-size:9px;color:#7a9384}#messenger-app .call-log time{font-size:9px;color:#83988b}
+@keyframes musio-call-pulse{50%{box-shadow:0 0 0 10px #55e39b00}}
+@keyframes musio-call-wave{to{height:36px;opacity:.45}}
+@keyframes musio-call-orbit{to{transform:rotate(360deg)}}
+@media(max-width:700px){#messenger-app .call-content{padding-top:45px}#messenger-app .call-avatar-wrap{margin-top:34px;width:108px;height:108px}#messenger-app .call-content h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#messenger-app .call-wave i,#messenger-app .call-live-dot,#messenger-app .call-orbit{animation:none!important}}
