@@ -242,7 +242,7 @@ document.addEventListener("click",e=>{
  const filter=e.target.closest("[data-chat-filter]");
  if(filter){activeChatFilter=filter.dataset.chatFilter;document.querySelectorAll("[data-chat-filter]").forEach(b=>b.classList.toggle("active",b===filter));renderChatList()}
  if(e.target.closest("#paper-fab"))openNewChat();
- if(e.target.closest("#global-search-open")){$("#global-search-modal").showModal();$("#global-search-input").value="";$("#global-search-results").innerHTML="<p>Ищите чаты, людей и сообщения</p>";$("#global-search-input").focus()}
+ if(e.target.closest("#global-search-open")||e.target.closest("#mobile-search")){$("#global-search-modal").showModal();$("#global-search-input").value="";$("#global-search-results").innerHTML="<p>Ищите чаты, людей и сообщения</p>";$("#global-search-input").focus()}
  if(e.target.closest("#chat-menu-open"))$("#chat-menu-modal").showModal();
  if(e.target.closest("#create-group-action"))toast("Создание групп пока не подключено.");
  if(e.target.closest("#open-favorites-action")){$("#new-chat-modal").close();toast("Избранные диалоги отмечены звёздочкой в списке чатов.")}
