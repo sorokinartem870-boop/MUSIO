@@ -106,3 +106,81 @@ dialog[open] .modal-card{animation:musio-rise .24s ease both}
 .form-note.loading{display:flex;align-items:center;gap:9px;color:#178d5d!important}
 .form-note.loading::before{content:"";width:13px;height:13px;flex:none;border:2px solid #b9e8cf;border-top-color:#159b64;border-radius:50%;animation:musio-spin .7s linear infinite}
 @keyframes musio-spin{to{transform:rotate(360deg)}}
+
+
+/* Responsive auth dialog and OTP layout */
+dialog[open]{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  margin:0;
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  display:grid;
+  place-items:center;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+dialog[open] .modal-card{
+  width:min(440px,100%);
+  max-width:100%;
+  max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:clamp(20px,5vw,30px);
+  gap:clamp(10px,2.4vh,14px);
+}
+#auth-modal .modal-card{margin:auto}
+#auth-modal .modal-card>p{overflow-wrap:anywhere}
+#auth-modal #verification-fields{min-width:0;gap:10px}
+#auth-modal #verification-code{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:58px!important;
+  padding:0 12px;
+  border:1px solid #dce8df;
+  border-radius:12px;
+  background:#f7fbf8;
+  color:#183b29;
+  text-align:center;
+  font-size:clamp(22px,6vw,27px)!important;
+  line-height:1;
+  letter-spacing:clamp(6px,2vw,10px);
+  font-variant-numeric:tabular-nums;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#auth-modal #verification-code::placeholder{color:#a7b8ac;opacity:1}
+#auth-modal #verification-code:focus{outline:3px solid #24b87955;border-color:#24b879}
+#auth-modal .form-note{min-width:0;overflow-wrap:anywhere;white-space:normal}
+#auth-modal .text-btn{min-height:40px;padding:8px 10px;line-height:1.4}
+#auth-modal .primary-btn.full{min-height:48px;white-space:normal;line-height:1.25}
+@media(max-width:480px){
+  dialog[open]{place-items:center;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  dialog[open] .modal-card{border-radius:17px;width:100%;padding:22px 18px;gap:11px}
+  #auth-modal .modal-card h2{font-size:clamp(20px,6vw,24px)}
+  #auth-modal .modal-card>p{font-size:12px;line-height:1.55}
+}
+@media(max-height:620px){
+  dialog[open]{place-items:start center}
+  dialog[open] .modal-card{margin:auto}
+  #auth-modal .modal-brand{font-size:22px}
+  #auth-modal .modal-card{padding:17px;gap:8px}
+  #auth-modal #verification-code{height:48px!important}
+}
+@media(min-width:701px) and (max-width:1100px){
+  #messenger-app.app-shell{grid-template-columns:220px minmax(0,1fr)}
+  #messenger-app .main{padding-left:20px;padding-right:20px}
+  #messenger-app .topbar-actions{gap:7px}
+}
+@media(hover:none) and (pointer:coarse){
+  button,.side-link,.chat-item,.mobile-nav button{min-height:44px}
+  input,textarea{font-size:16px}
+}
+@supports(padding:max(0px)){
+  body{padding-bottom:env(safe-area-inset-bottom)}
+}
