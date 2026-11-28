@@ -353,5 +353,5 @@
   .rt-app .rt-rail-bottom>.rt-me span{font-size:10px;font-weight:600}
   .rt-app .rt-sidebar{bottom:calc(76px + env(safe-area-inset-bottom))}
   .rt-app .rt-conversation{bottom:calc(76px + env(safe-area-inset-bottom))}
-  .rt-app .rt-conversation.rt-mobile-show{bottom:0}
+  .rt-app .rt-rail{z-index:50}
 }
