@@ -54,3 +54,11 @@ Keep the existing MUSIO landing/invitation site, logo/brand, registration/login 
 - Typing presence now uses a private Realtime channel with membership-scoped policies on `realtime.messages` (the Realtime schema itself is not modified).\n- The compatibility migration has **not** been applied permanently to the live Supabase project.
 - The new Pages workflow extracts the existing public `anon` key and project URL from MUSIO's current `app.js`, verifies the JWT role is `anon`, and reuses them for the browser build; GitHub Pages must use the GitHub Actions deployment source before it can publish.
 - A local production build and browser/two-account tests have not yet been run. The local environment could not resolve GitHub for a clone, so the checked-in workflow is the next build verification step.
+
+## Release preparation — 2026-11-28
+
+- The feature module was restored to a single copy after removing duplicated source content; all eight expected exports are present once.
+- The GitHub Actions build is the next release gate. The messenger is not ready to publish until TypeScript/Vite build succeeds and the deployment configuration plus Supabase compatibility migration are reviewed.
+- Production publication remains gated: this branch build must not deploy Pages; the workflow deploy job is restricted to `main`.
+- The Supabase compatibility migration remains unapplied to production. Apply only after a separate reviewed approval and backup/rollback plan.
+- Browser checks still required: existing MUSIO login/session handoff, direct and group messaging across two accounts, media upload/download, notifications, and mobile layout.
