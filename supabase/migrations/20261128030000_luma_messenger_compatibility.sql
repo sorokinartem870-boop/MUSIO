@@ -431,3 +431,40 @@ end;
 $$;
 revoke all on function public.set_disappearing_messages(uuid,integer) from public,anon;
 grant execute on function public.set_disappearing_messages(uuid,integer) to authenticated;
+
+
+-- Restrict typing Presence to members of the conversation named by the topic.
+-- The client joins `typing:<conversation UUID>` as a private channel.
+drop policy if exists "MUSIO members can receive typing presence" on realtime.messages;
+create policy "MUSIO members can receive typing presence"
+on realtime.messages for select to authenticated
+using (
+  extension = 'presence'
+  and exists (
+    select 1
+    from public.conversation_members cm
+    where cm.user_id = (select auth.uid())
+      and cm.conversation_id = case
+        when split_part((select realtime.topic()), ':', 2) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        then split_part((select realtime.topic()), ':', 2)::uuid
+        else null
+      end
+  )
+);
+
+drop policy if exists "MUSIO members can publish typing presence" on realtime.messages;
+create policy "MUSIO members can publish typing presence"
+on realtime.messages for insert to authenticated
+with check (
+  extension = 'presence'
+  and exists (
+    select 1
+    from public.conversation_members cm
+    where cm.user_id = (select auth.uid())
+      and cm.conversation_id = case
+        when split_part((select realtime.topic()), ':', 2) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        then split_part((select realtime.topic()), ':', 2)::uuid
+        else null
+      end
+  )
+);
