@@ -154,3 +154,12 @@ Release remains blocked on a separate approved production migration, two-account
 - Global message search now filters out messages deleted for everyone, messages hidden by the current user, and messages older than that user's per-conversation `cleared_at` timestamp. If the membership or hidden-message checks fail, search results are suppressed rather than exposing potentially hidden history.
 - Feature-branch CI passed lint, TypeScript/Vite build, site assembly, Pages configuration and artifact upload on commit `d309504e1953d7803246b52de6001ff3a821c9e2`; the deploy job was skipped as expected for a feature branch.
 - These are client-side/source changes only. They have not been verified in a two-account browser/device test; no production migration, merge, or Pages deployment was performed.
+
+
+## Final code/build gate updates — 2026-11-28
+
+- Message composer send/edit operations now capture the originating conversation and only update the visible composer when that conversation remains active, preventing delayed requests from leaking text into another chat.
+- Draft persistence now writes on explicit composer input rather than a render effect, avoiding stale draft values being written into a newly selected conversation during a fast chat switch. Failed sends restore the draft for the originating conversation when it is still active.
+- Reaction and chat-list actions surface backend errors rather than optimistically claiming success. Incoming-call alerts are cleared when the corresponding call session is ended, declined, or missed.
+- GitHub Actions build for commit `6f04c0c30a3975b2759fc7b54f6ffaaaffafb96d` passed. The newest draft-persistence correction is commit `6344a6c50ae3a836c10bcb85d9fa0a109e2193a8`; its CI build is queued/in progress and must pass before closing this gate.
+- This is source/build verification only. No browser, two-account, two-device, mobile-permission, or live-call test has been performed. No production Pages deployment or Supabase migration has been performed.
