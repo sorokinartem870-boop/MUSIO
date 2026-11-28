@@ -38,6 +38,11 @@ export default function MUSIOAuthGate() {
       if (error) console.error('MUSIO session restore failed:', error)
       if (!authEventReceived) setSession(sessionData.session)
       setLoading(false)
+    }).catch((error: unknown) => {
+      if (!alive) return
+      console.error('MUSIO session restore failed:', error)
+      if (!authEventReceived) setSession(null)
+      setLoading(false)
     })
 
     return () => {
