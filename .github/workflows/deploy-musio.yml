@@ -29,18 +29,23 @@ jobs:
       - name: Install messenger dependencies
         run: npm ci --prefix vendor/lumatrix
 
+      - name: Reuse the existing MUSIO public Supabase config
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const source = fs.readFileSync('app.js', 'utf8');
+          const match = source.match(/const SUPABASE_URL\\s*=\\s*['"]([^'"]+)['"]\\s*,?\\s*SUPABASE_KEY\\s*=\\s*['"]([^'"]+)['"]/);
+          if (!match) throw new Error('Could not find the existing MUSIO Supabase client config.');
+          const claims = JSON.parse(Buffer.from(match[2].split('.')[1], 'base64url').toString('utf8'));
+          if (claims.role !== 'anon') throw new Error('Refusing to build with a non-public Supabase key.');
+          fs.appendFileSync(process.env.GITHUB_ENV, `VITE_SUPABASE_URL=${match[1]}\\nVITE_SUPABASE_ANON_KEY=${match[2]}\\n`);
+          NODE
+
       - name: Build MUSIO Messenger
         env:
           BASE_PATH: /MUSIO/messenger/
           VITE_MUSIO_HOME_URL: /MUSIO/
-          VITE_SUPABASE_URL: ${{ vars.MUSIO_SUPABASE_URL || 'https://placeholder.supabase.co' }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.MUSIO_SUPABASE_ANON_KEY || 'placeholder-public-key' }}
-        run: |
-          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            test -n "${{ vars.MUSIO_SUPABASE_URL }}" || (echo "Set repository variable MUSIO_SUPABASE_URL before deploying." && exit 1)
-            test -n "${{ vars.MUSIO_SUPABASE_ANON_KEY }}" || (echo "Set repository variable MUSIO_SUPABASE_ANON_KEY before deploying." && exit 1)
-          fi
-          npm run build --prefix vendor/lumatrix
+        run: npm run build --prefix vendor/lumatrix
 
       - name: Assemble existing invitation site and messenger
         run: |
