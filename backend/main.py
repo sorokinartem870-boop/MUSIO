@@ -68,6 +68,26 @@ def root():
 def health():
     return {"ok": True, "service": "musio-yandex-bridge"}
 
+@app.get("/api/yandex/chart")
+async def yandex_chart(limit: int = Query(default=50, ge=1, le=100)):
+    try:
+        info = await run_in_threadpool(lambda: get_client().chart("world"))
+        chart = getattr(info, "chart", None)
+        entries = getattr(chart, "tracks", None) or []
+        results = []
+        for entry in entries:
+            track = getattr(entry, "track", None)
+            if track is not None:
+                item = serialize_track(track)
+                position = getattr(getattr(entry, "chart", None), "position", None)
+                item["chartPosition"] = position
+                results.append(item)
+            if len(results) >= limit:
+                break
+        return {"title": getattr(chart, "title", None) or "Чарт Яндекс Музыки", "results": results}
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="Не удалось получить чарт Яндекс Музыки.") from exc
+
 @app.get("/api/yandex/search")
 async def search_tracks(q: str = Query(min_length=2, max_length=120), limit: int = Query(default=30, ge=1, le=50)):
     try:
