@@ -241,7 +241,13 @@ async def search_tracks(
                 results.extend(itunes_search(query, limit - len(results), "ru"))
             except Exception:
                 logger.exception("iTunes search fallback failed")
-        unique = list({item["id"]: item for item in reversed(results)}.values())
+        unique = []
+        seen = set()
+        for item in results:
+            item_id = item.get("id")
+            if item_id and item_id not in seen:
+                seen.add(item_id)
+                unique.append(item)
         return {"results": unique[:limit], "provider": "yandex+itunes" if any(x["id"].startswith("yandex:") for x in unique) else "itunes"}
     try:
         return await run_in_threadpool(lambda: cached(key, 120, load))
