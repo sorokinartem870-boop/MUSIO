@@ -1290,3 +1290,70 @@ html[data-theme="dark"] #messenger-app .profile-mini-copy b{color:#edf3f7!import
 html[data-theme="dark"] #messenger-app .profile-mini-copy small{color:#9eacb8!important}
 
 html[data-theme="dark"] #mobile-nav{background:#151d25!important;border-color:#293744!important}html[data-theme="dark"] #mobile-nav button{color:#aab7c1!important}html[data-theme="dark"] #mobile-nav button.active{color:#b9f27c!important}
+
+/* MUSIO NOTEBOOK UI — existing messenger features and panels stay intact */
+html[data-theme="light"]{color-scheme:light;--bg:#fffdf6;--surface:#fffefa;--surface2:#fff5c9;--line:#171717;--text:#171717;--muted:#707782;--accent:#ffd928;--accent-dark:#f2c900;--paper:#fffdf6;--paper-grid:rgba(90,151,190,.13);--ink:#171717}
+html[data-theme="light"] body:has(#messenger-app:not([hidden])){background:#fffdf6!important;color:#171717!important}
+html[data-theme="light"] #messenger-app.app-shell{background-color:#fffdf6!important;background-image:linear-gradient(rgba(99,157,196,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(99,157,196,.13) 1px,transparent 1px)!important;background-size:24px 24px!important}
+html[data-theme="light"] #messenger-app .main{background:transparent!important}
+html[data-theme="light"] #messenger-app .sidebar,html[data-theme="light"] #messenger-app .chat-list-panel{background:rgba(255,254,249,.97)!important;background-image:none!important;border-color:#171717!important}
+html[data-theme="light"] #messenger-app .brand{color:#171717!important}
+html[data-theme="light"] #messenger-app .brand-mark{background:#ffd928!important;color:#171717!important;border:1.5px solid #171717!important;border-radius:13px!important}
+html[data-theme="light"] #messenger-app .profile-mini,html[data-theme="light"] #messenger-app .messenger-layout,html[data-theme="light"] #messenger-app .conversation,html[data-theme="light"] #messenger-app .settings-card,html[data-theme="light"] #messenger-app .profile-hero,html[data-theme="light"] #messenger-app .profile-section,html[data-theme="light"] #messenger-app .hint-card,html[data-theme="light"] #messenger-app .person-card{background:rgba(255,254,250,.97)!important;border:1.5px solid #171717!important;color:#171717!important}
+html[data-theme="light"] #messenger-app .messenger-layout{border-radius:25px!important;box-shadow:0 8px 0 rgba(20,20,20,.035)!important}
+html[data-theme="light"] #messenger-app .topbar{border-bottom:1.5px solid #171717!important;background:rgba(255,253,246,.94)!important}
+html[data-theme="light"] #messenger-app .topbar h1,html[data-theme="light"] #messenger-app .chat-list-head b,html[data-theme="light"] #messenger-app .conversation-empty h2,html[data-theme="light"] #messenger-app .panel-heading h2,html[data-theme="light"] #messenger-app .profile-hero-copy b,html[data-theme="light"] #messenger-app .profile-section-title,html[data-theme="light"] #messenger-app .profile-setting-row b,html[data-theme="light"] #messenger-app .profile-pref-row b{color:#171717!important}
+html[data-theme="light"] #messenger-app .eyebrow,html[data-theme="light"] #messenger-app .side-label,html[data-theme="light"] #messenger-app .panel-heading p,html[data-theme="light"] #messenger-app .profile-note,html[data-theme="light"] #messenger-app .profile-hero-copy span,html[data-theme="light"] #messenger-app .profile-hero-copy small{color:#707782!important}
+html[data-theme="light"] #messenger-app .side-link{color:#252525!important;border-radius:16px!important}
+html[data-theme="light"] #messenger-app .side-link.active,html[data-theme="light"] #messenger-app .side-link:hover{background:#fff1a8!important;color:#171717!important;box-shadow:inset 0 0 0 1.5px #171717!important}
+html[data-theme="light"] #messenger-app .sidebar-bottom{background:#fff7d7!important;border:1.5px solid #171717!important;color:#171717!important;border-radius:20px!important}
+html[data-theme="light"] #messenger-app .secure-mark{background:#ffd928!important;color:#171717!important;border:1px solid #171717!important}
+html[data-theme="light"] #messenger-app .search-box,html[data-theme="light"] #messenger-app .composer textarea,html[data-theme="light"] #messenger-app .settings-form input,html[data-theme="light"] #messenger-app .profile-select{background:#fff!important;border:1.5px solid #171717!important;border-radius:24px!important;color:#171717!important}
+html[data-theme="light"] #messenger-app .search-box input{color:#171717!important}
+html[data-theme="light"] #messenger-app .search-box input::placeholder,html[data-theme="light"] #messenger-app .composer textarea::placeholder{color:#858585!important}
+html[data-theme="light"] #messenger-app .round-btn,html[data-theme="light"] #messenger-app .primary-btn{background:#ffd928!important;color:#171717!important;border:1.5px solid #171717!important;border-radius:50px!important}
+html[data-theme="light"] #messenger-app .top-icon-btn,html[data-theme="light"] #messenger-app .profile-top-btn,html[data-theme="light"] #messenger-app .icon-btn{color:#171717!important}
+html[data-theme="light"] #messenger-app .chat-item{border-radius:18px!important;color:#171717!important;padding:12px 10px}
+html[data-theme="light"] #messenger-app .chat-item:hover,html[data-theme="light"] #messenger-app .chat-item.active{background:#fff3b7!important;box-shadow:inset 0 0 0 1px #171717!important}
+html[data-theme="light"] #messenger-app .chat-item-top b{color:#171717!important}
+html[data-theme="light"] #messenger-app .chat-preview,html[data-theme="light"] #messenger-app .chat-item-top time{color:#737373!important}
+html[data-theme="light"] #messenger-app .paper-tabs{border-bottom:1px solid #171717!important;gap:16px}
+html[data-theme="light"] #messenger-app .paper-tabs button.active{color:#171717!important;border-bottom:3px solid #ffd928!important}
+html[data-theme="light"] #messenger-app .conversation-head,html[data-theme="light"] #messenger-app .composer{background:rgba(255,254,250,.98)!important;border-color:#171717!important;color:#171717!important}
+html[data-theme="light"] #messenger-app .conversation-head{border-bottom:1.5px solid #171717!important;min-height:68px;padding:12px 18px}
+html[data-theme="light"] #messenger-app .composer{border:1.5px solid #171717!important;border-radius:28px!important;margin:10px 14px 14px!important;padding:8px 10px!important}
+html[data-theme="light"] #messenger-app .message{background:#fff!important;border:1.5px solid #171717!important;border-radius:20px 20px 20px 7px!important;color:#171717!important}
+html[data-theme="light"] #messenger-app .message.mine{background:#dceeff!important;border:1.5px solid #171717!important;border-radius:20px 20px 7px 20px!important;color:#171717!important}
+html[data-theme="light"] #messenger-app .message time,html[data-theme="light"] #messenger-app .message small{color:#555!important}
+html[data-theme="light"] #messenger-app .profile-setting-row{color:#171717!important;border-color:#dedbd1!important;border-radius:17px!important}
+html[data-theme="light"] #messenger-app .profile-setting-row:hover{background:#fff5c9!important}
+html[data-theme="light"] #messenger-app .profile-theme-choice{background:#fffefa!important;color:#171717!important;border:1.5px solid #171717!important;border-radius:20px!important}
+html[data-theme="light"] #messenger-app .profile-theme-choice.selected{background:#fff3b0!important;border-color:#171717!important;box-shadow:inset 0 0 0 2px #ffd928!important}
+html[data-theme="light"] #messenger-app .profile-back,html[data-theme="light"] #messenger-app .profile-back-to-chats,html[data-theme="light"] #messenger-app .profile-secondary-btn{background:#fff!important;border:1.5px solid #171717!important;color:#171717!important;border-radius:30px!important}
+html[data-theme="light"] #messenger-app .profile-edit-jump{background:#ffd928!important;border:1.5px solid #171717!important;color:#171717!important;border-radius:30px!important}
+html[data-theme="light"] #messenger-app .profile-remove-avatar,html[data-theme="light"] #messenger-app .profile-logout{border:1.5px solid #171717!important;border-radius:30px!important}
+html[data-theme="light"] #messenger-app .mobile-nav,html[data-theme="light"] #mobile-nav{background:rgba(255,254,249,.98)!important;border:1.5px solid #171717!important;box-shadow:0 7px 24px rgba(0,0,0,.1)!important}
+html[data-theme="light"] #messenger-app .mobile-nav button,html[data-theme="light"] #mobile-nav button{color:#222!important}
+html[data-theme="light"] #messenger-app .mobile-nav button.active,html[data-theme="light"] #mobile-nav button.active{color:#171717!important;background:#ffd928!important;border-radius:22px!important}
+html[data-theme="light"] #messenger-app .call-action-btn{background:#ffd928!important;color:#171717!important;border:1.5px solid #171717!important;border-radius:50%!important}
+html[data-theme="light"] #messenger-app .call-log{background:#fff!important;border:1.5px solid #171717!important;color:#171717!important}
+html[data-theme="light"] #messenger-app .call-log-icon{background:#fff1a8!important;color:#171717!important}
+#messenger-app .chat-list-head{padding-inline:18px;min-height:68px}
+#messenger-app .chat-list{padding:4px 10px 14px}
+#messenger-app .search-box{min-height:44px;border-radius:24px}
+#messenger-app .conversation-head{min-height:68px;padding:12px 18px}
+#messenger-app .messages{padding:20px clamp(14px,3vw,34px)!important;gap:12px!important}
+#messenger-app .composer textarea{min-height:42px;border-radius:24px!important;padding:10px 14px!important}
+#messenger-app .settings-card,#messenger-app .profile-section,#messenger-app .profile-hero{border-radius:25px!important}
+@media(max-width:700px){
+ html[data-theme="light"] #messenger-app.app-shell{background-size:22px 22px!important}
+ html[data-theme="light"] #messenger-app .main{background:transparent!important}
+ html[data-theme="light"] #messenger-app .topbar{background:rgba(255,253,246,.95)!important}
+ html[data-theme="light"] #messenger-app #chat-panel{border:0!important;background:transparent!important}
+ html[data-theme="light"] #messenger-app .chat-list-panel{border:1.5px solid #171717!important;border-radius:24px!important;overflow:hidden!important}
+ html[data-theme="light"] #messenger-app .conversation{border:1.5px solid #171717!important;border-radius:24px!important;overflow:hidden!important}
+ html[data-theme="light"] #mobile-nav{border-radius:28px!important}
+ #messenger-app .messages{padding:15px 12px!important}
+ #messenger-app .composer{margin:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#messenger-app *{scroll-behavior:auto!important;transition:none!important}}
