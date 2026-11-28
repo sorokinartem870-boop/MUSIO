@@ -146,3 +146,11 @@ Release remains blocked on a separate approved production migration, two-account
 - This prevents orphaned private media objects from accumulating after a failed message insert. The existing user-facing error notice is preserved.
 - Cleanup uses the same authenticated user's upload path, so no broader Storage policy is required.
 - CI verification is running for commit `cfa54149b90532fc78dc9ba2cb7af2087926c157`; no production database or Pages changes were made.
+
+## Call lifecycle and private search follow-up — 2026-11-28
+
+- Direct WebRTC setup failures now stop any locally acquired media tracks, close the peer connection/channel, and mark the call session ended instead of leaving a stale ringing call behind.
+- Direct-call signaling insert errors now produce a visible in-call status message. Call-session terminal updates are also observed by both participants so a remote hangup or failed setup tears down the other side's media session.
+- Global message search now filters out messages deleted for everyone, messages hidden by the current user, and messages older than that user's per-conversation `cleared_at` timestamp. If the membership or hidden-message checks fail, search results are suppressed rather than exposing potentially hidden history.
+- Feature-branch CI passed lint, TypeScript/Vite build, site assembly, Pages configuration and artifact upload on commit `d309504e1953d7803246b52de6001ff3a821c9e2`; the deploy job was skipped as expected for a feature branch.
+- These are client-side/source changes only. They have not been verified in a two-account browser/device test; no production migration, merge, or Pages deployment was performed.
