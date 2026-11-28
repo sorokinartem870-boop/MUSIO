@@ -238,7 +238,7 @@ async function runGlobalSearch(){
  let people=[];
  if(user){try{const safe=q.replace(/[,%()]/g," ");const {data,error}=await db.from("profiles").select("id,username,display_name,avatar_url").or("username.ilike.%"+safe+"%,display_name.ilike.%"+safe+"%").eq("profile_visibility","everyone").neq("id",user.id).limit(15);if(!error)people=data||[]}catch(err){console.warn("Global search:",err)}}
  const chatHtml=chats.map(c=>'<button class="modal-person" data-open-chat="'+esc(c.id)+'">'+avatar(c.other,true)+'<span class="person-copy"><b>'+esc(c.other?.display_name||"Диалог")+'</b><small>'+(c.last?esc(c.last.body):"Нет сообщений")+'</small></span><span>›</span></button>').join("");
- const peopleHtml=people.map(p=>'<button class="modal-person" data-start-chat="'+esc(p.id)+'">'+avatar(p,true)+'<span class="person-copy"><b>'+esc(p.display_name||p.username)+'</b><small>@'+esc(p.username)+'</small></span><span>＋</span></button>').join("");
+ const peopleHtml=people.map(p=>'<button class="modal-person" data-start-chat="'+esc(p.id)+'">'+avatar(p,true)+'<span class="person-copy"><b>'+esc(p.display_name||p.username)+'</b><small>@'+esc(p.username)+'</small></span>undefined').join("");
  box.innerHTML=(chats.length?'<div class="search-result-label">ДИАЛОГИ</div>'+chatHtml:"")+(people.length?'<div class="search-result-label">ЛЮДИ</div>'+peopleHtml:"")||'<p>Ничего не найдено. Проверь имя или @ник.</p>';
 }
 $("#global-search-input").addEventListener("input",()=>{clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(runGlobalSearch,220)});
