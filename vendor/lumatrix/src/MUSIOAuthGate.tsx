@@ -22,15 +22,22 @@ export default function MUSIOAuthGate() {
     }
 
     let alive = true
-    supabase.auth.getSession().then(({ data, error }) => {
+    let authEventReceived = false
+
+    // Subscribe before restoring the session so a sign-in/sign-out event that
+    // occurs during getSession() cannot be overwritten by a stale snapshot.
+    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      authEventReceived = true
       if (!alive) return
-      if (error) console.error('MUSIO session restore failed:', error)
-      setSession(data.session)
+      setSession(nextSession)
       setLoading(false)
     })
 
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession)
+    supabase.auth.getSession().then(({ data: sessionData, error }) => {
+      if (!alive) return
+      if (error) console.error('MUSIO session restore failed:', error)
+      if (!authEventReceived) setSession(sessionData.session)
+      setLoading(false)
     })
 
     return () => {
