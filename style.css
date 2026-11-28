@@ -2453,3 +2453,17 @@ html[data-theme="light"] .landing .bottom-cta{background:#e8f7ee!important;color
 html[data-theme="light"] .landing .preview-chat{background:#f7fbf8!important}
 html[data-theme="light"] .landing .preview-bubbles .bubble{color:#466653!important}
 html[data-theme="light"] .landing .preview-bubbles .bubble.mine{background:#e4f6eb!important}
+
+
+/* Plain, restrained visual refresh: remove decorative gradients and AI-like glass effects. */
+#landing .features::before,#landing .features::after{display:none!important;content:none!important}
+#landing .features{background:#f5f8f6!important;border-top:1px solid #e4ebe6!important;overflow:visible!important}
+#landing .hero{background:#f7faf8!important}
+#landing .visual-glow{display:none!important}
+#landing .preview-window{background:#fff!important;border:1px solid #e1e9e3!important;box-shadow:0 8px 28px rgba(30,60,42,.07)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#landing .floating-note{animation:none!important;box-shadow:0 5px 18px rgba(30,60,42,.07)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#landing :is(.feature-card,.bottom-cta){box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#landing .feature-card{border:1px solid #e1e9e3!important;border-radius:14px!important;background:#fff!important}
+#landing .hero-cta,#landing .landing-login{box-shadow:none!important}
+#landing .hero-cta:hover,#landing .landing-login:hover{transform:none!important}
+@media(prefers-reduced-motion:reduce){#landing *{animation:none!important;transition:none!important}}
