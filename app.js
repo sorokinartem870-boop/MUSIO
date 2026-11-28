@@ -13,21 +13,29 @@ const AUDIUS_APP = "MUSIO";
 const externalLikes = new Set(JSON.parse(localStorage.getItem("musio-audius-likes") || "[]"));
 async function fetchAudius(query = "") {
   const endpoint = query ? "/tracks/search" : "/tracks/trending";
-  const url = new URL(AUDIUS_API + endpoint);
-  url.searchParams.set("app_name", AUDIUS_APP);
-  url.searchParams.set("limit", "30");
-  if (query) url.searchParams.set("query", query);
-  const response = await fetch(url.toString());
-  if (!response.ok) throw new Error("Audius API: " + response.status);
-  const payload = await response.json();
-  return (payload.data || []).map(t => ({
+  const bases = ["https://api.audius.co/v1", "https://discoveryprovider.audius.co/v1"];
+  let payload = null, lastError = null;
+  for (const base of bases) {
+    try {
+      const url = new URL(base + endpoint);
+      url.searchParams.set("app_name", AUDIUS_APP);
+      url.searchParams.set("limit", "30");
+      if (query) url.searchParams.set("query", query);
+      const response = await fetch(url.toString());
+      if (!response.ok) throw new Error("Audius API: " + response.status);
+      payload = await response.json();
+      if (Array.isArray(payload.data)) break;
+    } catch (error) { lastError = error; }
+  }
+  if (!payload || !Array.isArray(payload.data)) throw (lastError || new Error("Audius catalog unavailable"));
+  return payload.data.map(t => ({
     id: "audius:" + t.id,
     title: t.title || "Без названия",
     artist: t.user?.name || "Audius artist",
     album: t.album_title || "",
     duration_seconds: t.duration || 0,
     cover_url: t.artwork?.["480x480"] || t.artwork?.["150x150"] || "",
-    audio_url: AUDIUS_API + "/tracks/" + encodeURIComponent(t.id) + "/stream?app_name=" + encodeURIComponent(AUDIUS_APP),
+    audio_url: "https://api.audius.co/v1/tracks/" + encodeURIComponent(t.id) + "/stream?app_name=" + encodeURIComponent(AUDIUS_APP),
     source: "Audius",
     source_url: "https://audius.co/" + encodeURIComponent(t.user?.handle || "") + "/" + encodeURIComponent(t.title || "")
   }));
