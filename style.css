@@ -1288,3 +1288,5 @@ html[data-theme="dark"] #messenger-app .top-icon-btn,html[data-theme="dark"] #me
 html[data-theme="dark"] #messenger-app .profile-mini{background:#17232d!important;border-color:#30414e!important}
 html[data-theme="dark"] #messenger-app .profile-mini-copy b{color:#edf3f7!important}
 html[data-theme="dark"] #messenger-app .profile-mini-copy small{color:#9eacb8!important}
+
+html[data-theme="dark"] #mobile-nav{background:#151d25!important;border-color:#293744!important}html[data-theme="dark"] #mobile-nav button{color:#aab7c1!important}html[data-theme="dark"] #mobile-nav button.active{color:#b9f27c!important}
