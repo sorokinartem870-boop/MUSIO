@@ -325,7 +325,7 @@ create or replace function public.guard_musio_call_session_update()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $$
 begin
   if new.id is distinct from old.id
      or new.conversation_id is distinct from old.conversation_id
@@ -355,7 +355,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.guard_musio_call_session_update() from public, anon, authenticated;
 drop trigger if exists guard_musio_call_session_update on public.call_sessions;
 create trigger guard_musio_call_session_update
