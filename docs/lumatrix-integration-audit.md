@@ -102,3 +102,9 @@ Release remains blocked on a separate approved production migration, two-account
 - Hardened direct WebRTC call setup: the client now waits for the Supabase Realtime `call_signals` channel to reach `SUBSCRIBED` (with a bounded timeout) before querying initial signaling messages, instead of relying on a fixed 500 ms delay.
 - Added a pending ICE-candidate queue. Candidates received before the remote offer/answer is installed are buffered and applied immediately after `setRemoteDescription`, avoiding the common early-candidate race that can prevent calls from connecting.
 - These are source-level fixes only. A successful CI build and two-device call test are still required; no production database migration or Pages deployment was performed.
+
+## Per-user history and media forwarding follow-up — 2026-11-28
+
+- Fixed per-user chat clearing: conversation previews and message history now respect the membership row's `cleared_at` timestamp, so messages from before a user's clear action do not reappear after reopening or refreshing the chat. The clear action also updates the local conversation preview, and incoming message events are checked against the clear timestamp.
+- Fixed forwarding of stored media between conversations. Attachments are now downloaded by the forwarding member and copied into the destination conversation's own storage path before the forwarded message is inserted; failed message insertion removes the copied object. The copied extension is constrained to a short alphanumeric suffix.
+- These changes are source-reviewed and committed on the feature branch. They do not alter the production schema or publish the site; the new CI run and browser/two-account tests remain required.
