@@ -1962,3 +1962,25 @@ html[data-theme="light"] dialog :focus-visible{
  html[data-theme="light"] #messenger-app *,
  html[data-theme="light"] dialog *{transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* MUSIO follow-up: yellow landing CTA, single search entry and closable menu */
+.landing .hero-cta{
+ background:#ffdf36!important;color:#20232b!important;border:1.5px solid #252a30!important;
+ box-shadow:0 4px 0 rgba(37,42,48,.12)!important;border-radius:15px!important;
+}
+.landing .hero-cta:hover{background:#ffe96c!important;color:#20232b!important;transform:translateY(-1px)!important}
+.landing .hero-cta:active{transform:translateY(1px)!important;box-shadow:none!important}
+#chat-menu-modal .paper-bottom-inner{position:relative!important;padding-top:22px!important}
+#chat-menu-modal .chat-menu-close{
+ position:absolute!important;top:12px!important;right:14px!important;z-index:2!important;
+ width:38px!important;height:38px!important;display:grid!important;place-items:center!important;
+ border:1.3px solid var(--paper-ink,#252a30)!important;border-radius:50%!important;
+ background:#fffdf6!important;color:#252a30!important;font-size:25px!important;line-height:1!important;
+}
+#chat-menu-modal .chat-menu-heading{padding-right:48px!important}
+#chat-menu-modal::backdrop{background:rgba(25,31,37,.32)!important;backdrop-filter:blur(2px)!important}
+@media(max-width:700px){
+ #mobile-nav{justify-content:space-evenly!important}
+ #mobile-nav button{flex:1 1 0!important}
+}
