@@ -34,3 +34,23 @@ Keep the existing MUSIO landing/invitation site, logo/brand, registration/login 
 ## Current branch
 
 `feature/luma-messenger` was created from `feature/full-musio-messenger`. This preserves the current MUSIO work and isolates the experiment. No changes have been made to `main` or the live Supabase project.
+
+
+## Integration work completed in this branch
+
+- Added `supabase/migrations/20261128030000_luma_messenger_compatibility.sql`. It extends MUSIO's existing tables additively, adds the missing reactions, hidden/starred message, call-signalling and poll-vote tables, adds the profile relationship needed by PostgREST nested selects, and hardens profile visibility.
+- The migration was executed inside an explicit `BEGIN ... ROLLBACK` test transaction against the connected MUSIO project. The SQL completed without errors and the rollback discarded all DDL changes. The live schema is therefore still unchanged.
+- The Luma direct-chat and group-creation UI now call MUSIO's existing authenticated RPCs instead of inserting membership rows directly.
+- Profile discovery is filtered to `profile_visibility='everyone'`; the database profile SELECT policy is also narrowed to the signed-in user or profiles marked visible.
+- Message deletion-for-everyone now uses MUSIO's soft-delete field. Per-user hidden messages are filtered when a conversation is loaded.
+- Avatar upload uses MUSIO's existing public `avatars` bucket. Chat media uses the existing private `chat-media` bucket.
+- Added a MUSIO session gate; the Luma app reuses the same Supabase project/session and has no separate signup form. The existing landing/registration page routes signed-in users to `/MUSIO/messenger/`.
+- Added a MUSIO PWA icon/manifest theme and a GitHub Pages workflow that stages the existing landing site alongside the built messenger.
+
+## Not enabled yet
+
+- LiveKit group conferences remain disabled until a separately reviewed LiveKit deployment and token configuration exist.
+- Moments/status and billing/paywall are not part of this first compatibility pass. The Moments navigation entry is hidden and paywall remains disabled.
+- The compatibility migration has **not** been applied permanently to the live Supabase project.
+- The new Pages workflow expects repository variables `MUSIO_SUPABASE_URL` and `MUSIO_SUPABASE_ANON_KEY`, and GitHub Pages must use the GitHub Actions deployment source before it can publish.
+- A local production build and browser/two-account tests have not yet been run. The local environment could not resolve GitHub for a clone, so the checked-in workflow is the next build verification step.
