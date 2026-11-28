@@ -162,7 +162,7 @@ export default function RealtimeApp({session}:{session:Session}){
   const term=value.trim(),request=++peopleSearchRef.current
   if(term.length<2){setPeople([]);setSearching(false);return}
   setSearching(true)
-  const escaped=term.replace(/[\\\\%_]/g,c=>`\\\\${c}`)
+  const escaped=term.replace(/[%_]/g,c=>String.fromCharCode(92)+c)
   const {data,error}=await supabase.from('profiles').select('*').eq('profile_visibility','everyone').neq('id',me).or(`username.ilike.%${escaped}%,display_name.ilike.%${escaped}%`).limit(20)
   if(request!==peopleSearchRef.current)return
   setPeople(error?[]:(data||[]) as Profile[])
