@@ -29,6 +29,9 @@ jobs:
       - name: Install messenger dependencies
         run: npm ci --prefix vendor/lumatrix
 
+      - name: Lint MUSIO Messenger
+        run: npm run lint --prefix vendor/lumatrix
+
       - name: Reuse the existing MUSIO public Supabase config
         run: |
           node <<'NODE'
