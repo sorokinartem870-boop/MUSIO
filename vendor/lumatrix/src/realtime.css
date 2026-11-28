@@ -515,3 +515,14 @@
   background-position:center!important;
   background-size:cover!important;
 }
+
+
+/* Slightly improve text readability on phone screens. */
+@media(max-width:767px){
+  .rt-app .rt-bubble{font-size:calc(12.5px + var(--user-boost, 0px))}
+  .rt-app .rt-list strong,
+  .rt-app .rt-contact strong{font-size:calc(12.5px + var(--user-boost, 0px))}
+  .rt-app .rt-list p,
+  .rt-app .rt-contact small{font-size:calc(10px + var(--user-boost, 0px))}
+  .rt-app .rt-rail-bottom>button span{font-size:11px}
+}
