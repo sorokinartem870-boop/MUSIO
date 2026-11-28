@@ -355,3 +355,137 @@
   .rt-app .rt-conversation{bottom:calc(76px + env(safe-area-inset-bottom))}
   .rt-app .rt-rail{z-index:50}
 }
+
+
+/* MUSIO final responsive rail and brand-mark correction */
+.luma-ui .rt-rail{
+  isolation:isolate;
+}
+.luma-ui .rt-rail:before{
+  z-index:0;
+}
+.luma-ui .rt-rail>.rt-logo.musio-brand-mark{
+  position:relative;
+  z-index:2;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  flex:0 0 45px;
+  width:45px;
+  height:45px;
+  padding:0;
+  overflow:hidden;
+  color:#fff!important;
+  background:linear-gradient(145deg,#e97843 0%,#bd5536 48%,#287e75 100%)!important;
+  border:1px solid #ffffff35;
+  border-radius:14px;
+  box-shadow:0 7px 18px #0004;
+  transform:none;
+  opacity:1;
+}
+.luma-ui .rt-rail>.rt-logo.musio-brand-mark>span{
+  display:block;
+  position:static;
+  color:#fff!important;
+  background:transparent!important;
+  font-family:Georgia,serif;
+  font-size:29px;
+  font-weight:800;
+  line-height:1;
+  text-shadow:0 1px 3px #0004;
+  transform:none;
+}
+@media(max-width:767px){
+  .luma-ui .rt-rail{
+    position:fixed;
+    inset:auto 0 0;
+    z-index:80;
+    display:flex;
+    flex-direction:row;
+    align-items:stretch;
+    justify-content:stretch;
+    box-sizing:border-box;
+    width:100%;
+    height:calc(72px + env(safe-area-inset-bottom, 0px));
+    min-height:72px;
+    padding:5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+    gap:0;
+    overflow:hidden;
+  }
+  .luma-ui .rt-rail>.rt-logo,
+  .luma-ui .rt-rail>button:not(.rt-logo){
+    display:none!important;
+  }
+  .luma-ui .rt-rail>.rt-rail-bottom{
+    display:flex!important;
+    flex:1 1 100%;
+    width:100%;
+    min-width:0;
+    height:100%;
+    margin:0;
+    padding:0;
+    flex-direction:row;
+    align-items:stretch;
+    justify-content:space-between;
+    gap:3px;
+  }
+  .luma-ui .rt-rail>.rt-rail-bottom>button{
+    display:flex!important;
+    position:relative;
+    flex:1 1 0;
+    width:25%;
+    min-width:0;
+    max-width:none;
+    height:100%;
+    min-height:0;
+    margin:0;
+    padding:5px 1px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:#b8b0a3;
+    transform:none;
+  }
+  .luma-ui .rt-rail>.rt-rail-bottom>button.active{
+    color:#f3a078;
+    background:#ffffff10;
+  }
+  .luma-ui .rt-rail>.rt-rail-bottom>button>svg{
+    display:block;
+    flex:0 0 21px;
+    width:21px;
+    height:21px;
+    margin:0;
+    transform:none;
+  }
+  .luma-ui .rt-rail>.rt-rail-bottom>button>span{
+    display:block;
+    position:static;
+    width:100%;
+    max-width:100%;
+    overflow:hidden;
+    color:inherit;
+    font-size:10px;
+    font-weight:600;
+    line-height:1.15;
+    text-align:center;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    transform:none;
+  }
+  .luma-ui .rt-rail>.rt-rail-bottom>button.rt-me{
+    color:#f4eee3;
+    font-size:15px;
+    font-weight:800;
+  }
+  .luma-ui .rt-sidebar{
+    bottom:calc(72px + env(safe-area-inset-bottom, 0px))!important;
+  }
+  .luma-ui .rt-conversation{
+    bottom:calc(72px + env(safe-area-inset-bottom, 0px))!important;
+  }
+}
