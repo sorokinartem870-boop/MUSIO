@@ -21,4 +21,4 @@
 
 .load-more{display:block;margin:20px auto 0;min-width:190px}.load-more[hidden]{display:none}.load-more:disabled{opacity:.55;cursor:wait}
 
-.top-actions{flex-wrap:wrap}.load-more{display:block;margin:20px auto 0;min-width:190px}.load-more[hidden]{display:none}.load-more:disabled{opacity:.55;cursor:wait}@media(max-width:680px){#connect-jamendo{display:none}}
+.top-actions{flex-wrap:wrap}.load-more{display:block;margin:20px auto 0;min-width:190px}.load-more[hidden]{display:none}.load-more:disabled{opacity:.55;cursor:wait}@media(max-width:680px){#connect-jamendo{display:block;padding:7px 8px;font-size:9px}}
