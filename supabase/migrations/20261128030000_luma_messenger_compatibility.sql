@@ -247,6 +247,24 @@ alter table public.call_sessions enable row level security;
 alter table public.call_signals enable row level security;
 alter table public.poll_votes enable row level security;
 
+-- Postgres Changes subscriptions only receive events from tables in the
+-- supabase_realtime publication. Add the new messenger event tables once.
+do $
+declare table_name text;
+begin
+  foreach table_name in array array['message_reactions','call_sessions','call_signals','poll_votes']
+  loop
+    if not exists (
+      select 1 from pg_publication_tables
+      where pubname = 'supabase_realtime'
+        and schemaname = 'public'
+        and tablename = table_name
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', table_name);
+    end if;
+  end loop;
+end $;
+
 drop policy if exists "Profiles are publicly readable" on public.profiles;
 create policy "Visible profiles are readable by authenticated users"
 on public.profiles for select to authenticated
@@ -301,6 +319,49 @@ create policy "Members update calls" on public.call_sessions for update to authe
 using (public.is_conversation_member(conversation_id))
 with check (public.is_conversation_member(conversation_id));
 
+-- Call participants may change only the call state/timestamps, never reassign
+-- a call to another conversation or impersonate its initiator.
+create or replace function public.guard_musio_call_session_update()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if new.id is distinct from old.id
+     or new.conversation_id is distinct from old.conversation_id
+     or new.started_by is distinct from old.started_by
+     or new.kind is distinct from old.kind
+     or new.started_at is distinct from old.started_at then
+    raise exception 'Call identity fields are immutable';
+  end if;
+
+  if old.state = 'ringing' then
+    if new.state not in ('ringing','active','declined','missed','ended') then
+      raise exception 'Invalid call state transition';
+    end if;
+  elsif old.state = 'active' then
+    if new.state not in ('active','ended') then
+      raise exception 'Invalid call state transition';
+    end if;
+  elsif new.state is distinct from old.state then
+    raise exception 'Finished calls cannot change state';
+  end if;
+
+  if new.state = 'active' and new.answered_at is null then
+    raise exception 'An active call requires answered_at';
+  end if;
+  if new.state in ('ended','declined','missed') and new.ended_at is null then
+    new.ended_at := now();
+  end if;
+  return new;
+end;
+$;
+revoke all on function public.guard_musio_call_session_update() from public, anon, authenticated;
+drop trigger if exists guard_musio_call_session_update on public.call_sessions;
+create trigger guard_musio_call_session_update
+before update on public.call_sessions
+for each row execute function public.guard_musio_call_session_update();
+
 drop policy if exists "Members read call signals" on public.call_signals;
 create policy "Members read call signals" on public.call_signals for select to authenticated
 using (exists(select 1 from public.call_sessions c where c.id=call_id and public.is_conversation_member(c.conversation_id)));
@@ -320,6 +381,12 @@ with check (user_id=(select auth.uid()) and exists(select 1 from public.messages
 drop policy if exists "Users change own poll votes" on public.poll_votes;
 create policy "Users change own poll votes" on public.poll_votes for delete to authenticated
 using (user_id=(select auth.uid()) and exists(select 1 from public.messages m where m.id=message_id and public.is_conversation_member(m.conversation_id)));
+
+-- Internal authorization and auth-trigger functions must not be callable
+-- through the public Data API by anonymous clients.
+revoke all on function public.is_conversation_member(uuid,uuid) from public, anon;
+grant execute on function public.is_conversation_member(uuid,uuid) to authenticated;
+revoke all on function public.handle_new_musio_user() from public, anon, authenticated;
 
 grant select,insert,delete on public.message_reactions to authenticated;
 grant select,insert,delete on public.message_hidden to authenticated;
