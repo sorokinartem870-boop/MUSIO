@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { RealtimeChannel, Session } from '@supabase/supabase-js'
-import { Archive, BarChart3, BellAlert, BellOff, Caffeine, Camera, CheckCheck, ChevronLeft, CirclePlus, Copy, FileUp, Forward, Hash, LoaderCircle, LockKeyhole, MapPin, MessageCircle, Mic, Moon, MoreVertical, Paperclip, Pause, Pencil, Phone, PhoneIncoming, PhoneOutgoing, PhoneMissed, Pin, Play, Radio, RefreshCw, Reply, Search, Send, Settings, ShieldCheck, Smile, Star, Sticker, Sun, Trash2, UserPlus, Users, Video, X } from './icons'
+import { Archive, BarChart3, Camera, CheckCheck, ChevronLeft, CirclePlus, Copy, FileUp, Forward, Hash, LoaderCircle, LockKeyhole, MapPin, MessageCircle, Mic, Moon, MoreVertical, Paperclip, Pause, Pencil, Phone, PhoneIncoming, PhoneOutgoing, PhoneMissed, Pin, Play, Radio, RefreshCw, Reply, Search, Send, Settings, ShieldCheck, Smile, Star, Sticker, Trash2, UserPlus, Users, Video, X } from './icons'
 import { LumaMark } from './Brand'
 import { supabase } from './lib/supabase'
 import { ChatInfoPanel, EmojiPicker, GroupModal, MediaEditor, MediaMessage, PollMessage, SettingsPanel, UpdatesPanel } from './RealtimeFeatures'
