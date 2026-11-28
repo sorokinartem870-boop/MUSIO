@@ -124,17 +124,23 @@ export default function RealtimeApp({session}:{session:Session}){
   await loadConversations();setLoading(false)
  }
  async function loadConversations(){
-  const {data:mine,error}=await supabase.from('conversation_members').select('conversation_id,pinned,archived,last_read_at,muted_until,cleared_at').eq('user_id',me)
-  if(error||!mine?.length){setConversations([]);return}
+  const {data:mine,error:membershipError}=await supabase.from('conversation_members').select('conversation_id,pinned,archived,last_read_at,muted_until,cleared_at').eq('user_id',me)
+  if(membershipError){setNotice('Could not load your conversations. Please try again.');return}
+  if(!mine?.length){setConversations([]);return}
   const ids=mine.map(x=>x.conversation_id)
-  const [{data:cs},{data:members},{data:lastMessages}]=await Promise.all([
+  const [{data:cs,error:conversationsError},{data:members,error:membersError},{data:lastMessages,error:messagesError}]=await Promise.all([
    supabase.from('conversations').select('*').in('id',ids).order('updated_at',{ascending:false}),
    supabase.from('conversation_members').select('conversation_id,profiles(*)').in('conversation_id',ids),
    supabase.from('messages').select('*').in('conversation_id',ids).order('created_at',{ascending:false}).limit(150)
   ])
+  if(conversationsError||membersError||messagesError){setNotice('Some conversation details could not be loaded. Please refresh.');return}
   const messageIds=(lastMessages||[]).map(m=>m.id)
-  const {data:hidden}=messageIds.length?await supabase.from('message_hidden').select('message_id').eq('user_id',me).in('message_id',messageIds):{data:[] as {message_id:string}[]}
-  const hiddenIds=new Set((hidden||[]).map(x=>x.message_id))
+  const hiddenIds=new Set<string>()
+  if(messageIds.length){
+   const {data:hidden,error:hiddenError}=await supabase.from('message_hidden').select('message_id').eq('user_id',me).in('message_id',messageIds)
+   if(hiddenError){messageIds.forEach(id=>hiddenIds.add(id));setNotice('Message previews are hidden because privacy settings could not be checked. Please refresh.')}
+   else (hidden||[]).forEach(x=>hiddenIds.add(x.message_id))
+  }
   const result=(cs||[]).map(c=>{const memberInfo=mine.find(x=>x.conversation_id===c.id);const clearedAt=memberInfo?.cleared_at;return {...c,members:(members||[]).filter((m:any)=>m.conversation_id===c.id).map((m:any)=>m.profiles).filter(Boolean),last:(lastMessages||[]).find(m=>m.conversation_id===c.id&&!hiddenIds.has(m.id)&&(!clearedAt||m.created_at>clearedAt)),memberInfo}}) as Conversation[]
   result.sort((a,b)=>Number(Boolean(b.memberInfo?.pinned))-Number(Boolean(a.memberInfo?.pinned))||b.updated_at.localeCompare(a.updated_at));clearedAtRef.current=Object.fromEntries(result.map(c=>[c.id,c.memberInfo?.cleared_at||null]));setConversations(result);if(!activeId&&result[0])setActiveId(result[0].id)
  }
