@@ -212,3 +212,49 @@
   .rt-app button:not(:disabled):hover,
   .rt-app button:not(:disabled):active{transform:none!important}
 }
+
+
+/* MUSIO bottom rail: equal button geometry and consistent vertical rhythm */
+.rt-app .rt-rail-bottom{
+  width:100%;
+  box-sizing:border-box;
+  padding:12px 0 4px;
+  gap:7px;
+}
+.rt-app .rt-rail-bottom>button,
+.rt-app .rt-rail-bottom>.rt-me{
+  box-sizing:border-box;
+  width:42px;
+  min-width:42px;
+  height:42px;
+  min-height:42px;
+  flex:0 0 42px;
+  margin:0;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border:1px solid transparent;
+  border-radius:13px;
+  line-height:1;
+}
+.rt-app .rt-rail-bottom>button svg{
+  display:block;
+  width:18px;
+  height:18px;
+  margin:0;
+}
+.rt-app .rt-rail-bottom>.rt-me{
+  border-radius:50%;
+  font-size:10px;
+}
+.rt-app .rt-rail-bottom>button:hover:not(:disabled){
+  background:color-mix(in srgb,var(--a) 11%,var(--p));
+  border-color:color-mix(in srgb,var(--a) 18%,var(--l));
+  transform:translateY(-1px);
+}
+.rt-app .rt-rail-bottom>button:active:not(:disabled){
+  transform:scale(.96);
+}
+@media(max-width:767px){
+  .rt-app .rt-rail-bottom{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+}
