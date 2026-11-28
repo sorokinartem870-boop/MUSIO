@@ -254,3 +254,10 @@ button{line-height:1.35}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Chart-led music home */
+#home-tracks,#russia-tracks{display:grid;gap:3px}
+#russia-tracks .track-row,#home-tracks .track-row{background:transparent}
+#russia-tracks .track-row:hover,#home-tracks .track-row:hover{background:var(--surface-hover)}
+.section-top.tracks-heading{margin-top:34px}
+@media(max-width:760px){.section-top.tracks-heading{margin-top:27px}}
