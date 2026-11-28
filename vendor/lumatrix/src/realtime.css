@@ -742,15 +742,22 @@
 }
 
 
-/* Android: hide the bottom section navigation while a conversation is open. */
-@media(max-width:767px){
-  .rt-app.rt-chat-open .rt-rail{
-    display:none!important;
-  }
-  .rt-app.rt-chat-open .rt-conversation{
-    inset:0!important;
-    z-index:50!important;
-  }
+/* Hide the complete navigation rail whenever a conversation is open.
+   Keep this outside the mobile breakpoint so Android landscape/tablet widths
+   and installed-PWA viewport sizes behave the same way. */
+.rt-app.rt-chat-open > nav.rt-rail{
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  height:0!important;
+  min-width:0!important;
+  min-height:0!important;
+  flex:0 0 0!important;
+  pointer-events:none!important;
+}
+.rt-app.rt-chat-open .rt-conversation{
+  inset:0!important;
+  z-index:50!important;
 }
 
 /* Keep the mobile messenger clean and flat: no glass blur, glow or ornamental circles. */
