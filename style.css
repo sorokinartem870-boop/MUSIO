@@ -2272,7 +2272,7 @@ html[data-theme="light"] #messenger-app .conversation{
 /* MUSIO message controls */
 #messenger-app .message{position:relative}
 #messenger-app .message-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:7px;opacity:.72}
-#messenger-app .message-actions button{border:1px solid rgba(75,88,98,.22);border-radius:8px;background:rgba(255,255,255,.62);color:inherit;padding:4px 8px;font:600 10px/1.2 inherit;cursor:pointer}
+#messenger-app .message-actions button{border:1px solid rgba(75,88,98,.22);border-radius:8px;background:rgba(255,255,255,.62);color:inherit;padding:4px 8px;font-family:inherit;font-size:10px;font-weight:600;line-height:1.2;cursor:pointer}
 #messenger-app .message-actions button:hover{background:#fff0a6;border-color:rgba(75,88,98,.4)}
 #messenger-app .message-edited{display:block;margin-top:4px;font-size:10px;opacity:.62;text-align:right}
 #messenger-app .deleted-message{opacity:.68}
