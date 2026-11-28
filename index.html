@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -71,10 +71,12 @@
         </div>
 
         <div class="section-top tracks-heading">
-          <div><div class="overline">ОТКРЫТЫЙ КАТАЛОГ</div><h2>Сейчас в эфире</h2></div>
+          <div><div class="overline">WORLD / GLOBAL</div><h2>Популярное в мире</h2></div>
           <div class="catalog-meta"><span class="live-dot"></span><span id="catalog-status">Подключаем каталоги…</span><b id="track-count">—</b></div>
         </div>
         <div id="home-tracks" class="track-list"><div class="loading-state"><span class="loader"></span>Ищем музыку для тебя…</div></div>
+        <div class="section-top tracks-heading"><div><div class="overline">RUSSIA / TOP CHART</div><h2>Популярное в России</h2></div><span class="section-note">Чарт Яндекс Музыки</span></div>
+        <div id="russia-tracks" class="track-list"><div class="loading-state"><span class="loader"></span>Загружаем российский чарт…</div></div>
         <button id="home-more" class="button-secondary load-more">Загрузить ещё <span>↓</span></button>
         <div class="footer-note">MUSIO поддерживает независимую музыку. Доступность треков зависит от каталога и региона.</div>
       </section>
@@ -145,5 +147,5 @@
     <label class="field-label">Описание<input id="playlist-description" maxlength="140" placeholder="О чём эта подборка?"></label>
     <button class="button-primary full">Создать плейлист <span>→</span></button>
   </form></dialog>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body></html>
