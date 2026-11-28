@@ -1,0 +1,11 @@
+/* MUSIO brand overrides for the vendored messenger. */
+.musio-brand-mark>span{display:block;color:#182012;font:800 30px/.95 Manrope,system-ui,sans-serif;letter-spacing:-2px}
+.luma-ui{--a:#e5c943;--a2:#8bb5cf;--gold:#e5c943;--bg:#f4f6f1;--p:#fffefa;--p2:#edf3f6;--t:#1e2730;--m:#73808a;--l:#dbe3e7;--mine:#e8f2f7}
+.luma-ui .rt-rail{background:#fffefa;color:#1e2730;border-right:1px solid #dbe3e7}
+.luma-ui .rt-rail>button.active{background:#e5c943;color:#1e2730;box-shadow:0 7px 18px #e5c94355}
+.luma-ui .rt-sidebar h1{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-.7px}
+.luma-ui .rt-sidebar header small{color:#7aa7c2}
+.luma-ui .rt-sidebar header>button{background:#e5c943;color:#1e2730}
+.luma-ui .rt-list>button.active{background:#edf3f6;border-color:#dbe3e7;box-shadow:inset 3px 0 0 #e5c943}
+.luma-ui .rt-conversation footer .rt-send{background:#e5c943;color:#1e2730}
+.luma-ui .rt-empty button,.luma-ui .rt-welcome button{background:#e5c943;color:#1e2730}
