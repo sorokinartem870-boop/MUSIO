@@ -34,11 +34,11 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const source = fs.readFileSync('app.js', 'utf8');
-          const match = source.match(/const SUPABASE_URL\\s*=\\s*['"]([^'"]+)['"]\\s*,?\\s*SUPABASE_KEY\\s*=\\s*['"]([^'"]+)['"]/);
+          const match = source.match(/const SUPABASE_URL\s*=\s*['"]([^'"]+)['"]\s*,?\s*SUPABASE_KEY\s*=\s*['"]([^'"]+)['"]/);
           if (!match) throw new Error('Could not find the existing MUSIO Supabase client config.');
           const claims = JSON.parse(Buffer.from(match[2].split('.')[1], 'base64url').toString('utf8'));
           if (claims.role !== 'anon') throw new Error('Refusing to build with a non-public Supabase key.');
-          fs.appendFileSync(process.env.GITHUB_ENV, `VITE_SUPABASE_URL=${match[1]}\\nVITE_SUPABASE_ANON_KEY=${match[2]}\\n`);
+          fs.appendFileSync(process.env.GITHUB_ENV, `VITE_SUPABASE_URL=${match[1]}\nVITE_SUPABASE_ANON_KEY=${match[2]}\n`);
           NODE
 
       - name: Build MUSIO Messenger
