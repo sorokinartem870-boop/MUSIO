@@ -6,7 +6,7 @@
   <title>MUSIO — твоя музыка</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c5cff'/%3E%3Cpath d='M38 23v48a12 12 0 1 1-8-11V34l43-10v38a12 12 0 1 1-8-11V18z' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -59,5 +59,5 @@
   <div id="toast" class="toast"></div>
   <dialog id="auth-dialog" class="modal"><form id="auth-form" class="modal-card"><button type="button" class="modal-close" data-close>×</button><span class="eyebrow">ТВОЙ АККАУНТ MUSIO</span><h2 id="auth-title">С возвращением</h2><p class="muted" id="auth-subtitle">Войди, чтобы сохранить свою музыку.</p><label class="field-label">Электронная почта<input type="email" id="auth-email" required placeholder="you@example.com"></label><label class="field-label">Пароль<input type="password" id="auth-password" required minlength="6" placeholder="Минимум 6 символов"></label><button class="primary-btn full" id="auth-submit">Войти <span>→</span></button><button type="button" class="switch-auth" id="auth-switch">Нет аккаунта? Зарегистрироваться</button><p class="fine-print">Продолжая, ты соглашаешься использовать MUSIO ответственно.</p></form></dialog>
   <dialog id="playlist-dialog" class="modal"><form id="playlist-form" class="modal-card"><button type="button" class="modal-close" data-close>×</button><span class="eyebrow">ТВОЯ ПОДБОРКА</span><h2>Новый плейлист</h2><label class="field-label">Название<input id="playlist-name" maxlength="60" required placeholder="Например, ночной вайб"></label><label class="field-label">Описание<input id="playlist-description" maxlength="140" placeholder="Немного о настроении..."></label><button class="primary-btn full">Создать плейлист <span>→</span></button></form></dialog>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body></html>
