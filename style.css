@@ -52,3 +52,50 @@ body{background:#f5f8f6;color:#17251e}
  #messenger-app .messenger-layout{height:calc(100dvh - 145px);min-height:440px;border:0;border-radius:0;box-shadow:none}
  #messenger-app .chat-list-panel{border-right:0}
 }
+
+
+/* MUSIO 2.0 — open, full-screen messenger layout */
+#messenger-app.app-shell{width:100%;min-height:100dvh;grid-template-columns:248px minmax(0,1fr);background:#101319}
+#messenger-app .main{width:100%;max-width:none;padding:0 30px 24px}
+#messenger-app .topbar{border:0;margin-bottom:12px}
+#messenger-app .messenger-layout{height:calc(100dvh - 118px);min-height:520px;max-height:none;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent;overflow:hidden}
+#messenger-app .chat-list-panel{border:0!important;background:transparent}
+#messenger-app .conversation{background:#12161d;border:0!important}
+#messenger-app .chat-item{border:0;border-radius:13px}
+#messenger-app .conversation-head,#messenger-app .composer{border-color:#252b35}
+#messenger-app .message{box-shadow:none;border:0}
+#messenger-app .search-box{border-color:transparent;background:#1a1f28}
+#messenger-app .profile-mini{border-color:transparent;background:#1b2029}
+#messenger-app .sidebar{border-right:1px solid #252b35;background:#13171e}
+#messenger-app .content-panel .hint-card,#messenger-app .person-card,#messenger-app .settings-card{border-color:transparent}
+@media(max-width:700px){
+ #messenger-app.app-shell{display:block;min-height:100dvh;padding-bottom:66px}
+ #messenger-app .main{padding:0 14px 12px}
+ #messenger-app .topbar{border:0}
+ #messenger-app .messenger-layout{height:calc(100dvh - 145px);min-height:440px;border:0!important;border-radius:0!important;box-shadow:none!important}
+ #messenger-app .chat-list-panel{border:0!important}
+ #messenger-app .conversation{border:0!important}
+}
+
+/* Soft motion throughout the landing page and messenger */
+@keyframes musio-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes musio-fade{from{opacity:0}to{opacity:1}}
+@keyframes musio-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes musio-glow{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}
+.landing-nav{animation:musio-fade .65s ease both}
+.hero-copy{animation:musio-rise .75s cubic-bezier(.2,.7,.2,1) .08s both}
+.hero-visual{animation:musio-rise .85s cubic-bezier(.2,.7,.2,1) .18s both}
+.floating-note{animation:musio-float 5s ease-in-out infinite}
+.visual-glow{animation:musio-glow 7s ease-in-out infinite}
+.feature-card{animation:musio-rise .65s ease both;transition:transform .28s ease,background .28s ease,border-color .28s ease}
+.feature-card:hover{transform:translateY(-6px)}
+.hero-cta,.hero-secondary,.landing-login,.primary-btn,.outline-btn,.side-link,.chat-item,.round-btn,.send-btn{transition:transform .2s ease,background .2s ease,filter .2s ease,opacity .2s ease}
+.hero-cta:hover,.landing-login:hover,.send-btn:hover{transform:translateY(-2px)}
+#messenger-app:not([hidden]){animation:musio-fade .3s ease both}
+#messenger-app:not([hidden]) .sidebar{animation:musio-rise .42s ease both}
+#messenger-app:not([hidden]) .topbar{animation:musio-rise .4s ease both}
+#messenger-app:not([hidden]) .messenger-layout{animation:musio-fade .5s ease .08s both}
+.chat-item{animation:musio-fade .24s ease both}
+.message{animation:musio-rise .22s ease both}
+dialog[open] .modal-card{animation:musio-rise .24s ease both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
