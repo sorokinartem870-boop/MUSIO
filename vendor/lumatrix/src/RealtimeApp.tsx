@@ -112,7 +112,7 @@ export default function RealtimeApp({session}:{session:Session}){
    setMsgHits(found.filter(m=>!m.deleted_at&&!hiddenIds.has(m.id)&&memberMap.has(m.conversation_id)&&(!memberMap.get(m.conversation_id)||m.created_at>memberMap.get(m.conversation_id)!)));setMsgSearching(false)
   },320)
   return()=>{cancelled=true;clearTimeout(timer);}
- },[query,section])
+ },[query,section,me])
  useEffect(()=>{const update=()=>setWallpaper((activeId&&localStorage.getItem(`nexa-wallpaper:${activeId}`))||localStorage.getItem('nexa-wallpaper')||'');update();window.addEventListener('nexa-wallpaper-change',update);return()=>window.removeEventListener('nexa-wallpaper-change',update)},[activeId])
  useEffect(()=>{const update=()=>{setFontSize(localStorage.getItem('nexa-font-size')||'medium');setFontFamily(localStorage.getItem('nexa-font-family')||'modern');setTheme(localStorage.getItem('nexa-theme')||'luma')};window.addEventListener('nexa-display-change',update);return()=>window.removeEventListener('nexa-display-change',update)},[])
  useEffect(()=>{const ch=supabase.channel(`membership:${me}`).on('postgres_changes',{event:'INSERT',schema:'public',table:'conversation_members',filter:`user_id=eq.${me}`},()=>void loadConversations()).on('postgres_changes',{event:'DELETE',schema:'public',table:'conversation_members',filter:`user_id=eq.${me}`},()=>void loadConversations()).subscribe();return()=>{void supabase.removeChannel(ch)}},[me])
