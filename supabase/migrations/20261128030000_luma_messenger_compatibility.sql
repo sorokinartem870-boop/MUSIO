@@ -249,7 +249,7 @@ alter table public.poll_votes enable row level security;
 
 -- Postgres Changes subscriptions only receive events from tables in the
 -- supabase_realtime publication. Add the new messenger event tables once.
-do $
+do $$
 declare table_name text;
 begin
   foreach table_name in array array['message_reactions','call_sessions','call_signals','poll_votes']
@@ -263,7 +263,7 @@ begin
       execute format('alter publication supabase_realtime add table public.%I', table_name);
     end if;
   end loop;
-end $;
+end $$;
 
 drop policy if exists "Profiles are publicly readable" on public.profiles;
 create policy "Visible profiles are readable by authenticated users"
