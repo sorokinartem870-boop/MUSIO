@@ -921,3 +921,14 @@ body:has(#messenger-app:not([hidden])){background-color:var(--paper)!important}
 .paper-bottom-inner button{height:54px;text-align:left;border:0;border-bottom:1px solid #edf0f2;background:#fff;color:#20252b;font-size:15px;font-weight:600}
 .paper-bottom-inner button:last-child{border-bottom:0}
 @media(max-width:700px){#messenger-app .topbar{height:58px!important;min-height:58px!important;flex-basis:58px!important;padding:0 13px!important}#messenger-app .topbar h1{font-size:20px!important}#messenger-app .top-icon-btn{width:36px!important;height:36px!important}#messenger-app .paper-fab{bottom:18px!important;right:17px!important;width:56px!important;height:56px!important}#messenger-app .chat-list-panel{background-color:rgba(251,250,245,.84)!important}}
+
+/* Paper-style composer accessories */
+#messenger-app .composer{position:relative!important;display:flex!important;align-items:flex-end!important;gap:8px!important}
+#messenger-app .composer-tool{width:38px!important;height:42px!important;flex:0 0 38px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#343b42!important;font-size:23px!important;display:grid!important;place-items:center!important}
+#messenger-app .composer-tool:hover{background:rgba(32,45,58,.07)!important}
+#messenger-app .composer textarea{flex:1!important;min-width:0!important}
+.paper-emoji-tray,.paper-sticker-tray{position:absolute!important;right:60px!important;bottom:calc(100% + 8px)!important;z-index:20!important;display:flex!important;flex-wrap:wrap!important;gap:7px!important;max-width:260px!important;padding:10px!important;border:1px solid #252a30!important;border-radius:18px!important;background:#fff!important}
+.paper-emoji-tray[hidden],.paper-sticker-tray[hidden]{display:none!important}
+.paper-emoji-tray button,.paper-sticker-tray button{width:38px!important;height:38px!important;border:1px solid #e3e7ea!important;border-radius:12px!important;background:#fff!important;font-size:21px!important;color:#20252b!important}
+.paper-sticker-tray button{font-size:23px!important}
+@media(max-width:700px){#messenger-app .composer{gap:3px!important;padding-left:6px!important;padding-right:6px!important}#messenger-app .composer-tool{width:31px!important;flex-basis:31px!important;font-size:20px!important}}
