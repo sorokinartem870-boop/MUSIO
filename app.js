@@ -35,7 +35,7 @@ function renderTracks(list,target,empty="Пока ничего нет",message="
   node.innerHTML=list.map((t,i)=>{
     const apple=String(t.id).startsWith("apple:");
     const storeLink=apple&&t.sourceUrl?'<a class="track-store-link" href="'+safe(t.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Открыть в Apple Music ↗</a>':'';
-    const previewNote=apple&&t.audio?'<small class="track-attribution">Preview provided courtesy of iTunes</small>':'';
+    const previewNote="";
     return '<div class="track-row '+(queue[currentIndex]?.id===t.id&&!audio.paused?"is-playing":"")+'"><span class="row-index">'+String(i+1).padStart(2,"0")+'</span><button class="row-play" data-play="'+safe(t.id)+'" aria-label="Слушать">▶</button>'+cover(t)+'<div class="track-meta"><b>'+safe(t.title)+'</b><small>'+safe(t.artist)+' </small>'+storeLink+previewNote+'</div><span class="track-duration">'+fmt(t.duration)+'</span><button class="track-action '+(liked(t.id)?"liked":"")+'" data-like="'+safe(t.id)+'" aria-label="В избранное">'+(liked(t.id)?"♥":"♡")+'</button></div>'
   }).join("")
 }
