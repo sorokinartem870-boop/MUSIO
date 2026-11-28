@@ -6,51 +6,33 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function toast(s){const n=$("#toast");n.textContent=s;n.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>n.classList.remove("show"),3000)}
 function avatar(p,small=false){const url=p?.avatar_url,letter=(p?.display_name||p?.username||"?").trim()[0]?.toUpperCase()||"?";return '<div class="avatar '+(small?"avatar-small":"")+'">'+(url?'<img src="'+esc(url)+'" alt="">':esc(letter))+'</div>'}
 function timeLabel(v){if(!v)return"";const d=new Date(v);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})}
-function showAuth(reg=false){if(!user){$("#messenger-app").hidden=true;$("#mobile-nav").hidden=true;$("#landing").hidden=false}if(pendingVerificationEmail){registerMode=true;$("#auth-heading").textContent="Подтверди email";$("#auth-description").textContent="Мы отправили шестизначный код на "+pendingVerificationEmail+". Введи его ниже, чтобы открыть чаты." ;$("#email-field").hidden=true;$("#password-field").hidden=true;$("#email").disabled=true;$("#password").disabled=true;$("#email").required=false;$("#password").required=false;$("#register-fields").hidden=true;$("#verification-fields").hidden=false;$("#resend-code").hidden=false;$("#auth-switch").hidden=true;$("#auth-submit").textContent="Подтвердить и открыть чаты"}else{registerMode=reg;$("#auth-heading").textContent=reg?"Создать аккаунт":"С возвращением";$("#auth-description").textContent=reg?"Зарегистрируйся, чтобы начать общение.":"Войди, чтобы продолжить общение." ;$("#email-field").hidden=false;$("#password-field").hidden=false;$("#email").disabled=false;$("#password").disabled=false;$("#email").required=true;$("#password").required=true;$("#register-fields").hidden=!reg;$("#verification-fields").hidden=true;$("#resend-code").hidden=true;$("#auth-switch").hidden=false;$("#auth-submit").textContent=reg?"Зарегистрироваться":"Войти";$("#auth-switch").textContent=reg?"Уже есть аккаунт? Войти":"Нет аккаунта? Зарегистрироваться"}$("#auth-note").textContent="";$("#auth-modal").showModal()}
+function showAuth(reg=false){if(!user){$("#messenger-app").hidden=true;$("#mobile-nav").hidden=true;$("#landing").hidden=false}pendingVerificationEmail="";registerMode=reg;$("#auth-heading").textContent=reg?"Создать аккаунт":"С возвращением";$("#auth-description").textContent=reg?"Придумай username и пароль для MUSIO.":"Войди по username и паролю.";$("#email-field").hidden=true;$("#password-field").hidden=false;$("#password").required=true;$("#password").autocomplete=reg?"new-password":"current-password";$("#register-fields").hidden=!reg;$("#verification-fields").hidden=true;$("#resend-code").hidden=true;$("#auth-switch").hidden=false;$("#auth-submit").textContent=reg?"Зарегистрироваться":"Войти";$("#auth-switch").textContent=reg?"Уже есть аккаунт? Войти":"Нет аккаунта? Зарегистрироваться";$("#auth-note").textContent="";$("#auth-modal").showModal();$("#username").required=reg;$("#username").autocomplete="username"}
 function switchPanel(p){if(!user){$("#messenger-app").hidden=true;$("#mobile-nav").hidden=true;$("#landing").hidden=false;showAuth(false);return}const panels={chats:"#chat-panel",contacts:"#contacts-panel",settings:"#settings-panel"};Object.entries(panels).forEach(([name,selector])=>{const el=$(selector);if(el)el.hidden=name!==p});$("[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===p));const title=$("#page-title");if(title)title.textContent=p==="chats"?"Сообщения":p==="contacts"?"Контакты":"Настройки";if(p==="settings")renderSettings()}
 function renderSelf(){const p=profile||{};$("#profile-mini").innerHTML=avatar(p,true)+'<div class="profile-mini-copy"><b>'+esc(p.display_name||"Пользователь")+'</b><small>@'+esc(p.username||"user")+'</small></div><button id="profile-menu" class="icon-btn" aria-label="Профиль">⋯</button>';$("#top-auth").textContent="Выйти"}
 function updateGuest(){$("#profile-mini").innerHTML='<div class="avatar avatar-small">?</div><div class="profile-mini-copy"><b>Гость</b><small>Войди, чтобы общаться</small></div>';$("#top-auth").textContent="Войти"}
+async function usernameAuth(action,username,password,display_name=""){const response=await fetch(SUPABASE_URL+"/functions/v1/username-auth",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({action,username,password,display_name})});const result=await response.json();if(!response.ok)throw Error(result.error||"Ошибка авторизации");return result}
 async function authSubmit(e){
- e.preventDefault();
- const submit=$("#auth-submit"),note=$("#auth-note");
- submit.disabled=true;note.classList.add("loading");
+ e.preventDefault();const submit=$("#auth-submit"),note=$("#auth-note");submit.disabled=true;note.classList.add("loading");
  try{
-  if(pendingVerificationEmail){
-   const token=$("#verification-code").value.trim();
-   if(!/^\d{6}$/.test(token))throw Error("Введи шестизначный код из письма.");
-   note.textContent="Проверяем код…";
-   const {data,error}=await db.auth.verifyOtp({email:pendingVerificationEmail,token,type:"email"});
-   if(error)throw error;
-   if(!data.user)throw Error("Код принят, но профиль не получен. Попробуй войти.");
-   await startSession(data.user);
-   $("#auth-modal").close();toast("Email подтверждён. Добро пожаловать в MUSIO!");
-   return;
-  }
-  const email=$("#email").value.trim(),password=$("#password").value;
+  const password=$("#password").value;
   if(registerMode){
    const username=$("#username").value.trim().toLowerCase(),display_name=$("#display-name").value.trim();
-   if(!/^[a-z0-9_]{3,24}$/.test(username))throw Error("Имя пользователя: 3–24 символа, латиница, цифры и _");
-   note.textContent="Создаём аккаунт и отправляем код…";
-   const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:display_name||username}}});
-   if(error)throw error;
-   if(data.session&&data.user){await startSession(data.user);$("#auth-modal").close();toast("Добро пожаловать в MUSIO");return}
-   pendingVerificationEmail=email;
-   $("#email-field").hidden=true;$("#password-field").hidden=true;$("#register-fields").hidden=true;
-   $("#verification-fields").hidden=false;$("#resend-code").hidden=false;$("#auth-switch").hidden=true;
-   $("#auth-heading").textContent="Подтверди email";
-   $("#auth-description").textContent="Мы отправили шестизначный код на "+email+". Введи его ниже, чтобы открыть чаты.";
-   $("#auth-submit").textContent="Подтвердить и открыть чаты";
-   $("#verification-code").value="";
-   note.textContent="Код отправлен. Проверь входящие и папку «Спам».";
-   $("#verification-code").focus({preventScroll:true});
-   return;
+   if(!/^[a-z0-9_]{3,24}$/.test(username))throw Error("Username: 3–24 символа, латиница, цифры и _.");
+   if(password.length<8)throw Error("Пароль должен содержать не менее 8 символов.");
+   note.textContent="Создаём аккаунт…";
+   await usernameAuth("signup",username,password,display_name);
+   const login=await usernameAuth("login",username,password);
+   const {data,error}=await db.auth.setSession(login.session);if(error)throw error;
+   await startSession(data.user);$("#auth-modal").close();toast("Аккаунт MUSIO создан. Добро пожаловать!");
+  }else{
+   const username=$("#username").value.trim().toLowerCase();
+   if(!/^[a-z0-9_]{3,24}$/.test(username))throw Error("Введи корректный username.");
+   note.textContent="Выполняем вход…";
+   const result=await usernameAuth("login",username,password);
+   const {data,error}=await db.auth.setSession(result.session);if(error)throw error;
+   await startSession(data.user);$("#auth-modal").close();toast("Добро пожаловать в MUSIO!");
   }
-  note.textContent="Выполняем вход…";
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  await startSession(data.user);
-  $("#auth-modal").close();toast("Добро пожаловать в MUSIO");
- }catch(err){console.error("MUSIO auth:",err);note.textContent=err?.message||"Не удалось выполнить действие. Попробуй ещё раз."}
+ }catch(err){console.error("MUSIO auth:",err);note.textContent=err?.message||"Не удалось выполнить действие."}
  finally{submit.disabled=false;note.classList.remove("loading")}
 }
 function updateResendCooldown(){
@@ -81,7 +63,7 @@ async function resendVerificationCode(){
   }else{note.textContent=message;btn.disabled=false}
  }finally{note.classList.remove("loading");if(resendCooldownUntil>Date.now())updateResendCooldown()}
 }
-async function startSession(u){const {data,error}=await db.from("profiles").select("*").eq("id",u.id).maybeSingle();if(error)throw error;let nextProfile=data;if(!nextProfile){const uname=(u.user_metadata?.username||u.email.split("@")[0]).toLowerCase().replace(/[^a-z0-9_]/g,"_").slice(0,24);const ins=await db.from("profiles").insert({id:u.id,username:uname,display_name:u.user_metadata?.display_name||uname}).select().single();if(ins.error)throw ins.error;nextProfile=ins.data}user=u;profile=nextProfile;renderSelf();$("#connection-label").textContent="В сети";$(".connection")?.classList.add("online");await loadConversations();setupRealtimeSync();switchPanel("chats");enterMessenger(false)}
+async function startSession(u){const {data,error}=await db.from("profiles").select("*").eq("id",u.id).maybeSingle();if(error)throw error;let nextProfile=data;if(!nextProfile){const uname=(u.user_metadata?.username||u.email?.split("@")[0]||"user").toLowerCase().replace(/[^a-z0-9_]/g,"_").slice(0,24);const ins=await db.from("profiles").insert({id:u.id,username:uname,display_name:u.user_metadata?.display_name||uname}).select().single();if(ins.error)throw ins.error;nextProfile=ins.data}user=u;profile=nextProfile;renderSelf();$("#connection-label").textContent="В сети";$(".connection")?.classList.add("online");await loadConversations();setupRealtimeSync();switchPanel("chats");enterMessenger(false)}
 function setupRealtimeSync(){if(syncChannel)db.removeChannel(syncChannel);syncChannel=db.channel("user-sync:"+user.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{if(conversationCache.some(c=>c.id===payload.new.conversation_id)){if(activeConversation?.id===payload.new.conversation_id)appendMessage(payload.new);loadConversations().catch(e=>console.warn("Chat sync:",e.message))}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"conversation_members",filter:"user_id=eq."+user.id},()=>loadConversations().catch(e=>console.warn("Membership sync:",e.message))).subscribe()}
 async function signOut(){if(syncChannel){await db.removeChannel(syncChannel);syncChannel=null}if(activeChannel)await db.removeChannel(activeChannel);activeChannel=null;await db.auth.signOut();user=null;profile=null;conversationCache=[];activeConversation=null;updateGuest();$("#chat-list").innerHTML='<div class="welcome-empty"><span>✦</span><b>Войди, чтобы увидеть диалоги</b></div>';renderEmptyConversation();$("#connection-label").textContent="Не подключено";$(".connection").classList.remove("online");returnToLanding();toast("Ты вышел из аккаунта")}
 function renderEmptyConversation(){$("#conversation").innerHTML='<div class="conversation-empty"><div class="empty-art">m.</div><h2>Твои разговоры — в одном месте</h2><p>Выбери диалог слева или начни новый, чтобы написать кому-нибудь.</p><button class="primary-btn" id="empty-new-chat">＋ Начать общение</button></div>';$("#chat-panel").classList.remove("chat-open")}
