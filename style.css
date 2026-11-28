@@ -2347,3 +2347,42 @@ html[data-theme="light"] #messenger-app .conversation{
 @media(prefers-reduced-motion:reduce){
   #landing .features::before,#landing .features::after{animation:none}
 }
+
+
+/* Make the landing feature-area waves clearly visible above its page background. */
+#landing .features{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 24%,rgba(83,211,157,.20),transparent 42%),
+    radial-gradient(ellipse at 88% 62%,rgba(84,174,207,.18),transparent 44%),
+    linear-gradient(180deg,rgba(239,250,244,.82),rgba(243,249,250,.72))!important;
+  border-top:1px solid rgba(91,183,140,.12)!important;
+}
+#landing .features::before,
+#landing .features::after{
+  z-index:0!important;
+  left:-8%!important;
+  width:116%!important;
+  height:190px!important;
+  border-radius:48% 52% 42% 58% / 55% 40% 60% 45%!important;
+  filter:blur(10px)!important;
+}
+#landing .features::before{
+  top:0!important;
+  background:linear-gradient(105deg,rgba(83,211,157,.30),rgba(111,194,214,.22),rgba(175,231,193,.12))!important;
+  animation:musio-wave-flow 11s ease-in-out infinite alternate!important;
+}
+#landing .features::after{
+  top:85px!important;
+  opacity:.72!important;
+  background:linear-gradient(250deg,rgba(112,201,220,.25),rgba(112,224,174,.22),rgba(181,229,199,.12))!important;
+  animation:musio-wave-flow 15s ease-in-out infinite alternate-reverse!important;
+}
+#landing .features .section-intro,
+#landing .features .feature-grid{position:relative!important;z-index:1!important}
+@keyframes musio-wave-flow{
+  0%{transform:translateX(-2%) rotate(-2deg) scaleY(.88)}
+  100%{transform:translateX(3%) rotate(2deg) scaleY(1.12)}
+}
