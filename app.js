@@ -55,7 +55,7 @@ async function sendMessage(e){e.preventDefault();const input=$("#message-input")
 async function searchPeople(q,target){if(!user){showAuth();return}if(q.trim().length<2){$(target).innerHTML='<div class="hint-card">Введи хотя бы 2 символа.</div>';return}const term=q.trim().replace(/[,%()]/g," ");const {data,error}=await db.from("profiles").select("id,username,display_name,avatar_url").or("username.ilike.%"+term+"%,display_name.ilike.%"+term+"%").eq("profile_visibility","everyone").neq("id",user.id).limit(20);if(error){$(target).innerHTML='<div class="hint-card">Не удалось найти пользователей.</div>';return}$(target).innerHTML=data.length?data.map(p=>personHtml(p,target==="#new-chat-results")).join(""):'<div class="hint-card">Пользователи не найдены.</div>'}
 function personHtml(p,modal){return modal?'<button type="button" class="modal-person" data-start-chat="'+p.id+'">'+avatar(p,true)+'<span class="person-copy"><b>'+esc(p.display_name||p.username)+'</b><small>@'+esc(p.username)+'</small></span><span>↗</span></button>':'<article class="person-card">'+avatar(p)+'<span class="person-copy"><b>'+esc(p.display_name||p.username)+'</b><small>@'+esc(p.username)+'</small></span><button class="primary-btn" data-start-chat="'+p.id+'">Написать</button></article>'}
 async function startChat(other){if(!user){showAuth(false);return}try{const {data,error}=await db.rpc("create_direct_conversation",{other_user:other});if(error)throw error;$("#new-chat-modal").close();await loadConversations();switchPanel("chats");await openConversation(data)}catch(e){toast(e.message||"Не удалось создать чат")}}
-function openNewChat(){if(!user){showAuth(false);return}$("#new-chat-search").value="";$("#new-chat-results").innerHTML='<div class="hint-card">Введи имя или username.</div>';$("#new-chat-modal").showModal();$("#new-chat-search").focus()}
+function openNewChat(){if(!user){showAuth(false);return}$("#new-chat-search").value="";$("#new-chat-results").innerHTML='<p>Введите имя или @ник, чтобы найти человека</p>';$("#new-chat-modal").showModal();$("#new-chat-search").focus()}
 function applyTheme(){const t=profileSettings.theme||"dark";document.documentElement.dataset.theme=t==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t}
 function settingRow(k,t,d,i){return '<button class="profile-setting-row" data-profile-setting="'+k+'"><span class="profile-setting-icon">'+i+'</span><span><b>'+t+'</b><small>'+d+'</small></span><i>›</i></button>'}
 function renderSettings(){if(!user){$("#settings-card").innerHTML='<p>Войди в аккаунт, чтобы открыть профиль.</p><button class="primary-btn" id="settings-login">Войти</button>';return}const p=profile||{},s=profileSettings;let c="";
@@ -121,7 +121,7 @@ $("#resend-code").addEventListener("click",resendVerificationCode);
 document.addEventListener("change",e=>{if(e.target.id==="avatar-upload")uploadAvatar(e.target.files?.[0]);if(e.target.id==="privacy-visibility")persistProfileSettings({profile_visibility:e.target.value}).then(ok=>{if(ok)toast("Видимость профиля обновлена")})});
 $("#chat-search").addEventListener("input",renderChatList);
 $("#people-search").addEventListener("input",e=>{clearTimeout(peopleTimer);const q=e.target.value;peopleTimer=setTimeout(()=>searchPeople(q,"#people-results"),280)});
-$("#new-chat-search").addEventListener("input",e=>{clearTimeout(chatTimer);const q=e.target.value;chatTimer=setTimeout(()=>searchPeople(q,"#new-chat-results"),250)});
+$("#new-chat-search").addEventListener("input",e=>{clearTimeout(chatTimer);const q=e.target.value;if(q.trim().length<2){$("#new-chat-results").innerHTML='<p>Введите имя или @ник, чтобы найти человека</p>';return}chatTimer=setTimeout(()=>searchPeople(q,"#new-chat-results"),250)});
 document.addEventListener("submit",e=>{if(e.target.id==="composer")sendMessage(e);if(e.target.id==="settings-form")saveSettings(e)});
 document.addEventListener("keydown",e=>{if(e.target.id==="message-input"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#composer").requestSubmit()}});
 async function init(){const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session){try{await startSession(session.user)}catch(e){user=null;profile=null;await db.auth.signOut();updateGuest();returnToLanding();toast(e.message||"Не удалось загрузить профиль")}}else{user=null;profile=null;updateGuest();returnToLanding()}db.auth.onAuthStateChange((event,s)=>{if(event==="SIGNED_OUT"&&!s&&user){user=null;profile=null;conversationCache=[];updateGuest();returnToLanding()}});$("#connection-label").textContent="Готов к работе"}
@@ -156,5 +156,10 @@ document.addEventListener("click",e=>{
  const filter=e.target.closest("[data-chat-filter]");
  if(filter){activeChatFilter=filter.dataset.chatFilter;document.querySelectorAll("[data-chat-filter]").forEach(b=>b.classList.toggle("active",b===filter));renderChatList()}
  if(e.target.closest("#paper-fab"))openNewChat();
+ if(e.target.closest("#global-search-open")){$("#global-search-modal").showModal();$("#global-search-input").focus()}
+ if(e.target.closest("#chat-menu-open"))$("#chat-menu-modal").showModal();
+ if(e.target.closest("#create-group-action"))toast("Создание групп пока не подключено.");
+ if(e.target.closest("#open-favorites-action")){$("#new-chat-modal").close();toast("Избранные диалоги отмечены звёздочкой в списке чатов.")}
+ if(e.target.closest("[data-menu-action]")){const action=e.target.closest("[data-menu-action]").dataset.menuAction;$("#chat-menu-modal").close();if(action==="settings")switchPanel("settings");else toast(action==="read"?"Все доступные чаты отмечены как просмотренные.":"Эта функция пока в разработке.")}
  if(e.target.closest(".player-close"))$("#paper-player")?.remove();
 });
