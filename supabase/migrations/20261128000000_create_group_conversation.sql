@@ -18,8 +18,8 @@ begin
   select coalesce(array_agg(distinct x), '{}'::uuid[]) into selected_ids
   from unnest(coalesce(member_ids, '{}'::uuid[])) as x
   where x is not null and x <> me;
-  if cardinality(selected_ids) < 2 then
-    raise exception 'Добавь минимум двух участников';
+  if cardinality(selected_ids) < 1 then
+    raise exception 'Добавь хотя бы одного участника';
   end if;
   if cardinality(selected_ids) > 49 then
     raise exception 'В группе может быть не больше 50 участников вместе с тобой';
