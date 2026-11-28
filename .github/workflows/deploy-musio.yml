@@ -55,6 +55,8 @@ jobs:
           mkdir -p site/messenger
           rsync -a --exclude='.git' --exclude='.github' --exclude='vendor' --exclude='supabase' --exclude='docs' --exclude='site' --exclude='node_modules' ./ site/
           cp -R vendor/lumatrix/dist/. site/messenger/
+          # GitHub Pages serves this file for unknown nested URLs; use the built SPA as its fallback.
+          cp vendor/lumatrix/dist/index.html site/404.html
           touch site/.nojekyll
 
       - uses: actions/configure-pages@v5
