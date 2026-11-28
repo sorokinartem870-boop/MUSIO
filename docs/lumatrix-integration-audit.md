@@ -85,6 +85,6 @@ Release remains blocked on a separate approved production migration, two-account
 ## PWA and CI follow-up — 2026-11-28
 
 - Fixed both PWA shortcut icon references: they pointed to a non-existent `icon-192.png`; shortcuts now use the bundled `icons/icon.svg`.
-- Added the repository's existing `npm run lint` command to the release workflow before the build. The TypeScript/Vite build was previously green; the new lint step has not yet been observed in a workflow run, so it must be confirmed on the next CI execution.
+- Added the repository's existing `npm run lint` command to the release workflow before the build, scoped to `src` so third-party dependencies are excluded. The lint step, TypeScript/Vite build, site assembly, Pages configuration and artifact upload all passed on commit `7b6acd62c108c8dc2dd189b8b5070310c95e51b6`.
 - Confirmed the PWA shortcut query parameters (`action=new-chat` and `section=calls`) are handled by the messenger's startup routing.
 - No browser session or two-account test has been performed. The Pages settings endpoint is not available through the connected GitHub integration, so the repository's Pages source still needs owner-side confirmation.
