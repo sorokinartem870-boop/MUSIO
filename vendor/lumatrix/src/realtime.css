@@ -719,3 +719,24 @@
 @media(prefers-reduced-motion:reduce){
   .rt-app button,.rt-app [role="button"],.rt-app input[type="button"],.rt-app input[type="submit"]{transition:none!important}
 }
+
+
+/* Match the messenger rail mark to the landing-page MUSIO logo. */
+.luma-ui .rt-rail>.rt-logo.musio-brand-mark,
+.rt-app .rt-rail>.rt-logo.musio-brand-mark,
+.rt-loading .musio-brand-mark{
+  background:#1db879!important;
+  border:0!important;
+  border-radius:13px!important;
+  box-shadow:0 7px 18px #1db87933!important;
+  color:#fff!important;
+}
+.luma-ui .rt-rail>.rt-logo.musio-brand-mark>span,
+.rt-app .rt-rail>.rt-logo.musio-brand-mark>span,
+.rt-loading .musio-brand-mark>span{
+  color:#fff!important;
+  font-family:Manrope, sans-serif!important;
+  font-size:29px!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
