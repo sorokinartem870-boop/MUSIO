@@ -1,7 +1,7 @@
 /* MUSIO Messenger */
 const SUPABASE_URL="https://nfnmcmgfvwvdflnjbsko.supabase.co",SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mbm1jbWdmdnd2ZGZsbmpic2tvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDkwODEsImV4cCI6MjExMTQyNTA4MX0.0lx7Afa3Qc50pMBJQzqiICaJyasPUNQ0413OQGMA2sw";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let user=null,profile=null,activeConversation=null,activeChannel=null,syncChannel=null,conversationCache=[],peopleTimer=null,chatTimer=null,registerMode=false,pendingVerificationEmail="";
+let user=null,profile=null,activeConversation=null,activeChannel=null,syncChannel=null,conversationCache=[],peopleTimer=null,chatTimer=null,registerMode=false,pendingVerificationEmail="",resendCooldownUntil=0,resendCooldownTimer=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(s){const n=$("#toast");n.textContent=s;n.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>n.classList.remove("show"),3000)}
 function avatar(p,small=false){const url=p?.avatar_url,letter=(p?.display_name||p?.username||"?").trim()[0]?.toUpperCase()||"?";return '<div class="avatar '+(small?"avatar-small":"")+'">'+(url?'<img src="'+esc(url)+'" alt="">':esc(letter))+'</div>'}
@@ -53,12 +53,33 @@ async function authSubmit(e){
  }catch(err){console.error("MUSIO auth:",err);note.textContent=err?.message||"Не удалось выполнить действие. Попробуй ещё раз."}
  finally{submit.disabled=false;note.classList.remove("loading")}
 }
+function updateResendCooldown(){
+ const btn=$("#resend-code");if(!btn)return;
+ const left=Math.max(0,Math.ceil((resendCooldownUntil-Date.now())/1000));
+ if(left>0){btn.disabled=true;btn.textContent="Повторить через "+left+" сек."}
+ else{btn.disabled=false;btn.textContent="Отправить код повторно";if(resendCooldownTimer){clearInterval(resendCooldownTimer);resendCooldownTimer=null}}
+}
+function startResendCooldown(seconds=60){
+ resendCooldownUntil=Date.now()+seconds*1000;
+ if(resendCooldownTimer)clearInterval(resendCooldownTimer);
+ updateResendCooldown();
+ resendCooldownTimer=setInterval(updateResendCooldown,1000);
+}
 async function resendVerificationCode(){
  if(!pendingVerificationEmail)return;
+ if(resendCooldownUntil>Date.now()){updateResendCooldown();return}
  const btn=$("#resend-code"),note=$("#auth-note");btn.disabled=true;note.classList.add("loading");note.textContent="Отправляем новый код…";
- try{const {error}=await db.auth.resend({type:"signup",email:pendingVerificationEmail});if(error)throw error;note.textContent="Новый код отправлен. Проверь почту."}
- catch(e){note.textContent=e.message||"Не удалось отправить код повторно."}
- finally{btn.disabled=false;note.classList.remove("loading")}
+ try{
+  const {error}=await db.auth.resend({type:"signup",email:pendingVerificationEmail});if(error)throw error;
+  note.textContent="Новый код отправлен. Проверь входящие и папку «Спам». Повторная отправка будет доступна через минуту.";
+  startResendCooldown(60);
+ }catch(e){
+  const message=e?.message||"Не удалось отправить код повторно.";
+  if(/rate.?limit|too many|email.*limit/i.test(message)){
+   startResendCooldown(60);
+   note.textContent="Сработало ограничение почтовых отправок Supabase. Подожди и попробуй позже. Таймер защищает от частых повторных запросов, но не увеличивает серверный лимит.";
+  }else{note.textContent=message;btn.disabled=false}
+ }finally{note.classList.remove("loading");if(resendCooldownUntil>Date.now())updateResendCooldown()}
 }
 async function startSession(u){const {data,error}=await db.from("profiles").select("*").eq("id",u.id).maybeSingle();if(error)throw error;let nextProfile=data;if(!nextProfile){const uname=(u.user_metadata?.username||u.email.split("@")[0]).toLowerCase().replace(/[^a-z0-9_]/g,"_").slice(0,24);const ins=await db.from("profiles").insert({id:u.id,username:uname,display_name:u.user_metadata?.display_name||uname}).select().single();if(ins.error)throw ins.error;nextProfile=ins.data}user=u;profile=nextProfile;renderSelf();$("#connection-label").textContent="В сети";$(".connection")?.classList.add("online");await loadConversations();setupRealtimeSync();switchPanel("chats");enterMessenger(false)}
 function setupRealtimeSync(){if(syncChannel)db.removeChannel(syncChannel);syncChannel=db.channel("user-sync:"+user.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{if(conversationCache.some(c=>c.id===payload.new.conversation_id)){if(activeConversation?.id===payload.new.conversation_id)appendMessage(payload.new);loadConversations().catch(e=>console.warn("Chat sync:",e.message))}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"conversation_members",filter:"user_id=eq."+user.id},()=>loadConversations().catch(e=>console.warn("Membership sync:",e.message))).subscribe()}
