@@ -2,7 +2,7 @@ name: Build and deploy MUSIO site
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/luma-messenger]
   workflow_dispatch:
 
 permissions:
@@ -33,11 +33,13 @@ jobs:
         env:
           BASE_PATH: /MUSIO/messenger/
           VITE_MUSIO_HOME_URL: /MUSIO/
-          VITE_SUPABASE_URL: ${{ vars.MUSIO_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.MUSIO_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.MUSIO_SUPABASE_URL || 'https://placeholder.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.MUSIO_SUPABASE_ANON_KEY || 'placeholder-public-key' }}
         run: |
-          test -n "$VITE_SUPABASE_URL" || (echo "Set repository variable MUSIO_SUPABASE_URL before deploying." && exit 1)
-          test -n "$VITE_SUPABASE_ANON_KEY" || (echo "Set repository variable MUSIO_SUPABASE_ANON_KEY before deploying." && exit 1)
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            test -n "${{ vars.MUSIO_SUPABASE_URL }}" || (echo "Set repository variable MUSIO_SUPABASE_URL before deploying." && exit 1)
+            test -n "${{ vars.MUSIO_SUPABASE_ANON_KEY }}" || (echo "Set repository variable MUSIO_SUPABASE_ANON_KEY before deploying." && exit 1)
+          fi
           npm run build --prefix vendor/lumatrix
 
       - name: Assemble existing invitation site and messenger
@@ -54,6 +56,7 @@ jobs:
           path: site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
