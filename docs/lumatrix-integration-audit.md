@@ -121,4 +121,6 @@ Release remains blocked on a separate approved production migration, two-account
 - The first CI build exposed a TypeScript inference issue in the new cross-conversation media-forwarding metadata assignment (`path` was not accepted on the inferred object type). The metadata variable now has an explicit `Record<string, unknown>` type.
 - Re-ran the complete feature-branch workflow on commit `dcbda6e882420756df41b375bded6fc832092b54`: source lint, TypeScript/Vite build, site assembly, Pages configuration and artifact upload all passed. The deploy job was skipped because this is still the feature branch.
 - Delete-for-everyone now clears the message metadata as well as replacing the body and setting `deleted_at`, so attachment paths and location data are no longer retained in the message row after deletion.
-- No production schema migration, merge, or Pages deployment was performed. The most recent deletion-metadata change was committed after the successful build and still needs its own CI run.
+- The follow-up CI run on commit `347fe4eeb9cad2e3338fd03a410c11178ed34378` also passed lint, TypeScript/Vite build, site assembly, Pages configuration and artifact upload. The deploy job was skipped on the feature branch.
+- The chat list now receives message UPDATE events so edits and delete-for-everyone update the preview; delete-for-me refreshes the preview after adding the user's hidden-message record.
+- No production schema migration, merge, or Pages deployment was performed. Two-account and browser tests remain outstanding.
