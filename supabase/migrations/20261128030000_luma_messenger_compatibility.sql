@@ -390,7 +390,22 @@ create policy "Members read poll votes" on public.poll_votes for select to authe
 using (exists(select 1 from public.messages m where m.id=message_id and public.is_conversation_member(m.conversation_id)));
 drop policy if exists "Users cast own poll votes" on public.poll_votes;
 create policy "Users cast own poll votes" on public.poll_votes for insert to authenticated
-with check (user_id=(select auth.uid()) and exists(select 1 from public.messages m where m.id=message_id and public.is_conversation_member(m.conversation_id) and m.metadata ? 'poll'));
+with check (
+  user_id=(select auth.uid())
+  and exists(
+    select 1
+    from public.messages m
+    where m.id=message_id
+      and public.is_conversation_member(m.conversation_id)
+      and m.metadata ? 'poll'
+      and case
+        when jsonb_typeof(m.metadata->'poll'->'options') = 'array'
+          then option_index < jsonb_array_length(m.metadata->'poll'->'options')
+        else false
+      end
+      and coalesce((m.metadata->'poll'->>'closed')::boolean,false) = false
+  )
+);
 drop policy if exists "Users change own poll votes" on public.poll_votes;
 create policy "Users change own poll votes" on public.poll_votes for delete to authenticated
 using (user_id=(select auth.uid()) and exists(select 1 from public.messages m where m.id=message_id and public.is_conversation_member(m.conversation_id)));
