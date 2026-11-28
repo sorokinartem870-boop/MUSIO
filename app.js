@@ -289,9 +289,9 @@ async function authSubmit(e){
   const {data,error}=await db.auth.setSession(result.session);
   if(error)throw error;
   if(!data.user)throw new Error("Не удалось открыть аккаунт.");
-  await startSession(data.user);
   $("#auth-modal").close();
-  toast(registerMode?"Аккаунт MUSIO создан!":"С возвращением!");
+  window.location.assign("/MUSIO/messenger/");
+  return;
  }catch(error){
   note.textContent=error?.message||"Не удалось выполнить вход.";
  }finally{
@@ -328,10 +328,12 @@ $("#group-search").addEventListener("input",e=>{clearTimeout(groupSearchTimer);c
 $("#group-create-form").addEventListener("submit",createGroup);
 document.addEventListener("submit",e=>{if(e.target.id==="composer")sendMessage(e);if(e.target.id==="saved-composer")saveFavoriteNote(e);if(e.target.id==="settings-form")saveSettings(e)});
 document.addEventListener("keydown",e=>{if(e.target.id==="message-input"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#composer").requestSubmit()}});
-async function init(){const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session){try{await startSession(session.user)}catch(e){user=null;profile=null;await db.auth.signOut();updateGuest();returnToLanding();toast(e.message||"Не удалось загрузить профиль")}}else{user=null;profile=null;updateGuest();returnToLanding()}db.auth.onAuthStateChange((event,s)=>{if(event==="SIGNED_OUT"&&!s&&user){user=null;profile=null;conversationCache=[];updateGuest();returnToLanding()}});$("#connection-label").textContent="Готов к работе"}
+async function init(){const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session){window.location.replace("/MUSIO/messenger/");return}user=null;profile=null;updateGuest();returnToLanding();db.auth.onAuthStateChange((event,s)=>{if(event==="SIGNED_OUT"&&!s){user=null;profile=null;conversationCache=[];updateGuest();returnToLanding()}else if(event==="SIGNED_IN"&&s){window.location.replace("/MUSIO/messenger/")}});$("#connection-label").textContent="Готов к работе"}
 init().catch(e=>toast(e.message||"Ошибка подключения"));
 function enterMessenger(register=false){
   if(!user){$("#landing").hidden=false;$("#messenger-app").hidden=true;$("#mobile-nav").hidden=true;showAuth(register);return}
+  window.location.assign("/MUSIO/messenger/");
+  return;
   $("#landing").hidden=true;
   $("#messenger-app").hidden=false;
   $("#mobile-nav").hidden=false;
