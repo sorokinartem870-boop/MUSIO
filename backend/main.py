@@ -110,7 +110,7 @@ def apple_song(item, position=None):
         "cover": cover,
         "source": "Apple Music",
         "sourceUrl": item.get("url") or item.get("trackViewUrl") or "",
-        "audio": ((item.get("previews") or [{}])[0].get("url") or item.get("previewUrl") or ""),
+        "audio": "",
         "chartPosition": position,
     }
 
